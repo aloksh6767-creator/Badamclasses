@@ -217,6 +217,7 @@ export default function LocalCourseManager({ onCoursesChange, publicCourses = []
   const [liveDrafts, setLiveDrafts] = useState({});
   const [pendingLiveKeys, setPendingLiveKeys] = useState({});
   const [message, setMessage] = useState("");
+  const [newSubjectCard, setNewSubjectCard] = useState("");
 
   const refreshCourses = async () => {
     const localCourses = readLocalCourses();
@@ -246,13 +247,27 @@ export default function LocalCourseManager({ onCoursesChange, publicCourses = []
   }, []);
 
   const subjects = useMemo(() => {
-    const values = new Set(["General", "Mathematics", "Reasoning", "English", "GS", "Science", "Computer"]);
+    const values = new Set(["General", "Maths", "Mathematics", "Science", "GK", "GS", "Reasoning", "English", "Computer"]);
     courses.forEach((course) => values.add(course.subject || course.category || "General"));
     return Array.from(values).filter(Boolean);
   }, [courses]);
 
   const updateForm = (key, value) => {
     setForm((current) => ({ ...current, [key]: value }));
+  };
+
+  const addSubjectCard = (subjectValue) => {
+    const subject = String(subjectValue || "").trim();
+    if (!subject) return;
+    const existingSections = parseClassSectionsText(form.classSectionsText);
+    if (existingSections.some((section) => section.title.toLowerCase() === subject.toLowerCase())) {
+      setMessage(`${subject} card is already in this batch.`);
+      return;
+    }
+    const icon = ({ maths: "M", mathematics: "M", science: "S", gk: "GK", gs: "GS", reasoning: "R", english: "E", computer: "C" })[subject.toLowerCase()] || subject.slice(0, 2).toUpperCase();
+    const row = [subject, subject, form.batchTime || "Timing will be updated soon", "", "Coming Soon", icon].join(" | ");
+    updateForm("classSectionsText", `${form.classSectionsText.trim()}${form.classSectionsText.trim() ? "\n" : ""}${row}`);
+    setMessage(`${subject} subject card added. Add its class link in Class Sections before saving.`);
   };
 
   const resetForm = () => {
@@ -535,7 +550,7 @@ export default function LocalCourseManager({ onCoursesChange, publicCourses = []
   }, [visiblePublicCourses]);
 
   return (
-    <div className="grid gap-5 xl:grid-cols-[420px_minmax(0,1fr)]">
+    <div className="admin-local-course grid min-w-0 gap-5 2xl:grid-cols-[minmax(360px,0.72fr)_minmax(0,1.28fr)]">
       <form onSubmit={saveCourse} className="rounded-3xl border border-white/10 bg-[#0b1634]/70 p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -687,6 +702,21 @@ export default function LocalCourseManager({ onCoursesChange, publicCourses = []
           <Field label="Class Sections">
             <Textarea value={form.classSectionsText} onChange={(e) => updateForm("classSectionsText", e.target.value)} placeholder={"Advance | Algebra Class 1 | 7 PM | https://class-url | Open Class\nArithmetic | Percentage PDF | Sheet | https://pdf-url | Open PDF"} />
           </Field>
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+            <p className="text-sm font-semibold text-white">Add subject cards to this batch</p>
+            <p className="mt-1 text-xs text-slate-300">Choose a subject to add a card. You can add its class link in Class Sections above.</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {["Maths", "Science", "GK", "Reasoning"].map((subject) => (
+                <button key={subject} type="button" onClick={() => addSubjectCard(subject)} className="rounded-lg border border-indigo-300/30 bg-indigo-400/10 px-3 py-2 text-xs font-semibold text-indigo-100 transition hover:bg-indigo-400/20">
+                  + {subject}
+                </button>
+              ))}
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Input value={newSubjectCard} onChange={(event) => setNewSubjectCard(event.target.value)} placeholder="Add another subject" aria-label="Custom subject card name" className="min-w-0 flex-1" />
+              <button type="button" onClick={() => { addSubjectCard(newSubjectCard); setNewSubjectCard(""); }} className="rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-slate-100 hover:bg-white/10">Add Subject</button>
+            </div>
+          </div>
           <button type="submit" className="rounded-xl bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-400">
             {form._id ? "Update Course" : "Save Course"}
           </button>
@@ -811,7 +841,7 @@ export default function LocalCourseManager({ onCoursesChange, publicCourses = []
               const livePending = Boolean(pendingLiveKeys[storageKey]);
 
               return (
-                <div key={storageKey} className="grid gap-3 rounded-xl border border-white/10 bg-[#081127] px-3 py-3 lg:grid-cols-[minmax(150px,0.8fr)_minmax(150px,0.9fr)_minmax(170px,1fr)_minmax(220px,1.2fr)_minmax(220px,1.2fr)_auto] lg:items-center">
+                <div key={storageKey} className="grid min-w-0 gap-3 rounded-xl border border-white/10 bg-[#081127] px-3 py-3 sm:grid-cols-2 2xl:grid-cols-[minmax(110px,0.85fr)_minmax(110px,0.75fr)_minmax(110px,0.8fr)_minmax(140px,1.1fr)_minmax(140px,1.1fr)_auto] 2xl:items-center">
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-white">{course.title}</p>
                     <p className="text-xs text-slate-400">{course.subject || course.category || "General"}</p>

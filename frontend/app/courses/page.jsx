@@ -115,12 +115,12 @@ export default function CoursesPage() {
       }, index));
   }, [deletedCourseKeys]);
   const allowDevelopmentFallback = process.env.NODE_ENV !== "production";
-  const [courses, setCourses] = useState(() => allowDevelopmentFallback ? fallbackCourses : []);
+  const [courses, setCourses] = useState(() => fallbackCourses);
   const [purchasedKeys, setPurchasedKeys] = useState(new Set());
   const [search, setSearch] = useState("");
   const [subjectFilter, setSubjectFilter] = useState("all");
   const [accessFilter, setAccessFilter] = useState("all");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const priceFilter = String(searchParams.get("price") || "").trim().toLowerCase();
   const modeFilter = String(searchParams.get("mode") || "").trim().toLowerCase();
@@ -183,12 +183,13 @@ export default function CoursesPage() {
       liveClassUrl: course.liveClassUrl || "",
       liveClassEnabled: Boolean(course.liveClassEnabled),
       image: resolveCourseImage(course)
-    }, index)).filter(isCurrentBatch);
-    const filteredFallback = value
-      ? fallbackCourses.filter((course) => course.title.toLowerCase().includes(value.toLowerCase()))
-      : fallbackCourses;
-    const safeFallback = filteredFallback.length ? filteredFallback : fallbackCourses;
-    if (allowDevelopmentFallback) setCourses(dedupeCourses([...mappedLocal, ...safeFallback]));
+}, index)).filter(isCurrentBatch);
+    const normalizedQuery = String(value || "").trim().toLowerCase();
+    const fallbackForQuery = (normalizedQuery
+      ? fallbackCourses.filter((course) => [course.title, course.subtitle, course.description, course.subject, course.category]
+        .some((field) => String(field || "").toLowerCase().includes(normalizedQuery)))
+      : fallbackCourses).filter(isCurrentBatch);
+    setCourses(dedupeCourses([...mappedLocal, ...fallbackForQuery]));
 
     try {
       const query = value ? `?search=${encodeURIComponent(value)}` : "";
@@ -196,7 +197,11 @@ export default function CoursesPage() {
       const normalizedRemote = Array.isArray(data)
         ? data.map((course, index) => normalizeCourseForRoute(course, index)).filter(isCurrentBatch)
         : [];
-      const merged = dedupeCourses([...mappedLocal, ...normalizedRemote, ...safeFallback]);
+      const merged = dedupeCourses([
+        ...mappedLocal,
+        ...normalizedRemote,
+        ...(allowDevelopmentFallback ? fallbackForQuery : [])
+      ]);
       console.debug("[courses] merged route ids", merged.map((course) => ({
         title: course.title,
         routeId: course.routeId
@@ -204,7 +209,7 @@ export default function CoursesPage() {
       setCourses(merged);
     } catch (err) {
       setError(err.message || "Courses could not be loaded. Please retry.");
-      setCourses(dedupeCourses([...mappedLocal, ...safeFallback]));
+      setCourses(dedupeCourses([...mappedLocal, ...fallbackForQuery]));
     } finally {
       setLoading(false);
     }

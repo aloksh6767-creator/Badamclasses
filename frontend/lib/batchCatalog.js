@@ -2,7 +2,8 @@ const CURRENT_BATCHES = new Map([
   ["ssc-foundation-batch-2027", "ssc foundation batch 2027"],
   ["maths-special", "maths special batch"],
   ["recorded-batch", "recorded batch 2.0"],
-  ["railway-foundation", "railway foundation batch"]
+  ["railway-foundation", "railway foundation batch"],
+  ["vardi-batch-2", "vardi batch 2.0 foundation batch"]
 ]);
 
 const CURRENT_BATCH_TITLES = new Set(CURRENT_BATCHES.values());

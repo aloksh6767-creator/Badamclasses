@@ -113,10 +113,10 @@ export function DashboardAnalytics({ workspace }) {
         { label: "Orders", value: stats.totalOrders, meta: `${stats.paidOrders} paid orders` },
         { label: "Content", value: stats.totalClasses, meta: `${stats.totalSubjects} subjects live` }
       ].map((card) => (
-        <div key={card.label} className={panelCardClass()}>
-          <p className="text-xs uppercase tracking-[0.24em] text-slate-400">{card.label}</p>
-          <p className="mt-3 font-display text-3xl text-white">{card.value}</p>
-          <p className="mt-2 text-sm text-slate-300">{card.meta}</p>
+        <div key={card.label} className="admin-analytics-card rounded-2xl border p-5 shadow-sm">
+          <p className="admin-analytics-label text-xs font-medium uppercase tracking-[0.18em]">{card.label}</p>
+          <p className="admin-analytics-value mt-3 font-display text-3xl font-semibold">{card.value}</p>
+          <p className="admin-analytics-meta mt-2 text-sm">{card.meta}</p>
         </div>
       ))}
     </div>
@@ -1149,6 +1149,9 @@ export function OnlineMockTestManager({ workspace, setWorkspace }) {
 
   return (
     <div className="space-y-5">
+      <div className="rounded-xl border border-amber-300/25 bg-amber-400/[.07] px-4 py-3 text-sm leading-6 text-amber-100">
+        Course PDF assignment actions below use the connected course-mock API. The separate “Save Mock Test” metadata form is browser-local and does not publish a TestRank exam; create published examination tests in the Exam Management console.
+      </div>
       <div className="grid gap-5 xl:grid-cols-[380px_minmax(0,1fr)]">
         <div className={panelCardClass()}>
           <h3 className="font-display text-2xl text-white">Upload Online Mock Test</h3>
@@ -2338,6 +2341,167 @@ export function AutomationOpsPanel() {
       </div>
     </div>
   );
+}
+
+const DAILY_AI_BLUEPRINT_TEMPLATE = {
+  key: "sample-replace-this-key",
+  examFamily: "SSC",
+  examination: "REPLACE WITH EXAM",
+  version: 1,
+  reviewStatus: "review_required",
+  reviewNotes: "Verify every pattern field against the current official SSC notification before approving.",
+  pyqPatternGuidance: "Summarize recurring question formats and concepts from licensed/official PYQs. Do not paste or reproduce question text.",
+  fullTest: {
+    tier: "REPLACE WITH VERIFIED STAGE",
+    sections: [{ name: "Quantitative Aptitude", subject: "Quantitative Aptitude", questionCount: 1, marks: 1, topics: ["Replace with approved syllabus topics"], topicDistribution: [{ topic: "Replace with approved syllabus topics", percentage: 100 }], difficultyDistribution: { easy: 30, medium: 50, hard: 20 } }],
+    totalQuestions: 1,
+    totalMarks: 1,
+    durationMinutes: 1,
+    sectionTimingRules: "Set official rules",
+    marksPerCorrect: 1,
+    negativeMarks: 0,
+    supportedLanguages: ["English"],
+    effectiveFrom: "2026-01-01",
+    sourceReferences: ["https://ssc.gov.in/"]
+  },
+  sectionalTests: [
+    {
+      tier: "REPLACE WITH VERIFIED STAGE",
+      sections: [{ name: "Quantitative Aptitude", subject: "Quantitative Aptitude", questionCount: 1, marks: 1, topics: ["Replace with approved syllabus topics"], topicDistribution: [{ topic: "Replace with approved syllabus topics", percentage: 100 }], difficultyDistribution: { easy: 30, medium: 50, hard: 20 } }],
+      totalQuestions: 1, totalMarks: 1, durationMinutes: 1, sectionTimingRules: "Sectional practice", marksPerCorrect: 1, negativeMarks: 0,
+      supportedLanguages: ["English"], effectiveFrom: "2026-01-01", sourceReferences: ["https://ssc.gov.in/"]
+    },
+    {
+      tier: "REPLACE WITH VERIFIED STAGE",
+      sections: [{ name: "General Intelligence and Reasoning", subject: "Reasoning", questionCount: 1, marks: 1, topics: ["Replace with approved syllabus topics"], topicDistribution: [{ topic: "Replace with approved syllabus topics", percentage: 100 }], difficultyDistribution: { easy: 30, medium: 50, hard: 20 } }],
+      totalQuestions: 1, totalMarks: 1, durationMinutes: 1, sectionTimingRules: "Sectional practice", marksPerCorrect: 1, negativeMarks: 0,
+      supportedLanguages: ["English"], effectiveFrom: "2026-01-01", sourceReferences: ["https://ssc.gov.in/"]
+    }
+  ]
+};
+
+export function DailyAiMockAgentPanel() {
+  const [dashboard, setDashboard] = useState(null);
+  const [settings, setSettings] = useState(null);
+  const [blueprintText, setBlueprintText] = useState(JSON.stringify(DAILY_AI_BLUEPRINT_TEMPLATE, null, 2));
+  const [busy, setBusy] = useState("");
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [preview, setPreview] = useState(null);
+
+  const load = async () => {
+    try {
+      const response = await apiFetch("/automation/daily-ai-mocks/admin/dashboard");
+      setDashboard(response?.dashboard || null);
+      setSettings(response?.dashboard?.settings || null);
+      setError("");
+    } catch (loadError) {
+      setError(loadError.message || "Daily AI Mock controls are unavailable.");
+    }
+  };
+
+  useEffect(() => { load(); }, []);
+
+  const saveSettings = async () => {
+    setBusy("settings"); setMessage(""); setError("");
+    try {
+      const response = await apiFetch("/automation/daily-ai-mocks/admin/settings", { method: "PATCH", body: JSON.stringify(settings) });
+      setSettings(response?.settings || settings); setMessage("Daily AI Mock settings saved."); await load();
+    } catch (saveError) { setError(saveError.message || "Settings could not be saved."); }
+    finally { setBusy(""); }
+  };
+
+  const saveBlueprint = async () => {
+    setBusy("blueprint"); setMessage(""); setError("");
+    try {
+      const payload = JSON.parse(blueprintText);
+      const response = await apiFetch("/automation/daily-ai-mocks/admin/blueprints", { method: "PUT", body: JSON.stringify(payload) });
+      setMessage(`Saved ${response?.blueprint?.examination || payload.examination} blueprint v${response?.blueprint?.version || payload.version} (${response?.blueprint?.reviewStatus || payload.reviewStatus}).`);
+      await load();
+    } catch (saveError) { setError(saveError instanceof SyntaxError ? "Blueprint JSON is invalid." : saveError.message || "Blueprint could not be saved."); }
+    finally { setBusy(""); }
+  };
+
+  const runNow = async () => {
+    setBusy("run"); setMessage(""); setError("");
+    try {
+      const response = await apiFetch("/automation/daily-ai-mocks/admin/run", { method: "POST", body: JSON.stringify({}) });
+      setMessage(response?.reused ? "Today’s job already exists; showing its saved result." : "Daily generation job finished. Review its quality status below.");
+      await load();
+    } catch (runError) { setError(runError.message || "Daily generation could not start."); }
+    finally { setBusy(""); }
+  };
+
+  const retryJob = async (jobId) => {
+    setBusy(jobId); setMessage(""); setError("");
+    try { await apiFetch(`/automation/daily-ai-mocks/admin/jobs/${encodeURIComponent(jobId)}/retry`, { method: "POST", body: JSON.stringify({}) }); setMessage("Failed job retry started."); await load(); }
+    catch (retryError) { setError(retryError.message || "Job could not be retried."); }
+    finally { setBusy(""); }
+  };
+
+  const inspectTest = async (testId) => {
+    try { const response = await apiFetch(`/automation/daily-ai-mocks/admin/tests/${encodeURIComponent(testId)}`); setPreview(response?.test || null); }
+    catch (previewError) { setError(previewError.message || "Test preview could not be loaded."); }
+  };
+
+  const archiveTest = async (testId) => {
+    setBusy(testId); setError(""); setMessage("");
+    try { await apiFetch(`/automation/daily-ai-mocks/admin/tests/${encodeURIComponent(testId)}/archive`, { method: "POST", body: JSON.stringify({}) }); setMessage("Test archived and removed from public listings."); await load(); }
+    catch (archiveError) { setError(archiveError.message || "Test could not be archived."); }
+    finally { setBusy(""); }
+  };
+
+  const publishReviewedTest = async (testId) => {
+    setBusy(testId); setError(""); setMessage("");
+    try { await apiFetch(`/automation/daily-ai-mocks/admin/tests/${encodeURIComponent(testId)}/publish`, { method: "POST", body: JSON.stringify({}) }); setMessage("Validated test published."); await load(); }
+    catch (publishError) { setError(publishError.message || "Test could not be published."); }
+    finally { setBusy(""); }
+  };
+
+  const update = (key, value) => setSettings((current) => ({ ...current, [key]: value }));
+  const families = ["SSC", "Railway", "Banking", "Police"];
+
+  return <div className="space-y-5">
+    <section className={panelCardClass()}>
+      <div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="font-display text-2xl text-white">Daily AI Mock Agent</h3><p className="mt-2 max-w-3xl text-sm text-slate-300">Creates three original practice tests per day for one family in the selected rotation: one full mock and two sectionals. It does not reproduce official PYQs. AI answer checks and source-domain matching do not replace review against official notices; human review is enabled by default.</p></div><button type="button" onClick={load} className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white">Refresh</button></div>
+      {error ? <p role="alert" className="mt-4 rounded-xl border border-rose-300/25 bg-rose-500/10 p-3 text-sm text-rose-100">{error}</p> : null}
+      {message ? <p role="status" className="mt-4 rounded-xl border border-emerald-300/25 bg-emerald-500/10 p-3 text-sm text-emerald-100">{message}</p> : null}
+      <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {[
+          ["MongoDB", dashboard?.databaseConnected ? "Connected" : "Unavailable"],
+          ["OpenAI", dashboard?.openAiConfigured ? "Configured" : "Missing key"],
+          ["Scheduler environment", dashboard?.schedulerRuntimeEnabled ? "Enabled" : "Disabled"],
+          ["Next run", dashboard?.nextScheduledRun || "Not scheduled"]
+        ].map(([label, value]) => <div key={label} className="rounded-xl border border-white/10 bg-[#081127] p-3"><p className="text-[10px] font-bold uppercase tracking-[.14em] text-slate-400">{label}</p><p className="mt-1 text-sm font-semibold text-white">{value}</p></div>)}
+      </div>
+    </section>
+
+    <section className={panelCardClass()}>
+      <h3 className="font-display text-xl text-white">Schedule and rotation</h3>
+      {settings ? <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <label className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#081127] p-3 text-sm text-slate-200">Automation enabled<input type="checkbox" checked={Boolean(settings.enabled)} onChange={(event) => update("enabled", event.target.checked)} /></label>
+        <label className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#081127] p-3 text-sm text-slate-200">Allow auto-publish after AI checks (no human review)<input type="checkbox" checked={Boolean(settings.autoPublish)} onChange={(event) => update("autoPublish", event.target.checked)} /></label>
+        <label className="rounded-xl border border-white/10 bg-[#081127] p-3 text-sm text-slate-300">Timezone<input value={settings.timezone || "Asia/Kolkata"} onChange={(event) => update("timezone", event.target.value)} className="mt-2 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-white" /></label>
+        <label className="rounded-xl border border-white/10 bg-[#081127] p-3 text-sm text-slate-300">Daily time<input type="time" value={settings.generationTime || "07:00"} onChange={(event) => update("generationTime", event.target.value)} className="mt-2 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-white" /></label>
+        <fieldset className="sm:col-span-2 xl:col-span-4"><legend className="mb-2 text-sm font-semibold text-slate-200">Exam family rotation · one family per day</legend><div className="flex flex-wrap gap-2">{families.map((family) => <label key={family} className="flex items-center gap-2 rounded-full border border-white/10 bg-[#081127] px-3 py-2 text-sm text-slate-200"><input type="checkbox" checked={(settings.examRotation || []).includes(family)} onChange={(event) => update("examRotation", event.target.checked ? [...(settings.examRotation || []), family] : (settings.examRotation || []).filter((item) => item !== family))} />{family}</label>)}</div></fieldset>
+        <div className="sm:col-span-2 xl:col-span-4 flex flex-wrap gap-3"><button type="button" onClick={saveSettings} disabled={busy === "settings"} className="rounded-xl bg-cyan-500 px-4 py-2 text-sm font-bold text-slate-950 disabled:opacity-60">{busy === "settings" ? "Saving…" : "Save schedule"}</button><button type="button" onClick={runNow} disabled={busy === "run" || !settings.enabled || !dashboard?.schedulerRuntimeEnabled || !dashboard?.databaseConnected || !dashboard?.openAiConfigured} className="rounded-xl border border-amber-300/30 bg-amber-400/10 px-4 py-2 text-sm font-bold text-amber-100 disabled:opacity-50">{busy === "run" ? "Generating…" : "Run today’s job"}</button><p className="self-center text-xs text-slate-400">Manual generation uses the same daily idempotency key; it cannot create extra sets for today.</p></div>
+      </div> : <p className="mt-3 text-sm text-slate-300">Load the dashboard after backend authentication.</p>}
+    </section>
+
+    <section className={panelCardClass()}>
+      <div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="font-display text-xl text-white">Versioned exam blueprints</h3><p className="mt-2 max-w-3xl text-sm text-slate-300">Use one blueprint per exam stage (for example, CBT-1 and CBT-2 separately). The starter below is only a shape example and is marked review_required. Verify its question mix, duration, marking and timing against the current official notice before approving. PYQ guidance must summarize patterns only; never paste question text.</p></div><button type="button" onClick={() => setBlueprintText(JSON.stringify(DAILY_AI_BLUEPRINT_TEMPLATE, null, 2))} className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-white">Load JSON shape</button></div>
+      <textarea aria-label="Blueprint JSON" spellCheck="false" value={blueprintText} onChange={(event) => setBlueprintText(event.target.value)} className="mt-4 min-h-[380px] w-full rounded-xl border border-white/10 bg-[#050c19] p-4 font-mono text-xs leading-5 text-cyan-100 outline-none focus:border-cyan-300/40" />
+      <button type="button" onClick={saveBlueprint} disabled={busy === "blueprint"} className="mt-3 rounded-xl border border-cyan-300/30 bg-cyan-400/10 px-4 py-2 text-sm font-bold text-cyan-100 disabled:opacity-60">{busy === "blueprint" ? "Saving…" : "Save blueprint version"}</button>
+      <div className="mt-5 grid gap-2 md:grid-cols-2">{(dashboard?.blueprints || []).map((blueprint) => <div key={`${blueprint.key}-${blueprint.version}`} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#081127] p-3"><div><p className="text-sm font-semibold text-white">{blueprint.examination} · v{blueprint.version}</p><p className="mt-1 text-xs text-slate-400">{blueprint.examFamily} · {blueprint.reviewStatus} · {blueprint.reviewNotes || "No review note"}</p></div><button type="button" onClick={() => setBlueprintText(JSON.stringify(blueprint, null, 2))} className="rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-cyan-100">Edit JSON</button></div>)}{!(dashboard?.blueprints || []).length ? <p className="rounded-xl border border-white/10 bg-[#081127] p-3 text-sm text-slate-300">No exam blueprints are configured. Create and approve one to enable generation.</p> : null}</div>
+    </section>
+
+    <section className={panelCardClass()}>
+      <div className="flex items-center justify-between gap-3"><h3 className="font-display text-xl text-white">Recent job history</h3><div className="flex flex-wrap gap-2 text-xs">{Object.entries(dashboard?.counts || {}).map(([status, count]) => <span key={status} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-slate-200">{status}: {count}</span>)}</div></div>
+      <div className="mt-4 space-y-2">{(dashboard?.jobs || []).map((job) => <div key={job._id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#081127] p-3 text-xs"><div><p className="font-semibold text-white">{job.localDate} · {job.jobKey}</p><p className="mt-1 text-slate-400">{job.failureReason || `${job.testIds?.length || 0} test records · ${job.metrics?.published || 0} published · ${job.metrics?.quarantined || 0} quarantined`}</p></div><div className="flex items-center gap-2"><span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-bold text-cyan-100">{job.status}</span>{job.status === "failed" ? <button type="button" onClick={() => retryJob(job._id)} disabled={busy === job._id} className="rounded-lg border border-amber-300/25 px-3 py-1.5 font-bold text-amber-100 disabled:opacity-50">Retry</button> : null}</div></div>)}{!(dashboard?.jobs || []).length ? <p className="rounded-xl border border-white/10 bg-[#081127] p-3 text-sm text-slate-300">No job has run yet.</p> : null}</div>
+      <div className="mt-5 space-y-2">{(dashboard?.tests || []).map((test) => <div key={test._id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#081127] p-3"><div><p className="text-sm font-semibold text-white">{test.title}</p><p className="mt-1 text-xs text-slate-400">{test.examFamily} · {test.testType} · {test.status} · {test.failureReason || (test.qualityChecks?.errors || []).join("; ") || "Quality checks recorded"}</p></div><div className="flex gap-2"><button type="button" onClick={() => inspectTest(test._id)} className="rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-cyan-100">Preview</button>{test.status === "quarantined" && test.qualityChecks?.passed === true ? <button type="button" onClick={() => publishReviewedTest(test._id)} disabled={busy === test._id} className="rounded-lg border border-emerald-300/20 px-3 py-1.5 text-xs font-semibold text-emerald-100 disabled:opacity-50">Approve & publish</button> : null}{test.status === "published" ? <button type="button" onClick={() => archiveTest(test._id)} disabled={busy === test._id} className="rounded-lg border border-rose-300/20 px-3 py-1.5 text-xs font-semibold text-rose-100 disabled:opacity-50">Archive</button> : null}</div></div>)}{!(dashboard?.tests || []).length ? <p className="rounded-xl border border-white/10 bg-[#081127] p-3 text-sm text-slate-300">No generated tests yet.</p> : null}</div>
+      {preview ? <div role="dialog" aria-modal="true" aria-label="Generated test preview" className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4" onClick={() => setPreview(null)}><div className="max-h-[85vh] w-full max-w-4xl overflow-auto rounded-2xl border border-cyan-300/25 bg-[#071126] p-5" onClick={(event) => event.stopPropagation()}><div className="flex items-center justify-between gap-3"><h4 className="text-lg font-bold text-white">Admin test preview · {preview.title}</h4><button type="button" onClick={() => setPreview(null)} className="rounded-lg border border-white/10 px-3 py-2 text-sm text-white">Close</button></div><pre className="mt-4 overflow-auto rounded-xl bg-black/30 p-4 text-xs leading-5 text-slate-200">{JSON.stringify(preview, null, 2)}</pre></div></div> : null}
+    </section>
+  </div>;
 }
 
 export function SscAnswerKeyAutomationPanel() {

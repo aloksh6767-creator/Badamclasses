@@ -7,7 +7,7 @@ import PdfViewer from "@/components/PdfViewer";
 import { resolvePdfAssetUrl } from "@/lib/pdfAssetUrl";
 import SecureYouTubePlayer from "@/components/live/SecureYouTubePlayer";
 import { apiFetch } from "@/lib/api";
-import { getCourseFallbackImage, resolveCourseImage } from "@/lib/courseImages";
+import { getCourseFallbackImage, resolveCourseDetailImage } from "@/lib/courseImages";
 import { buildCourseRouteId, matchCourseByRoute, normalizeCourseForRoute, normalizeCourseRouteValue } from "@/lib/courseIdentity";
 import { batches } from "@/lib/fixtures";
 import { DEFAULT_LIVE_CLASS_URL, filterDeletedCourses, filterDeletedCoursesFromStorage, readDeletedCourseKeys, readLocalCourses as readVisibleLocalCourses } from "@/lib/localCourseState";
@@ -393,6 +393,7 @@ export default function CourseDetailsPage() {
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState("");
   const [activeTab, setActiveTab] = useState("Classes");
+  const [activeOverviewTab, setActiveOverviewTab] = useState("details");
   const [activeClassSection, setActiveClassSection] = useState("");
   const [hasPurchased, setHasPurchased] = useState(false);
   const [accessChecked, setAccessChecked] = useState(false);
@@ -794,6 +795,8 @@ export default function CourseDetailsPage() {
   const courseTiming = course.classTiming || course.batchTime || "Flexible timing";
   const courseDuration = course.duration || `${course.months || 12} Months`;
   const courseLanguage = course.language || "Hindi + English";
+  const courseDetailImage = resolveCourseDetailImage(course);
+  const isWideFeaturedBanner = courseDetailImage.startsWith("/homepage-");
   const courseRating = Number(course.ratingAverage || 4.8);
   const enrolledCount = Number(course.studentCount || course.enrolledCount || course.ratingCount || 5000);
   const summaryItems = [
@@ -806,177 +809,78 @@ export default function CourseDetailsPage() {
   ];
 
   return (
-    <main className="mx-auto w-[92%] max-w-7xl py-10">
+    <main className="mx-auto min-h-screen w-[92%] max-w-7xl rounded-2xl border border-white/10 bg-[linear-gradient(155deg,rgba(10,23,43,0.94),rgba(5,14,29,0.98))] px-3 py-8 text-slate-100 shadow-[0_24px_80px_rgba(2,6,23,0.3)] sm:px-6 sm:py-10">
       {notice ? (
-        <div className="mb-6 rounded-xl border border-orange-300/40 bg-orange-500/10 p-4 text-orange-100">
+        <div className="mb-6 rounded-xl border border-orange-300/30 bg-orange-500/10 p-4 text-orange-100">
           {notice}
         </div>
       ) : null}
 
-      <section className="overflow-hidden rounded-[32px] border border-white/10 bg-card/60 p-4 shadow-[0_24px_80px_rgba(15,23,42,0.45)] sm:p-6">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-2xl border border-orange-300/20 bg-[#0c1734] px-5 py-3 text-center text-base font-semibold text-white shadow-[0_14px_35px_rgba(249,115,22,0.12)] sm:py-4 sm:text-lg">
-            Batch Detail
-          </div>
-          <div className="rounded-2xl border border-white/10 bg-white px-5 py-3 text-center text-base font-semibold text-slate-900 sm:py-4 sm:text-lg">
-            Batch Content
-          </div>
-        </div>
+      <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-sm text-slate-400">
+        <Link href="/" className="transition hover:text-orange-200">Home</Link><span aria-hidden="true">›</span>
+        <Link href="/batches" className="transition hover:text-orange-200">Batches</Link><span aria-hidden="true">›</span>
+        <span className="text-slate-200">{course.title}</span>
+      </nav>
+      <header className="mb-5">
+        <h1 className="text-2xl font-bold leading-tight text-white sm:text-3xl">{course.title}</h1>
+        <p className="mt-1 text-sm text-orange-200 sm:text-base">{course.subtitle || `Helpful for ${course.category || "all competitive exams"} and Other State Exams`}</p>
+      </header>
 
-        <div className="mt-5 grid gap-5">
-          <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#07122d] p-3 shadow-[0_22px_65px_rgba(2,8,23,0.36)]">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(249,115,22,0.24),transparent_38%),radial-gradient(circle_at_bottom_right,rgba(99,102,241,0.2),transparent_36%)]" />
-            <div className="absolute left-5 top-5 z-10 flex flex-wrap gap-2">
-              <span className="rounded-full bg-orange-500 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-white">
-                {course.isLatest ? "New Batch" : "Premium Batch"}
-              </span>
-              {liveClassVisible ? (
-                <span className="rounded-full border border-red-300/40 bg-red-500/20 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-red-100">
-                  Live Now
-                </span>
-              ) : null}
-            </div>
+      <section className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_368px]">
+        <div id="batch-details" className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b1630] p-3 shadow-[0_18px_48px_rgba(2,8,23,0.25)] sm:p-4">
+          <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[#071126]">
+            <span className="absolute left-3 top-3 z-10 rounded-full bg-orange-600 px-3 py-1 text-[11px] font-bold uppercase text-white">
+              {course.isLatest ? "New Batch" : "Batch"}
+            </span>
             <img
-              src={resolveCourseImage(course)}
+              src={courseDetailImage}
               alt={course.title}
               onError={(event) => {
                 event.currentTarget.onerror = null;
                 event.currentTarget.src = getCourseFallbackImage(course);
               }}
-              className="relative z-[1] aspect-video w-full rounded-2xl object-contain drop-shadow-[0_24px_42px_rgba(2,8,23,0.4)]"
+              className={`w-full object-contain ${isWideFeaturedBanner ? "aspect-[2132/738]" : "aspect-[1.48] sm:aspect-[1.5]"}`}
             />
           </div>
-
-          <div className="rounded-[28px] border border-white/10 bg-[#10214a] p-5 shadow-[0_22px_60px_rgba(2,8,23,0.32)] sm:p-6">
-            <p className="text-xs font-bold uppercase tracking-[0.28em] text-orange-300 sm:text-sm">Batch Summary</p>
-            <h1 className="mt-3 font-display text-3xl leading-tight text-white sm:text-4xl">{course.title}</h1>
-            <div className="mt-4 grid grid-cols-2 gap-2">
-              {summaryItems.map((item) => (
-                <div key={item.label} className="rounded-2xl border border-white/10 bg-white/[0.045] px-3 py-2.5">
-                  <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">{item.label}</span>
-                  <span className="mt-1 block truncate text-sm font-semibold text-slate-100">{item.value}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-5 rounded-2xl border border-orange-300/20 bg-orange-500/10 p-4">
-              <div className="flex flex-wrap items-end justify-between gap-3">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-orange-100">Course Fee</p>
-                  <p className="mt-1 text-4xl font-black text-orange-200">
-                    {"\u20B9"}
-                    {(hasOffer ? offerPrice : price).toLocaleString("en-IN")}
-                  </p>
-                </div>
-                {hasOffer ? (
-                  <span className="text-base text-slate-400 line-through">
-                    {"\u20B9"}
-                    {price.toLocaleString("en-IN")}
-                  </span>
-                ) : null}
-                <div className="text-right text-xs text-slate-300">
-                  <span className="block font-bold text-amber-200">{courseRating}/5 rating</span>
-                  <span>{course.startDate || "Admission open"}</span>
-                </div>
-              </div>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                {hasOffer ? (
-                  <span className="rounded-full bg-orange-500/20 px-3 py-1 text-xs font-semibold text-orange-100">
-                    {discountLabel || "Special Offer"}
-                  </span>
-                ) : null}
-                <span
-                  className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                    hasPurchased ? "bg-emerald-500/20 text-emerald-200" : "bg-white/10 text-slate-200"
-                  }`}
-                >
-                  {accessChecked ? (hasPurchased ? "Purchased Access" : "Locked Access") : "Checking Access"}
-                </span>
-                {liveCountdown ? (
-                  <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
-                    Ends in {liveCountdown.label}
-                  </span>
-                ) : null}
-              </div>
-            </div>
-
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              {hasPurchased ? (
-                <>
-                  <button
-                    onClick={() => setActiveTab("Classes")}
-                    className="btn-gradient btn-anim rounded-xl px-5 py-3 font-semibold text-white"
-                  >
-                    Open Access
-                  </button>
-                  <button
-                    onClick={() => setActiveTab("Sheets")}
-                    className="rounded-xl border border-white/20 px-5 py-3 font-semibold text-slate-100 transition hover:border-orange-300"
-                  >
-                    Open PDFs
-                  </button>
-                </>
-              ) : (
-                <>
-                  <Link href={`/checkout?course=${encodeURIComponent(course.routeId || course._id || course.title)}`} className="btn-gradient btn-anim rounded-xl px-5 py-3 text-center font-semibold text-white">
-                    Enroll Now
-                  </Link>
-                  {demoVideoUrl ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedVideo({
-                          title: demoVideoTitle,
-                          sources: [{ label: "Auto", url: demoVideoUrl }]
-                        });
-                        setSelectedQuality("Auto");
-                      }}
-                      className="rounded-xl border border-orange-300/40 bg-orange-500/10 px-5 py-3 font-semibold text-orange-100 transition hover:bg-orange-500/20"
-                    >
-                      Watch Demo Class
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => setActiveTab("Classes")}
-                      className="rounded-xl border border-white/20 px-5 py-3 font-semibold text-slate-100 transition hover:border-orange-300"
-                    >
-                      Preview Content
-                    </button>
-                  )}
-                </>
-              )}
-              {hasPurchased && demoVideoUrl ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedVideo({
-                      title: demoVideoTitle,
-                      sources: [{ label: "Auto", url: demoVideoUrl }]
-                    });
-                    setSelectedQuality("Auto");
-                  }}
-                  className="rounded-xl border border-orange-300/40 bg-orange-500/10 px-5 py-3 font-semibold text-orange-100 transition hover:bg-orange-500/20 sm:col-span-2"
-                >
-                  Watch Demo Class
-                </button>
-              ) : null}
-            </div>
-
-            <div className="mt-5 rounded-2xl border border-white/10 bg-[#0b1634]/80 p-4 text-sm leading-6 text-slate-300">
-              {course.description ||
-                "Comprehensive preparation with structured classes, sheets, tests, and mentor support."}
-            </div>
-            {course.notificationTitle || course.notificationMessage ? (
-              <div className="mt-4 rounded-2xl border border-orange-300/25 bg-orange-500/10 p-4 text-sm leading-6 text-orange-50">
-                {course.notificationTitle ? (
-                  <p className="font-semibold text-white">{course.notificationTitle}</p>
-                ) : null}
-                {course.notificationMessage ? (
-                  <p className={course.notificationTitle ? "mt-1 text-orange-100" : "text-orange-100"}>{course.notificationMessage}</p>
-                ) : null}
-              </div>
-            ) : null}
+          <div className="mt-3 grid grid-cols-2 border-b border-white/10 text-center text-sm font-semibold sm:text-base">
+            <button type="button" onClick={() => { setActiveOverviewTab("details"); document.getElementById("batch-details-info")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className={`border-b-2 px-2 py-3 transition ${activeOverviewTab === "details" ? "border-orange-400 text-orange-200" : "border-transparent text-slate-400 hover:text-orange-200"}`}>
+              Batch Details
+            </button>
+            <button type="button" onClick={() => { setActiveOverviewTab("content"); document.getElementById("batch-content")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className={`border-b-2 px-2 py-3 transition ${activeOverviewTab === "content" ? "border-orange-400 text-orange-200" : "border-transparent text-slate-400 hover:text-orange-200"}`}>
+              Batch Content
+            </button>
           </div>
+        </div>
+
+        <aside className="rounded-2xl border border-white/10 bg-[#0b1630] p-4 shadow-[0_18px_48px_rgba(2,8,23,0.25)] sm:p-5">
+          <img src={courseDetailImage} alt="" aria-hidden="true" className={`mb-4 w-full rounded-xl border border-white/10 bg-[#071126] object-contain ${isWideFeaturedBanner ? "aspect-[2132/738]" : "aspect-[1.7]"}`} />
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="text-2xl font-extrabold text-amber-300">{"\u20B9"}{(hasOffer ? offerPrice : price).toLocaleString("en-IN")}</span>
+            {hasOffer ? <span className="text-sm text-slate-400 line-through">{"\u20B9"}{price.toLocaleString("en-IN")}</span> : null}
+            {hasOffer ? <span className="ml-auto rounded-full bg-red-500/15 px-2.5 py-1 text-xs font-semibold text-red-200">{discountLabel || "Offer applied"}</span> : null}
+          </div>
+          {liveCountdown ? <p className="mt-2 text-xs text-slate-400">Offer ends in {liveCountdown.label}</p> : null}
+          {hasPurchased ? (
+            <button onClick={() => { setActiveOverviewTab("content"); setActiveTab("Classes"); document.getElementById("batch-content")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className="btn-gradient btn-anim mt-4 w-full rounded-xl px-4 py-3 font-bold text-white">Open Batch</button>
+          ) : (
+            <Link href={`/checkout?course=${encodeURIComponent(course.routeId || course._id || course.title)}`} className="btn-gradient btn-anim mt-4 block w-full rounded-xl px-4 py-3 text-center font-bold text-white">Join Now</Link>
+          )}
+          <p className="mt-3 text-center text-xs text-slate-400">{accessChecked ? (hasPurchased ? "Your batch access is active" : `${courseRating}/5 · Admission open`) : "Checking access"}</p>
+        </aside>
+      </section>
+
+      <section id="batch-details-info" className="mt-6 scroll-mt-24 rounded-2xl border border-white/10 bg-[#0b1630] p-5 shadow-[0_18px_48px_rgba(2,8,23,0.25)] sm:p-6">
+        <h2 className="text-xl font-bold text-white">About this batch</h2>
+        <p className="mt-2 text-sm leading-6 text-slate-300">{course.description || "Comprehensive preparation with structured classes, sheets, tests, and mentor support."}</p>
+        {summaryItems.length ? <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">{summaryItems.map((item) => <div key={item.label} className="rounded-xl border border-white/10 bg-[#071126] px-3 py-2"><span className="block text-[10px] font-bold uppercase tracking-wide text-slate-400">{item.label}</span><span className="mt-1 block truncate text-sm font-semibold text-slate-100">{item.value}</span></div>)}</div> : null}
+        {Array.isArray(course.highlights) && course.highlights.length ? <ul className="mt-4 grid gap-2 text-sm text-slate-200 sm:grid-cols-2">{course.highlights.map((item) => <li key={item} className="flex gap-2"><span className="text-emerald-300">✓</span>{item}</li>)}</ul> : null}
+        {course.notificationTitle || course.notificationMessage ? <div className="mt-4 rounded-xl border border-orange-300/25 bg-orange-500/10 p-4 text-sm text-orange-100">{course.notificationTitle ? <p className="font-semibold">{course.notificationTitle}</p> : null}{course.notificationMessage ? <p className="mt-1">{course.notificationMessage}</p> : null}</div> : null}
+      </section>
+
+      <section id="batch-content" className="mt-6 scroll-mt-24">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-xl font-bold text-white">Batch Content</h2>
+          {hasPurchased && demoVideoUrl ? <button type="button" onClick={() => { setSelectedVideo({ title: demoVideoTitle, sources: [{ label: "Auto", url: demoVideoUrl }] }); setSelectedQuality("Auto"); }} className="rounded-lg border border-orange-300/40 bg-orange-500/10 px-4 py-2 text-sm font-semibold text-orange-100 transition hover:bg-orange-500/20">Watch Demo Class</button> : null}
         </div>
 
         <div className="mt-8 grid gap-4 md:grid-cols-3">
@@ -1010,7 +914,7 @@ export default function CourseDetailsPage() {
               onClick={() => setActiveTab(tab)}
               className={`rounded-2xl px-5 py-3 text-base font-semibold transition sm:text-lg ${
                 activeTab === tab
-                  ? "bg-white text-slate-900 shadow-[0_16px_36px_rgba(255,255,255,0.14)]"
+                  ? "bg-gradient-to-r from-amber-300 to-orange-400 text-slate-950 shadow-[0_12px_30px_rgba(249,115,22,0.22)]"
                   : "border border-white/15 bg-[#0f1b3b] text-white hover:border-orange-300/60"
               }`}
             >

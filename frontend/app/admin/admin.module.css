@@ -1,34 +1,275 @@
 .workspace {
-  --admin-ink: #172033;
-  --admin-muted: #667085;
-  --admin-line: #e4e8f0;
-  --admin-indigo: #4f46e5;
-  --admin-indigo-soft: #eef2ff;
+  --admin-ink: #edf3ff;
+  --admin-muted: #9caeca;
+  --admin-line: #294261;
+  --admin-indigo: #f97316;
+  --admin-indigo-soft: rgb(249 115 22 / 14%);
   font-family: Inter, Geist, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(ellipse at 88% 0%, rgb(249 115 22 / 13%), transparent 38%),
+    radial-gradient(ellipse at 0% 100%, rgb(249 115 22 / 8%), transparent 34%),
+    #07172e;
+  background-attachment: fixed;
+  color: var(--admin-ink);
+  isolation: isolate;
+}
+
+.workspace :global(.admin-sidebar) {
+  border-color: #294261 !important;
+  background-color: #0d1d38 !important;
+  border-radius: 1.1rem !important;
+  box-shadow: 0 18px 42px rgb(0 0 0 / 24%) !important;
+}
+
+.workspace :global(.admin-sidebar .bg-indigo-600) {
+  background-color: var(--admin-indigo) !important;
+}
+
+.workspace :global(.admin-sidebar .focus-visible\:ring-indigo-500) {
+  --tw-ring-color: rgb(249 115 22 / 45%) !important;
+}
+
+.workspace :global(.admin-sidebar > div:first-child) {
+  border-color: #233954 !important;
+}
+
+.workspace :global(.admin-topbar) {
+  position: sticky;
+  border-color: #294261 !important;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 24%) !important;
+  background-color: rgb(11 27 51 / 96%) !important;
+}
+
+.workspace :global(.admin-topbar)::after {
+  position: absolute;
+  right: 1rem;
+  bottom: -1px;
+  left: 1rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #fb923c 22%, #f97316 50%, #fbbf24 78%, transparent);
+  content: "";
+  opacity: 0.7;
+}
+
+.workspace :global(.admin-content) {
+  padding-bottom: 2rem;
+}
+
+.workspace :global(.admin-content > section#dashboard > div:first-child h1) {
+  color: #f8fafc !important;
+}
+
+.workspace :global(.admin-kpi) {
+  position: relative;
+  overflow: hidden;
+  border-color: #294261 !important;
+  border-radius: 1rem !important;
+  color: #edf3ff !important;
+  background-color: #112442 !important;
+  box-shadow: 0 5px 18px rgb(0 0 0 / 20%) !important;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.workspace :global(.admin-kpi .text-slate-900),
+.workspace :global(.admin-kpi .text-slate-800),
+.workspace :global(.admin-section .text-slate-900),
+.workspace :global(.admin-section .text-slate-800) {
+  color: #edf3ff !important;
+}
+
+.workspace :global(.admin-kpi::before) {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, #fb923c, #ea580c);
+  content: "";
+}
+
+.workspace :global(.admin-kpi:hover) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 30%) !important;
+}
+
+.workspace :global(.admin-ops-strip),
+.workspace :global(.admin-section) {
+  background-color: rgb(13 29 54 / 96%) !important;
+  color: #edf3ff !important;
+  border-color: #294261 !important;
+}
+
+.workspace :global(.admin-analytics-card) {
+  border-color: #394766 !important;
+  background: #293650 !important;
+  box-shadow: 0 8px 22px rgb(20 30 52 / 14%) !important;
+}
+
+.workspace :global(.admin-analytics-card:hover) {
+  transform: translateY(-2px);
+  background: #303e5b !important;
+  box-shadow: 0 12px 28px rgb(20 30 52 / 20%) !important;
+}
+
+.workspace :global(.admin-analytics-label) {
+  color: #fdba74 !important;
+}
+
+.workspace :global(.admin-analytics-value) {
+  color: #ffffff !important;
+}
+
+.workspace :global(.admin-analytics-meta) {
+  color: #d1d9e8 !important;
+}
+
+.workspace :global(.admin-local-course [class*="bg-[#0b1634]"]),
+.workspace :global(.admin-local-course [class*="bg-[#081127]"]) {
+  border-color: #52617d !important;
+  color: #f8fafc !important;
+  background-color: #1e293b !important;
+  background-image: none !important;
+}
+
+.workspace :global(.admin-local-course [class*="text-white"]),
+.workspace :global(.admin-local-course [class*="text-slate-200"]),
+.workspace :global(.admin-local-course [class*="text-slate-300"]) {
+  color: #e2e8f0 !important;
+}
+
+.workspace :global(.admin-local-course input:not([type="checkbox"]):not([type="radio"])),
+.workspace :global(.admin-local-course select),
+.workspace :global(.admin-local-course textarea) {
+  border-color: #52617d !important;
+  color: #f8fafc !important;
+  background-color: #0f172a !important;
+}
+
+.workspace :global(.admin-local-course input::placeholder),
+.workspace :global(.admin-local-course textarea::placeholder) {
+  color: #94a3b8 !important;
+}
+
+.workspace :global(.admin-local-course option) {
+  color: #f8fafc;
+  background: #0f172a;
+}
+
+.workspace :global(.admin-local-course) {
+  color: #e2e8f0 !important;
+}
+
+.workspace :global(.admin-local-course > form),
+.workspace :global(.admin-local-course > div) {
+  border-color: #52617d !important;
+  color: #e2e8f0 !important;
+  background-color: #14213b !important;
+  background-image: none !important;
+}
+
+.workspace :global(.admin-local-course .text-white),
+.workspace :global(.admin-local-course .text-white\/90),
+.workspace :global(.admin-local-course .text-white\/80),
+.workspace :global(.admin-local-course .text-slate-100),
+.workspace :global(.admin-local-course .text-slate-200),
+.workspace :global(.admin-local-course .text-slate-300),
+.workspace :global(.admin-local-course .text-slate-700),
+.workspace :global(.admin-local-course .text-slate-800),
+.workspace :global(.admin-local-course .text-slate-900),
+.workspace :global(.admin-local-course .text-slate-400),
+.workspace :global(.admin-local-course .text-slate-500),
+.workspace :global(.admin-local-course table),
+.workspace :global(.admin-local-course th) {
+  color: #cbd5e1 !important;
+}
+
+.workspace :global(.admin-local-course .text-white),
+.workspace :global(.admin-local-course .text-slate-100),
+.workspace :global(.admin-local-course .text-slate-900) {
+  color: #f8fafc !important;
+}
+
+.workspace :global(.admin-local-course .text-orange-100),
+.workspace :global(.admin-local-course .text-orange-200),
+.workspace :global(.admin-local-course .text-amber-100) {
+  color: #fdba74 !important;
+}
+
+.workspace :global(.admin-local-course .text-emerald-100),
+.workspace :global(.admin-local-course .text-emerald-200) {
+  color: #6ee7b7 !important;
+}
+
+.workspace :global(.admin-local-course .text-rose-100),
+.workspace :global(.admin-local-course .text-rose-200),
+.workspace :global(.admin-local-course .text-red-100),
+.workspace :global(.admin-local-course .text-red-200) {
+  color: #fda4af !important;
+}
+
+.workspace :global(.admin-local-course tr:hover) {
+  background-color: #273650 !important;
+}
+
+.workspace :global(.admin-ops-strip) {
+  border-color: #294261 !important;
+  border-radius: 1rem !important;
+  background-color: #102440 !important;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 20%);
+}
+
+.workspace :global(.admin-section) {
+  border-color: #294261 !important;
+  border-radius: 1.1rem !important;
+  background-color: #0d1d38 !important;
+  color: #edf3ff !important;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 24%) !important;
+}
+
+.workspace :global(.admin-section > div:first-child) {
+  border-color: #233954 !important;
+}
+
+.workspace :global(.admin-sidebar .text-slate-900),
+.workspace :global(.admin-topbar .text-slate-900) {
+  color: #edf3ff !important;
 }
 
 .workspace :global(.admin-nav-link) {
-  color: #475467;
+  color: #c4d0e2;
 }
 
 .workspace :global(.admin-nav-link:hover) {
-  color: #27334a;
-  background: #f8f9fc;
+  color: #fdba74;
+  background: #142b49;
 }
 
 .workspace :global(.admin-nav-link.is-active) {
-  color: #4338ca;
-  background: #eef2ff;
+  color: #ffb15c;
+  background: linear-gradient(90deg, #172e4d, #1b3557);
+  box-shadow: inset 3px 0 #f97316, 0 3px 12px rgb(0 0 0 / 22%);
 }
 
 .workspace :global(.admin-nav-link.is-active .admin-nav-icon) {
   color: #ffffff;
-  background: #4f46e5;
+  background: #f97316;
 }
 
 .workspace :global(.admin-nav-icon) {
-  color: #64748b;
-  background: #f1f5f9;
+  color: #a9bad1;
+  background: #1a3150;
+}
+
+.workspace :global(.admin-nav-link.is-active .admin-nav-icon) {
+  box-shadow: 0 3px 8px rgb(194 65 12 / 20%);
+}
+
+.workspace :global(button[class*="hover:border-indigo"]:hover,
+  button[class*="hover:bg-indigo"]:hover,
+  a[class*="hover:bg-indigo"]:hover) {
+  --tw-border-opacity: 1;
+  border-color: #7c3f1d !important;
+  color: #fdba74 !important;
+  background-color: #1b3557 !important;
 }
 
 .workspace :global(.text-white),
@@ -39,12 +280,176 @@
 }
 
 .workspace :global(.text-slate-300) {
-  color: #475467 !important;
+  color: #c4d0e2 !important;
 }
 
 .workspace :global(.text-slate-400),
 .workspace :global(.text-slate-500) {
   color: var(--admin-muted) !important;
+}
+
+.workspace :global(.text-slate-600),
+.workspace :global(.text-slate-700),
+.workspace :global(.text-slate-800),
+.workspace :global(.text-slate-900) {
+  color: #dce8f8 !important;
+}
+
+.workspace :global(.text-indigo-600),
+.workspace :global(.text-violet-700),
+.workspace :global(.text-violet-800) {
+  color: #fdba74 !important;
+}
+
+.workspace :global(.bg-white) {
+  background-color: #102440 !important;
+}
+
+.workspace :global(.bg-slate-50),
+.workspace :global(.bg-slate-100),
+.workspace :global(.bg-violet-50) {
+  background-color: #142b49 !important;
+  color: #dce8f8 !important;
+}
+
+.workspace :global(.border-slate-100),
+.workspace :global(.border-slate-200),
+.workspace :global(.border-violet-200) {
+  border-color: #294261 !important;
+}
+
+.workspace :global([class*="from-white"]) {
+  --tw-gradient-from: #102440 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(16 36 64 / 0%) var(--tw-gradient-to-position) !important;
+}
+
+.workspace :global([class*="to-violet-50"]) {
+  --tw-gradient-to: #142b49 var(--tw-gradient-to-position) !important;
+}
+
+.workspace :global([class*="from-violet-"]) {
+  --tw-gradient-from: #f97316 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: #ea580c var(--tw-gradient-to-position) !important;
+}
+
+.workspace :global(.bg-violet-700) {
+  background-color: #f97316 !important;
+  color: #ffffff !important;
+}
+
+/* Keep embedded instructor controls legible on the navy workspace. */
+.workspace :global(.admin-instructor-embed) {
+  color: #e2e8f0 !important;
+}
+
+.workspace :global(.admin-instructor-embed .text-white),
+.workspace :global(.admin-instructor-embed .text-white\/90),
+.workspace :global(.admin-instructor-embed .text-white\/80),
+.workspace :global(.admin-instructor-embed .text-slate-900),
+.workspace :global(.admin-instructor-embed .text-slate-800),
+.workspace :global(.admin-instructor-embed .text-slate-700),
+.workspace :global(.admin-instructor-embed .text-slate-300) {
+  color: #e2e8f0 !important;
+}
+
+.workspace :global(.admin-instructor-embed .text-slate-100),
+.workspace :global(.admin-instructor-embed .text-slate-200),
+.workspace :global(.admin-instructor-embed .text-slate-400),
+.workspace :global(.admin-instructor-embed .text-slate-500),
+.workspace :global(.admin-instructor-embed th),
+.workspace :global(.admin-instructor-embed table) {
+  color: #cbd5e1 !important;
+}
+
+.workspace :global(.admin-instructor-embed .text-emerald-100),
+.workspace :global(.admin-instructor-embed .text-emerald-200) {
+  color: #6ee7b7 !important;
+}
+
+.workspace :global(.admin-instructor-embed .text-rose-100),
+.workspace :global(.admin-instructor-embed .text-rose-200) {
+  color: #fda4af !important;
+}
+
+.workspace :global(.admin-instructor-embed tr:hover) {
+  background-color: #273650 !important;
+}
+
+/* Keep the course editor aligned with the navy admin workspace. */
+.workspace :global(.admin-local-course) {
+  border-color: #30496a !important;
+  border-radius: 1rem;
+  color: var(--admin-ink) !important;
+  background: #102440 !important;
+}
+
+.workspace :global(.admin-local-course > form),
+.workspace :global(.admin-local-course > div),
+.workspace :global(.admin-local-course [class*="bg-[#0b1634]"],
+  .admin-local-course [class*="bg-[#081127]"]) {
+  border-color: #30496a !important;
+  color: var(--admin-ink) !important;
+  background: #142b49 !important;
+  background-image: none !important;
+}
+
+.workspace :global(.admin-local-course .text-white),
+.workspace :global(.admin-local-course .text-white\/90),
+.workspace :global(.admin-local-course .text-white\/80),
+.workspace :global(.admin-local-course .text-slate-100),
+.workspace :global(.admin-local-course .text-slate-200),
+.workspace :global(.admin-local-course .text-slate-300),
+.workspace :global(.admin-local-course .text-slate-400),
+.workspace :global(.admin-local-course .text-slate-500),
+.workspace :global(.admin-local-course table),
+.workspace :global(.admin-local-course th) {
+  color: #c4d0e2 !important;
+}
+
+.workspace :global(.admin-local-course .text-white),
+.workspace :global(.admin-local-course .text-slate-100),
+.workspace :global(.admin-local-course .text-slate-200) {
+  color: var(--admin-ink) !important;
+}
+
+.workspace :global(.admin-local-course .text-orange-100),
+.workspace :global(.admin-local-course .text-orange-200),
+.workspace :global(.admin-local-course .text-amber-100) {
+  color: #fdba74 !important;
+}
+
+.workspace :global(.admin-local-course .text-emerald-100),
+.workspace :global(.admin-local-course .text-emerald-200) {
+  color: #6ee7b7 !important;
+}
+
+.workspace :global(.admin-local-course .text-rose-100),
+.workspace :global(.admin-local-course .text-rose-200),
+.workspace :global(.admin-local-course .text-red-100),
+.workspace :global(.admin-local-course .text-red-200) {
+  color: #fda4af !important;
+}
+
+.workspace :global(.admin-local-course input:not([type="checkbox"]):not([type="radio"]),
+  .admin-local-course select,
+  .admin-local-course textarea) {
+  border-color: #30496a !important;
+  color: var(--admin-ink) !important;
+  background-color: #0b1b33 !important;
+}
+
+.workspace :global(.admin-local-course input::placeholder,
+  .admin-local-course textarea::placeholder) {
+  color: #9caeca !important;
+}
+
+.workspace :global(.admin-local-course option) {
+  color: var(--admin-ink) !important;
+  background: #0b1b33 !important;
+}
+
+.workspace :global(.admin-local-course tr:hover) {
+  background-color: #1b3557 !important;
 }
 
 .workspace :global(.text-orange-100),
@@ -64,18 +469,19 @@
   border-color: var(--admin-line) !important;
 }
 
-.workspace :global([class*="bg-[#0b1634]"],
-  [class*="bg-[#081127]"],
-  [class*="bg-card"],
-  [class*="bg-white/5"],
-  [class*="bg-white/10"],
-  [class*="bg-white/15"]) {
-  background-color: #f8fafc !important;
+.workspace :global([class*="bg-[#0b1634]"]),
+.workspace :global([class*="bg-[#081127]"]),
+.workspace :global([class*="bg-card"]),
+.workspace :global([class*="bg-white/5"]),
+.workspace :global([class*="bg-white/10"]),
+.workspace :global([class*="bg-white/15"]) {
+  background-color: #102440 !important;
   background-image: none !important;
 }
 
-.workspace :global([class*="bg-[radial-gradient"], [class*="bg-[linear-gradient"]) {
-  background-color: #ffffff !important;
+.workspace :global([class*="bg-[radial-gradient"]),
+.workspace :global([class*="bg-[linear-gradient"]) {
+  background-color: #102440 !important;
   background-image: none !important;
 }
 
@@ -86,60 +492,60 @@
   background-color: var(--admin-indigo-soft) !important;
 }
 
-.workspace :global(button[class*="bg-orange-500"],
-  button[class*="bg-orange-400"],
-  button[class*="bg-cyan-500"],
-  button[class*="bg-cyan-400"],
-  a[class*="bg-orange-500"]) {
+.workspace :global(button[class*="bg-orange-500"]),
+.workspace :global(button[class*="bg-orange-400"]),
+.workspace :global(button[class*="bg-cyan-500"]),
+.workspace :global(button[class*="bg-cyan-400"]),
+.workspace :global(a[class*="bg-orange-500"]) {
   border-color: var(--admin-indigo) !important;
   color: #ffffff !important;
   background: var(--admin-indigo) !important;
 }
 
-.workspace :global(button[class*="bg-orange-500"]:hover,
-  button[class*="bg-orange-400"]:hover,
-  button[class*="bg-cyan-500"]:hover,
-  button[class*="bg-cyan-400"]:hover,
-  a[class*="bg-orange-500"]:hover) {
-  background: #4338ca !important;
+.workspace :global(button[class*="bg-orange-500"]:hover),
+.workspace :global(button[class*="bg-orange-400"]:hover),
+.workspace :global(button[class*="bg-cyan-500"]:hover),
+.workspace :global(button[class*="bg-cyan-400"]:hover),
+.workspace :global(a[class*="bg-orange-500"]:hover) {
+  background: #ea580c !important;
 }
 
 .workspace :global(.text-emerald-100),
 .workspace :global(.text-emerald-200) {
-  color: #047857 !important;
+  color: #6ee7b7 !important;
 }
 
 .workspace :global(.text-rose-100),
 .workspace :global(.text-rose-200) {
-  color: #be123c !important;
+  color: #fda4af !important;
 }
 
-.workspace :global(input:not([type="checkbox"]):not([type="radio"]),
-  select,
-  textarea) {
-  border-color: #d0d5dd !important;
-  color: #172033 !important;
-  background-color: #ffffff !important;
+.workspace :global(input:not([type="checkbox"]):not([type="radio"])),
+.workspace :global(select),
+.workspace :global(textarea) {
+  border-color: #385172 !important;
+  color: #edf3ff !important;
+  background-color: #0b1b33 !important;
 }
 
 .workspace :global(input::placeholder),
 .workspace :global(textarea::placeholder) {
-  color: #98a2b3 !important;
+  color: #9caeca !important;
 }
 
 .workspace :global(input:focus),
 .workspace :global(select:focus),
 .workspace :global(textarea:focus) {
-  border-color: #818cf8 !important;
-  box-shadow: 0 0 0 3px rgb(99 102 241 / 12%);
+  border-color: #fb923c !important;
+  box-shadow: 0 0 0 3px rgb(249 115 22 / 14%);
 }
 
 .workspace :global(table) {
-  color: #344054;
+  color: #cbd5e1;
 }
 
 .workspace :global(th) {
-  color: #667085 !important;
+  color: #9caeca !important;
   font-weight: 600;
 }
 
@@ -149,7 +555,7 @@
 }
 
 .workspace :global(tr:hover) {
-  background-color: #f8f9fc;
+  background-color: #18314f;
 }
 
 .workspace :global(a:focus-visible),
@@ -157,7 +563,7 @@
 .workspace :global(input:focus-visible),
 .workspace :global(select:focus-visible),
 .workspace :global(textarea:focus-visible) {
-  outline: 2px solid #6366f1;
+  outline: 2px solid #f97316;
   outline-offset: 2px;
 }
 

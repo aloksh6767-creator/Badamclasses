@@ -63,8 +63,8 @@ export default function CourseCard({ course, purchased = false }) {
           </span>
         </div>
         {course.liveClassEnabled ? (
-          <span className="absolute right-3 top-3 z-10 rounded-full border border-red-300/40 bg-red-500/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-red-100">
-            LIVE NOW
+          <span className="live-badge z-10 !left-auto !right-3 !top-3 !bg-red-500" aria-label="Live classes included with this course">
+            LIVE CLASS
           </span>
         ) : hasRecording ? (
           <span className="absolute right-3 top-3 z-10 rounded-full border border-emerald-300/40 bg-emerald-500/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-100">

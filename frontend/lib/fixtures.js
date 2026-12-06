@@ -34,6 +34,19 @@ export const batches = [
     highlights: ["Daily live classes", "SSC CGL, CHSL, CPO, MTS, and Steno", "PDF notes and test series"]
   },
   {
+    id: "vardi-batch-2",
+    title: "Vardi Batch 2.0 Foundation Batch",
+    instructor: "Badam Sir",
+    duration: "2 Years",
+    months: 24,
+    category: "State Police",
+    priceValue: 1199,
+    isLatest: true,
+    image: "/vardi-batch-2-banner.webp",
+    highlights: ["Live classes", "PDF notes and practice sets", "Mock tests and doubt support", "Delhi, UP, Bihar, and State Police exams", "SSC, Railway, and competitive exams", "Target 2027", "Free test series"],
+    description: "Foundation batch for police recruitment exams with live classes, PDF notes, practice sets, mock tests, and doubt support. Includes 2 years validity and a free test series."
+  },
+  {
     id: "phoolbagh-branch-new-batch-2026",
     title: "Phoolbagh Branch New Batch 2.0",
     instructor: "Badam Sir",

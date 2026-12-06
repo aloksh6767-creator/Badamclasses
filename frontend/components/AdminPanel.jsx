@@ -9,12 +9,14 @@ import { logout } from "@/lib/auth";
 import { buildDefaultAdminWorkspace, readAdminWorkspace, writeAdminWorkspace } from "@/lib/adminWorkspace";
 import { filterDeletedCourses, readLocalCourses } from "@/lib/localCourseState";
 import LiveChatInbox from "@/components/admin/LiveChatInbox";
+import TestRankManagementPanel from "@/components/admin/TestRankManagementPanel";
 import LocalCourseManager from "@/components/admin/LocalCourseManager";
 import {
   AIInsightsPanel,
   AnnouncementTickerEditor,
   EnquiryPopupEditor,
   AutomationOpsPanel,
+  DailyAiMockAgentPanel,
   CouponManager,
   DashboardAnalytics,
   MediaLibrary,
@@ -49,11 +51,11 @@ const moduleSections = [
     id: "students",
     title: "Student Management",
     kicker: "Students",
-    description: "Student records, payment history, login status, attendance, and support visibility.",
+    description: "Browse real student account records and find their matching confirmed course enrollments.",
     points: [
-      "Add or edit student profile, phone, email, and assigned batch",
-      "Track payment history, attendance, and test performance",
-      "Review login status, blocked access, and follow-up flags"
+      "Search auth-backed student names, email, and phone",
+      "Review saved course enrollments and exam activity",
+      "Account editing and suspension are not available in this console"
     ]
   },
   {
@@ -84,12 +86,30 @@ const moduleSections = [
     id: "mock-tests",
     title: "Mock Test System",
     kicker: "Tests",
-    description: "Online mock test management with links, uploaded files, status, and student-facing visibility.",
+    description: "Course PDF/mock assignment tools and legacy browser-local mock metadata drafts.",
     points: [
-      "Upload or link online mock tests from admin panel",
-      "Publish or draft tests for student-facing Mock Tests page",
-      "Keep questions, duration, difficulty, and exam labels updated"
+      "Assign published PDF mocks to purchased courses",
+      "Legacy mock metadata entries stay in this browser workspace",
+      "Use Exam Management for server-backed exam questions and publication"
     ]
+  },
+  {
+    id: "test-rank-ops",
+    title: "Exam Management",
+    kicker: "TestRank",
+    description: "Manage server-backed TestRank exams, validated question imports, schedules, student records, verified rankings, analytics, and audit history.",
+    points: [
+      "Create test drafts with answer and duplicate checks",
+      "Review real submissions, student accounts, and confirmed enrollments",
+      "Restrict exam operations to authenticated administrators"
+    ]
+  },
+  {
+    id: "daily-ai-mocks",
+    title: "Daily AI Mock Agent",
+    kicker: "Daily AI",
+    description: "Configure reviewed exam blueprints, the daily rotation and the backend generation schedule.",
+    points: ["One full and two sectional tests per day", "Official blueprint review before generation", "Quality checks, quarantine and job history"]
   },
   {
     id: "ssc-answer-keys",
@@ -106,11 +126,11 @@ const moduleSections = [
     id: "payments",
     title: "Payment & Invoice",
     kicker: "Payments",
-    description: "Track checkout status, payment outcomes, coupon logic, and receipts.",
+    description: "Review confirmed course enrollments and the transaction references currently saved by checkout.",
     points: [
-      "Paid, pending, failed, and refunded payment visibility",
-      "Coupon code flow and transaction search",
-      "Invoice-ready payment records"
+      "Search confirmed enrollment and gateway references",
+      "View amounts using each enrollment currency",
+      "Failed checkouts, subscriptions, and coupon redemptions are not stored in the current backend"
     ]
   },
   {
@@ -592,8 +612,16 @@ export default function AdminPanel({ user, warning = "" }) {
 
           if (module.id === "students") {
             return (
-              <SectionShell key={module.id} module={module} badge="CRUD active">
-                <UserManagement workspace={workspace} setWorkspace={setWorkspace} />
+              <SectionShell key={module.id} module={module} badge="Live TestRank records in Exam Management">
+                <div className="rounded-xl border border-violet-200 bg-violet-50 p-4">
+                  <p className="text-sm text-slate-700">The live student directory and exam history are shown in the server-backed Exam Management console.</p>
+                  <Link href="#test-rank-ops" className="mt-3 inline-flex min-h-10 items-center rounded-lg bg-violet-700 px-4 text-sm font-semibold text-white hover:bg-violet-800">Open Exam Management</Link>
+                </div>
+                <details className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4">
+                  <summary className="cursor-pointer text-sm font-semibold text-amber-900">Legacy local roster workspace</summary>
+                  <p className="mt-2 text-xs leading-5 text-amber-900">These locally saved roster notes are not connected to student authentication accounts.</p>
+                  <div className="mt-4"><UserManagement workspace={workspace} setWorkspace={setWorkspace} /></div>
+                </details>
               </SectionShell>
             );
           }
@@ -619,19 +647,40 @@ export default function AdminPanel({ user, warning = "" }) {
 
           if (module.id === "payments") {
             return (
-              <SectionShell key={module.id} module={module} badge="Tracking active">
-                <div className="space-y-5">
-                  <OrdersAndPayments workspace={workspace} setWorkspace={setWorkspace} />
-                  <CouponManager workspace={workspace} setWorkspace={setWorkspace} />
+              <SectionShell key={module.id} module={module} badge="Confirmed enrollments are server-backed">
+                <div className="rounded-xl border border-violet-200 bg-violet-50 p-4">
+                  <p className="text-sm text-slate-700">Use the Payments view in Exam Management to search confirmed enrollments and transaction references.</p>
+                  <Link href="#test-rank-ops" className="mt-3 inline-flex min-h-10 items-center rounded-lg bg-violet-700 px-4 text-sm font-semibold text-white hover:bg-violet-800">Open Exam Management</Link>
                 </div>
+                <details className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4">
+                  <summary className="cursor-pointer text-sm font-semibold text-amber-900">Legacy local order and coupon workspace</summary>
+                  <p className="mt-2 text-xs leading-5 text-amber-900">These entries are browser-local drafts and do not affect Razorpay checkout, subscriptions, or coupon redemption.</p>
+                  <div className="mt-4 space-y-5"><OrdersAndPayments workspace={workspace} setWorkspace={setWorkspace} /><CouponManager workspace={workspace} setWorkspace={setWorkspace} /></div>
+                </details>
               </SectionShell>
             );
           }
 
           if (module.id === "mock-tests") {
             return (
-              <SectionShell key={module.id} module={module} badge="Online mock upload active">
+              <SectionShell key={module.id} module={module} badge="Course PDF assignment API + local drafts">
                 <OnlineMockTestManager workspace={workspace} setWorkspace={setWorkspace} />
+              </SectionShell>
+            );
+          }
+
+          if (module.id === "test-rank-ops") {
+            return (
+              <SectionShell key={module.id} module={module} badge="Admin API + role checks">
+                <TestRankManagementPanel />
+              </SectionShell>
+            );
+          }
+
+          if (module.id === "daily-ai-mocks") {
+            return (
+              <SectionShell key={module.id} module={module} badge="Backend controls">
+                <DailyAiMockAgentPanel />
               </SectionShell>
             );
           }
@@ -689,7 +738,7 @@ export default function AdminPanel({ user, warning = "" }) {
                   <EnquiryPopupEditor />
                   <AnnouncementTickerEditor />
                   <NotificationCenter workspace={workspace} setWorkspace={setWorkspace} />
-                  <div className="rounded-3xl border border-white/10 bg-card/40 p-4 lg:p-6">
+                  <div className="admin-instructor-embed rounded-3xl border border-white/10 bg-card/40 p-4 lg:p-6">
                     <InstructorPage embedded initialTab={module.embeddedTab} hideTitle hideTabNav />
                   </div>
                 </div>
@@ -708,7 +757,7 @@ export default function AdminPanel({ user, warning = "" }) {
           if (module.embeddedTab) {
             return (
               <SectionShell key={module.id} module={module} badge="Connected module">
-                <div className="rounded-3xl border border-white/10 bg-card/40 p-4 lg:p-6">
+                <div className="admin-instructor-embed rounded-3xl border border-white/10 bg-card/40 p-4 lg:p-6">
                   <InstructorPage embedded initialTab={module.embeddedTab} hideTitle hideTabNav />
                 </div>
               </SectionShell>

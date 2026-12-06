@@ -72,6 +72,24 @@ const LEGACY_GENERIC_BANNERS = new Set([
   "/ssc-complete.jpg"
 ]);
 
+const CURRENT_FEATURED_DETAIL_BANNERS = [
+  {
+    matches: (id, title) => id.includes("recorded") || title.includes("recorded batch"),
+    image: "/homepage-recorded-batch-banner.png",
+    legacy: new Set(["/recorded-batch.webp", "/recorded-batch-2-2026.webp"])
+  },
+  {
+    matches: (id, title) => id.includes("railway-foundation") || title.includes("railway foundation"),
+    image: "/homepage-railway-foundation-banner.png",
+    legacy: new Set(["/railway-batch-banner-new.webp"])
+  },
+  {
+    matches: (id, title) => id.includes("ssc-complete") || title.includes("ssc foundation") || title.includes("ssc complete"),
+    image: "/homepage-ssc-foundation-banner.png",
+    legacy: new Set(["/ssc-complete.webp", "/ssc-complete-batch-2026.webp"])
+  }
+];
+
 const getAssetPath = (value = "") => {
   try {
     return new URL(String(value), "https://badamclasses.local").pathname;
@@ -113,4 +131,18 @@ export const resolveCourseImage = (course) => {
   }
   if (!isPlaceholderImage(candidate)) return candidate;
   return fallbackImage;
+};
+
+export const resolveCourseDetailImage = (course) => {
+  const id = String(course?.id || course?._id || course?.routeId || "").trim().toLowerCase();
+  const title = String(course?.title || "").trim().toLowerCase();
+  const candidate = course?.image || course?.thumbnail || course?.imageUrl || "";
+  const candidatePath = getAssetPath(candidate);
+  const featuredBanner = CURRENT_FEATURED_DETAIL_BANNERS.find((entry) => entry.matches(id, title));
+
+  if (featuredBanner && (isPlaceholderImage(candidate) || featuredBanner.legacy.has(candidatePath))) {
+    return featuredBanner.image;
+  }
+
+  return resolveCourseImage(course);
 };
