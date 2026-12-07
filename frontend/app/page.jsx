@@ -1025,6 +1025,7 @@ export default function HomePage() {
           ))}
         </nav>
 
+        {userName ? (
         <div className="app-home-overview__columns">
           <section className="app-panel" aria-labelledby="my-courses-heading">
             <div className="app-panel__heading">
@@ -1047,6 +1048,7 @@ export default function HomePage() {
           </section>
 
         </div>
+        ) : null}
       </section>
 
       <section className="animate-reveal mb-10 grid gap-4 lg:grid-cols-[1.15fr_.85fr]" aria-label="Your learning progress">
