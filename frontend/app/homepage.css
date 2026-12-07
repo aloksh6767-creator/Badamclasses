@@ -254,8 +254,7 @@
 .homepage-main .app-quick-access__card--weekly .app-quick-access__icon { border-color: rgba(45,212,191,.3); background: rgba(13,148,136,.16); color: #5eead4; }
 .homepage-main .app-quick-access__card:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 3px; }
 .homepage-progress-card,
-.homepage-rhythm-card { min-width: 0; overflow: hidden; border-radius: 1.55rem; padding: clamp(1rem,2.2vw,1.65rem); box-s
-hadow: 0 20px 54px rgba(2,6,23,.25),inset 0 1px rgba(255,255,255,.035); }
+.homepage-rhythm-card { min-width: 0; overflow: hidden; border-radius: 1.55rem; padding: clamp(1rem,2.2vw,1.65rem); box-shadow: 0 20px 54px rgba(2,6,23,.25),inset 0 1px rgba(255,255,255,.035); }
 .homepage-progress-card { border: 1px solid rgba(129,140,248,.45); background: radial-gradient(ellipse at 88% 15%,rgba(99,102,241,.2),transparent 37%),linear-gradient(140deg,rgba(30,41,99,.68),rgba(9,18,40,.97) 65%); }
 .homepage-rhythm-card { border: 1px solid rgba(249,115,22,.42); background: radial-gradient(ellipse at 100% 85%,rgba(249,115,22,.15),transparent 42%),linear-gradient(145deg,rgba(70,25,28,.58),rgba(15,23,42,.96) 65%); }
 .homepage-dashboard-heading { display: flex; min-width: 0; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem; }
@@ -641,4 +640,3 @@ hadow: 0 20px 54px rgba(2,6,23,.25),inset 0 1px rgba(255,255,255,.035); }
     line-height: 1.65;
   }
 }
-
