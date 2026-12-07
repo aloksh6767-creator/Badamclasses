@@ -439,8 +439,7 @@ const examIconMap = {
     </svg>
   ),
   banking: (
-    <svg viewBox="0 0 24 24" className="h-5 w-5 text-orange-200" fill="none" stroke="currentColo
-r" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" className="h-5 w-5 text-orange-200" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
       <path d="M3 10h18" />
       <path d="M5 10v8" />
       <path d="M9 10v8" />
@@ -908,8 +907,7 @@ export default function HomePage() {
       <div className="mb-5 flex justify-center sm:mb-6">
         <div className="relative isolate grid min-h-[74px] w-full max-w-[520px] grid-cols-2 rounded-full border border-violet-200/30 bg-[#070810] p-1.5 shadow-[0_8px_28px_rgba(5,8,25,.45),0_0_22px_rgba(91,33,182,.2)] ring-1 ring-white/[.04] sm:min-h-[76px]">
           <span aria-hidden="true" className="nav-switch-indicator nav-switch-home absolute inset-y-1.5 left-1.5 z-0 w-[calc(50%-6px)] rounded-full bg-gradient-to-r from-violet-700 via-violet-600 to-indigo-600 shadow-[0_4px_18px_rgba(91,33,182,.5)]" />
-          <a href="/" aria-label="Open Badam Classes homepage" aria-current="page" className="relative z-10 flex min-w-0 items-center justify-center gap-1.5 rounded-full px-1.5 text-[clamp(12px,3.7vw,15px)] font-bold tracking-tight text-white transition-colors duration-300 hover:brightness-110 focus-visi
-ble:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 min-[360px]:gap-2.5 min-[360px]:px-2.5 sm:gap-3 sm:px-4 sm:text-base">
+          <a href="/" aria-label="Open Badam Classes homepage" aria-current="page" className="relative z-10 flex min-w-0 items-center justify-center gap-1.5 rounded-full px-1.5 text-[clamp(12px,3.7vw,15px)] font-bold tracking-tight text-white transition-colors duration-300 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 min-[360px]:gap-2.5 min-[360px]:px-2.5 sm:gap-3 sm:px-4 sm:text-base">
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/[.14] text-white ring-1 ring-white/20 min-[360px]:h-9 min-[360px]:w-9 sm:h-10 sm:w-10">
               <svg viewBox="0 0 24 24" className="h-4 w-4 min-[360px]:h-[18px] min-[360px]:w-[18px] sm:h-5 sm:w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-7h6v7"/></svg>
             </span>
@@ -1094,8 +1092,7 @@ ble:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 min-[360px]:ga
       </section>
 
       <section className="animate-reveal mb-10 grid gap-4 lg:grid-cols-[.85fr_1.15fr]" aria-label="BadamClasses teaching team">
-        <div className="overflow-hidden rounded-[26px] border border-orange-300/20 bg-[linear-gradient(145deg,rgba(251,146,60,.13),rgba(13,26,58,.88))] p-5 sm:p-6"><div className="flex items-center gap-4"><img src="/new-logo.webp" alt="BadamClasses founder" className="h-16 w-16 rounded-2xl border border-orange-200/25 object-cover" /><div><p className="text-[11px] font-bold uppercase tracking-[0.24em]
- text-orange-200">Founder&apos;s vision</p><h2 className="mt-1 font-display text-2xl font-semibold text-white">Learn with purpose.</h2></div></div><p className="mt-5 text-sm leading-6 text-slate-300">Every class, PDF and test is designed to make focused preparation feel simple, consistent and achievable for every aspirant.</p><Link href="/about" className="mt-5 inline-flex rounded-xl border border-orange-300/35 px-4 py-2.5 text-sm font-bold text-orange-100 transition hover:bg-orange-400/10">Read our story →</Link></div>
+        <div className="overflow-hidden rounded-[26px] border border-orange-300/20 bg-[linear-gradient(145deg,rgba(251,146,60,.13),rgba(13,26,58,.88))] p-5 sm:p-6"><div className="flex items-center gap-4"><img src="/new-logo.webp" alt="BadamClasses founder" className="h-16 w-16 rounded-2xl border border-orange-200/25 object-cover" /><div><p className="text-[11px] font-bold uppercase tracking-[0.24em] text-orange-200">Founder&apos;s vision</p><h2 className="mt-1 font-display text-2xl font-semibold text-white">Learn with purpose.</h2></div></div><p className="mt-5 text-sm leading-6 text-slate-300">Every class, PDF and test is designed to make focused preparation feel simple, consistent and achievable for every aspirant.</p><Link href="/about" className="mt-5 inline-flex rounded-xl border border-orange-300/35 px-4 py-2.5 text-sm font-bold text-orange-100 transition hover:bg-orange-400/10">Read our story →</Link></div>
         <div className="rounded-[26px] border border-white/10 bg-[#0d1a3a]/75 p-5 sm:p-6"><p className="text-[11px] font-bold uppercase tracking-[0.24em] text-cyan-300">Meet your teachers</p><h2 className="mt-2 font-display text-2xl font-semibold text-white">Guidance that stays practical.</h2><div className="mt-5 grid gap-3 sm:grid-cols-3">{Array.from(new Set(safeBatches.map((batch) => batch.instructor).filter(Boolean))).slice(0, 3).map((instructor) => <div key={instructor} className="rounded-2xl border border-white/10 bg-[#081127]/75 p-4"><span className="grid h-10 w-10 place-items-center rounded-full bg-cyan-400/15 text-lg text-cyan-200">✦</span><p className="mt-3 font-semibold text-white">{instructor}</p><p className="mt-1 text-xs leading-5 text-slate-400">Exam-focused classes, revision and doubt support.</p></div>)}</div></div>
       </section>
 
@@ -1317,8 +1314,7 @@ ble:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 min-[360px]:ga
       <section id="batches" className="animate-reveal stagger-2 mb-14">
         <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 className="font-display text-3xl font-bold tracking-
-tight text-white sm:text-4xl">🔥 Featured <span className="text-amber-300">Batches</span></h2>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">🔥 Featured <span className="text-amber-300">Batches</span></h2>
             <p className="mt-2 text-sm text-slate-300 sm:text-base">Choose your target batch and start preparation with BadamClasses</p>
             <span className="mt-3 block h-1 w-40 rounded-full bg-gradient-to-r from-amber-300 to-transparent" />
           </div>
@@ -1589,8 +1585,7 @@ tight text-white sm:text-4xl">🔥 Featured <span className="text-amber-300">Bat
             </div>
           </div>
           <form onSubmit={handleContactSubmit} className="grid gap-3 rounded-2xl border border-white/10 bg-[#0b1634]/80 p-4">
-            <p className="text-sm font-semibold text-white">Send us a message</p
->
+            <p className="text-sm font-semibold text-white">Send us a message</p>
             <label className="sr-only" htmlFor="homepage-contact-name">Your name</label>
             <input id="homepage-contact-name" autoComplete="name" required value={contactForm.name} onChange={(event) => setContactForm((current) => ({ ...current, name: event.target.value }))} placeholder="Your name" className="rounded-lg border border-white/10 bg-[#091127] px-3 py-2 text-sm text-white outline-none focus:border-indigo-300" />
             <label className="sr-only" htmlFor="homepage-contact-email">Your email</label>
@@ -1605,7 +1600,6 @@ tight text-white sm:text-4xl">🔥 Featured <span className="text-amber-300">Bat
     </main>
   );
 }
-
 
 
 
