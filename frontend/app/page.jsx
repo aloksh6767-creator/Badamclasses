@@ -9,6 +9,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
+import { ChartNoAxesColumnIncreasing as ChartIcon, Flame as FlameIcon, Grid2X2, Layers3, Shield, Shapes, TrainFront, Trophy, UserRound as UserRoundIcon } from "lucide-react";
 import StatsCounter from "@/components/StatsCounter";
 import { siteContact } from "@/lib/siteContact";
 import TestimonialsCarousel from "@/components/TestimonialsCarousel";
@@ -273,6 +274,27 @@ const sortLatestBatches = (items = []) => {
 
 const shouldShowOnHomePage = (batch) => batch?.isActive !== false && batch?.status !== "hidden" && batch?.status !== "draft";
 
+const HOME_COURSE_CATEGORIES = ["All Courses", "SSC", "General", "Railway", "Police", "Other Exams"];
+const homeCourseCategoryIcons = {
+  "All Courses": Grid2X2,
+  SSC: Trophy,
+  General: Layers3,
+  Railway: TrainFront,
+  Police: Shield,
+  "Other Exams": Shapes
+};
+const matchesHomeCourseCategory = (batch, selectedCategory) => {
+  if (selectedCategory === "All Courses") return true;
+  const category = String(batch.category || "").toLowerCase();
+  const title = String(batch.title || "").toLowerCase();
+  const text = `${category} ${title}`;
+  if (selectedCategory === "SSC") return /\bssc\b|staff selection|cgl|chsl/.test(text);
+  if (selectedCategory === "Railway") return /railway|\brrb\b|\balp\b|ntpc/.test(text);
+  if (selectedCategory === "Police") return /police|vardi|constable/.test(text);
+  if (selectedCategory === "General") return /\bgeneral\b/.test(category) || /general batch/.test(title);
+  return Boolean(category) && !/\bgeneral\b|\bssc\b|staff selection|cgl|chsl|railway|\brrb\b|\balp\b|ntpc|police|vardi|constable/.test(text);
+};
+
 const stats = [];
 const homepageMockTests = mockExamCategories.slice(0, 3);
 
@@ -417,7 +439,8 @@ const examIconMap = {
     </svg>
   ),
   banking: (
-    <svg viewBox="0 0 24 24" className="h-5 w-5 text-orange-200" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 24 24" className="h-5 w-5 text-orange-200" fill="none" stroke="currentColo
+r" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
       <path d="M3 10h18" />
       <path d="M5 10v8" />
       <path d="M9 10v8" />
@@ -443,7 +466,7 @@ export default function HomePage() {
   const promoHoveredRef = useRef(false);
   const [userName, setUserName] = useState("");
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("All");
+  const [category, setCategory] = useState("All Courses");
   const [maxPrice, setMaxPrice] = useState(5000);
   const [maxMonths, setMaxMonths] = useState(12);
   const [localBatches, setLocalBatches] = useState([]);
@@ -461,6 +484,7 @@ export default function HomePage() {
   const [remoteBatches, setRemoteBatches] = useState([]);
   const [studentDashboard, setStudentDashboard] = useState(null);
   const [studentDashboardLoading, setStudentDashboardLoading] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [deletedCourseKeys, setDeletedCourseKeys] = useState([]);
   const [sliderConfig, setSliderConfig] = useState({
     order: [],
@@ -509,6 +533,7 @@ export default function HomePage() {
 
   useEffect(() => {
     const user = getUser();
+    setIsAuthenticated(Boolean(getToken()));
     if (user?.name) {
       setUserName(user.name.split(" ")[0]);
     }
@@ -703,7 +728,7 @@ export default function HomePage() {
     return displayBatches.filter((b) => {
       const q = query.trim().toLowerCase();
       const matchQ = !q || b.title.toLowerCase().includes(q) || b.instructor.toLowerCase().includes(q);
-      const matchC = category === "All" || b.category === category;
+      const matchC = matchesHomeCourseCategory(b, category);
       const matchP = b.priceValue <= maxPrice;
       const matchD = b.months <= maxMonths;
       return b.featured !== false && matchQ && matchC && matchP && matchD;
@@ -711,13 +736,14 @@ export default function HomePage() {
   }, [query, category, maxPrice, maxMonths, displayBatches]);
 
   const homepageFeaturedBatches = useMemo(() => {
+    if (category !== "All Courses") return finalBatches;
     const visible = homepageFeaturedBatchDefinitions.map((definition) => {
       const candidates = finalBatches.filter(definition.matches);
       const batch = (definition.preferred && candidates.find(definition.preferred)) || candidates[0];
       return batch ? { ...batch, image: definition.image } : null;
     });
     return visible.filter(Boolean);
-  }, [finalBatches]);
+  }, [category, finalBatches]);
 
   const liveClassHighlights = useMemo(() => safeBatches
     .filter((batch) => (batch.liveClassEnabled || String(batch.type || "").toLowerCase() === "live") && (batch.batchTime || batch.classTiming))
@@ -800,7 +826,7 @@ export default function HomePage() {
     }
   };
 
-  const categories = ["All", ...Array.from(new Set(safeBatches.map((b) => b.category)))];
+  const categories = HOME_COURSE_CATEGORIES;
   const publishedNotice = remoteContent?.notice;
   const publishedOfferBanner = remoteContent?.offerBanner;
   const enquiryPopup = remoteContent?.enquiryPopup;
@@ -808,9 +834,14 @@ export default function HomePage() {
   const canRenderLiveBadges = mounted;
   const learningActivity = Array.isArray(studentDashboard?.learningActivity) ? studentDashboard.learningActivity : [];
   const purchasedCourses = Array.isArray(studentDashboard?.purchasedCourses) ? studentDashboard.purchasedCourses : [];
-  const averageProgress = purchasedCourses.length
-    ? Math.round(purchasedCourses.reduce((sum, item) => sum + Number(item.progress || 0), 0) / purchasedCourses.length)
-    : 0;
+  const progressValues = purchasedCourses
+    .filter((item) => item?.progress !== null && item?.progress !== undefined && item?.progress !== "")
+    .map((item) => Number(item.progress))
+    .filter((progress) => Number.isFinite(progress))
+    .map((progress) => Math.min(100, Math.max(0, progress)));
+  const averageProgress = progressValues.length
+    ? Math.round(progressValues.reduce((sum, progress) => sum + progress, 0) / progressValues.length)
+    : null;
   const recentLearning = learningActivity.slice(0, 4);
   const dashboardCourseCards = purchasedCourses.slice(0, 3).map((enrollment) => {
     const course = enrollment.course || enrollment.courseSnapshot || enrollment;
@@ -819,10 +850,18 @@ export default function HomePage() {
       title: enrollment.courseTitle || course.title || "Your course",
       instructor: course.instructor?.name || enrollment.instructor?.name || enrollment.instructor || "BadamClasses",
       image: resolveCourseImage(course),
-      progress: Number.isFinite(Number(enrollment.progress)) ? Math.min(100, Math.max(0, Number(enrollment.progress))) : null,
+      progress: enrollment.progress !== null && enrollment.progress !== undefined && enrollment.progress !== "" && Number.isFinite(Number(enrollment.progress)) ? Math.min(100, Math.max(0, Number(enrollment.progress))) : null,
       href: routeId ? `/learn/${encodeURIComponent(routeId)}` : "/dashboard"
     };
   });
+  const latestLearning = recentLearning.find((item) => item?.courseRouteId);
+  const additionalLearningActivity = latestLearning ? learningActivity.filter((item) => item !== latestLearning) : learningActivity;
+  const nextLearningHref = latestLearning
+    ? `/learn/${encodeURIComponent(latestLearning.courseRouteId)}${latestLearning.lectureKey ? `?lecture=${encodeURIComponent(latestLearning.lectureKey)}` : ""}`
+    : dashboardCourseCards[0]?.href || "/courses";
+  const nextLearningLabel = latestLearning?.lectureTitle
+    || (dashboardCourseCards[0]?.title ? `Continue ${dashboardCourseCards[0].title}` : "Explore courses");
+  const nextLearningMeta = latestLearning?.courseTitle || dashboardCourseCards[0]?.instructor || "Find your next learning path";
   const carouselBanners = useMemo(() => getHomepageCarouselBanners(remoteContent), [remoteContent]);
   const activePromoIndex = carouselBanners.length ? activePromoBanner % carouselBanners.length : 0;
   const activePromo = carouselBanners[activePromoIndex];
@@ -869,7 +908,8 @@ export default function HomePage() {
       <div className="mb-5 flex justify-center sm:mb-6">
         <div className="relative isolate grid min-h-[74px] w-full max-w-[520px] grid-cols-2 rounded-full border border-violet-200/30 bg-[#070810] p-1.5 shadow-[0_8px_28px_rgba(5,8,25,.45),0_0_22px_rgba(91,33,182,.2)] ring-1 ring-white/[.04] sm:min-h-[76px]">
           <span aria-hidden="true" className="nav-switch-indicator nav-switch-home absolute inset-y-1.5 left-1.5 z-0 w-[calc(50%-6px)] rounded-full bg-gradient-to-r from-violet-700 via-violet-600 to-indigo-600 shadow-[0_4px_18px_rgba(91,33,182,.5)]" />
-          <a href="/" aria-label="Open Badam Classes homepage" aria-current="page" className="relative z-10 flex min-w-0 items-center justify-center gap-1.5 rounded-full px-1.5 text-[clamp(12px,3.7vw,15px)] font-bold tracking-tight text-white transition-colors duration-300 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 min-[360px]:gap-2.5 min-[360px]:px-2.5 sm:gap-3 sm:px-4 sm:text-base">
+          <a href="/" aria-label="Open Badam Classes homepage" aria-current="page" className="relative z-10 flex min-w-0 items-center justify-center gap-1.5 rounded-full px-1.5 text-[clamp(12px,3.7vw,15px)] font-bold tracking-tight text-white transition-colors duration-300 hover:brightness-110 focus-visi
+ble:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 min-[360px]:gap-2.5 min-[360px]:px-2.5 sm:gap-3 sm:px-4 sm:text-base">
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/[.14] text-white ring-1 ring-white/20 min-[360px]:h-9 min-[360px]:w-9 sm:h-10 sm:w-10">
               <svg viewBox="0 0 24 24" className="h-4 w-4 min-[360px]:h-[18px] min-[360px]:w-[18px] sm:h-5 sm:w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-7h6v7"/></svg>
             </span>
@@ -981,13 +1021,14 @@ export default function HomePage() {
 
       <nav className="homepage-category-nav mb-10" aria-label="Browse courses by exam">
         <div className="homepage-section-heading">
-          <div><p className="homepage-eyebrow">Choose your exam</p><h2>Find your preparation path</h2></div>
-          <Link href="/courses">All courses <ArrowRight size={16} aria-hidden="true" /></Link>
+          <div><p className="homepage-eyebrow"><span aria-hidden="true">—</span> Explore courses</p><h2>Find Your Preparation Path</h2></div>
+          <Link href="/courses">All Courses <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
         <div className="homepage-category-list">
           {categories.map((examCategory) => (
-            <button key={examCategory} type="button" aria-pressed={category === examCategory} onClick={() => { setCategory(examCategory); document.getElementById("course-finder")?.scrollIntoView({ behavior: "smooth", block: "center" }); }}>
-              {examCategory === "All" ? "All courses" : examCategory}<ArrowRight size={15} aria-hidden="true" />
+            <button key={examCategory} type="button" aria-pressed={category === examCategory} onClick={() => { setCategory(examCategory); document.getElementById("batches")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
+              {(() => { const CategoryIcon = homeCourseCategoryIcons[examCategory]; return <CategoryIcon size={18} strokeWidth={1.9} aria-hidden="true" />; })()}
+              <span>{examCategory}</span>
             </button>
           ))}
         </div>
@@ -996,75 +1037,53 @@ export default function HomePage() {
       <section className="app-home-overview mb-12" aria-label="Student learning overview">
         <nav className="app-quick-access mb-8" aria-label="Quick access">
           {[
-            { label: "Daily Quiz", detail: "Practice a little every day", href: "/mock-tests/free-practice", Icon: CalendarCheck },
-            { label: "AI Test", detail: "Build a focused practice set", href: "/test-rank/create-ai-mock", Icon: Sparkles },
-            { label: "Current Affairs", detail: "Read the latest updates", href: "/current-affairs", Icon: Newspaper },
-            { label: "Weekly Test", detail: "Explore mock test series", href: "/mock-tests", Icon: ClipboardCheck }
-          ].map(({ label, detail, href, Icon }) => (
-            <Link key={label} href={href} className="app-quick-access__card">
+            { label: "Daily Quiz", detail: "Practice a little every day", href: "/mock-tests/free-practice", Icon: CalendarCheck, tone: "quiz" },
+            { label: "AI Test", detail: "Build a focused practice set", href: "/test-rank/create-ai-mock", Icon: Sparkles, tone: "ai" },
+            { label: "Current Affairs", detail: "Read the latest updates", href: "/current-affairs", Icon: Newspaper, tone: "affairs" },
+            { label: "Weekly Test", detail: "Explore mock test series", href: "/mock-tests", Icon: ClipboardCheck, tone: "weekly" }
+          ].map(({ label, detail, href, Icon, tone }) => (
+            <Link key={label} href={href} className={`app-quick-access__card app-quick-access__card--${tone}`}>
               <span className="app-quick-access__icon"><Icon size={24} strokeWidth={1.8} aria-hidden="true" /></span>
               <span className="app-quick-access__copy"><span className="app-quick-access__title">{label}</span><span className="app-quick-access__detail">{detail}</span></span>
               <ArrowRight className="app-quick-access__arrow" size={17} aria-hidden="true" />
             </Link>
           ))}
         </nav>
-
-        {userName ? (
-        <div className="app-home-overview__columns">
-          <section className="app-panel" aria-labelledby="my-courses-heading">
-            <div className="app-panel__heading">
-              <div><p className="app-eyebrow">Pick up where you left off</p><h2 id="my-courses-heading">My Courses</h2></div>
-              <Link href={userName ? "/dashboard" : "/login?redirect=%2Fdashboard"} className="app-panel__link">View all <ArrowRight size={15} aria-hidden="true" /></Link>
-            </div>
-            {studentDashboardLoading ? <div className="app-course-empty" role="status">Loading your courses…</div> : dashboardCourseCards.length ? (
-              <div className="app-course-list">
-                {dashboardCourseCards.map((course, index) => (
-                  <Link href={course.href} className="app-course-row" key={`${course.title}-${index}`}>
-                    <img src={course.image} alt="" loading="lazy" />
-                    <span className="app-course-row__content"><strong>{course.title}</strong><span>{course.instructor}</span><span className="app-progress"><span style={{ width: `${course.progress ?? 0}%` }} /></span></span>
-                    <span className="app-course-row__progress">{course.progress === null ? "Continue" : `${course.progress}%`}</span>
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <div className="app-course-empty"><BookOpen size={22} aria-hidden="true" /><p>{userName ? "Your enrolled courses will appear here." : "Sign in to see your courses and continue learning."}</p><Link href={userName ? "/dashboard" : "/login?redirect=%2Fdashboard"}>{userName ? "Open learning dashboard" : "Sign in"} <ArrowRight size={14} aria-hidden="true" /></Link></div>
-            )}
-          </section>
-
-        </div>
-        ) : null}
       </section>
 
       <section className="animate-reveal mb-10 grid gap-4 lg:grid-cols-[1.15fr_.85fr]" aria-label="Your learning progress">
-        <div className="rounded-[26px] border border-white/10 bg-[#0d1a3a]/75 p-5 shadow-[0_20px_55px_rgba(2,6,23,.24)] sm:p-6">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-orange-300">Your progress</p>
-              <h2 className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">Small steps, strong results.</h2>
-              <p className="mt-2 max-w-xl text-sm text-slate-300">Your enrolled courses, completed modules and next study action in one focused view.</p>
-            </div>
-            <Link href={userName ? "/dashboard" : "/login?redirect=%2Fdashboard"} className="rounded-full border border-orange-300/35 bg-orange-400/10 px-4 py-2 text-xs font-bold text-orange-100 transition hover:bg-orange-400/20">{userName ? "Open dashboard" : "Sign in to track"}</Link>
+        <div className="homepage-progress-card">
+          <div className="homepage-dashboard-heading">
+            <div className="min-w-0"><p className="homepage-dashboard-eyebrow"><ChartIcon size={17} aria-hidden="true" /> Your Progress</p><h2>Small Steps, <span>Strong Results.</span></h2><p>Your enrolled courses, completed modules and next study action in one focused view.</p></div>
+            <Link href={isAuthenticated ? "/dashboard" : "/login?redirect=%2Fdashboard"} className="homepage-signin-button">{isAuthenticated ? "Open dashboard" : <><UserRoundIcon size={18} aria-hidden="true" /> Sign in</>}</Link>
           </div>
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-white/10 bg-[#081127]/80 p-4"><p className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Courses</p><p className="mt-2 text-2xl font-bold text-white">{studentDashboardLoading ? "…" : purchasedCourses.length}</p><p className="mt-1 text-xs text-slate-400">Active learning paths</p></div>
-            <div className="rounded-2xl border border-white/10 bg-[#081127]/80 p-4"><p className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Completion</p><p className="mt-2 text-2xl font-bold text-amber-300">{studentDashboardLoading ? "…" : `${averageProgress}%`}</p><div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"><span className="block h-full rounded-full bg-gradient-to-r from-orange-400 to-amber-300" style={{ width: `${averageProgress}%` }} /></div></div>
-            <div className="rounded-2xl border border-white/10 bg-[#081127]/80 p-4"><p className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Next action</p><p className="mt-2 text-sm font-semibold text-white">{recentLearning[0]?.lectureTitle || (userName ? "Choose a lecture" : "Explore a batch")}</p><p className="mt-1 text-xs text-slate-400">{recentLearning[0]?.courseTitle || "Build your study routine"}</p></div>
-          </div>
+          {isAuthenticated ? studentDashboardLoading ? <div className="homepage-progress-empty" role="status">Loading your learning progress…</div> : studentDashboard ? (
+            <>
+              <div className="homepage-progress-stats">
+                <div className="homepage-progress-stat"><span>Courses</span><strong>{purchasedCourses.length}</strong><small>Enrolled learning paths</small></div>
+                <div className="homepage-progress-stat"><span>Completion</span><strong>{averageProgress === null ? "—" : `${averageProgress}%`}</strong>{averageProgress === null ? <small>Progress will appear as you learn</small> : <div className="homepage-progress-track" role="progressbar" aria-label="Average course completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={averageProgress}><span style={{ width: `${averageProgress}%` }} /></div>}</div>
+                <Link href={nextLearningHref} className="homepage-progress-stat homepage-progress-stat--action"><span>Next Action</span><strong>{nextLearningLabel}</strong><small>{nextLearningMeta}</small></Link>
+              </div>
+              {dashboardCourseCards.length ? <div className="homepage-enrolled-courses" aria-label="Your enrolled courses">{dashboardCourseCards.map((course, index) => <Link href={course.href} className="app-course-row" key={`${course.title}-${index}`}><img src={course.image} alt="" loading="lazy" /><span className="app-course-row__content"><strong>{course.title}</strong><span>{course.instructor}</span><span className="app-progress"><span style={{ width: `${course.progress ?? 0}%` }} /></span></span><span className="app-course-row__progress">{course.progress === null ? "Continue" : `${course.progress}%`}</span></Link>)}</div> : <div className="homepage-progress-empty">No enrolled courses yet. Explore courses to choose your first learning path.</div>}
+            </>
+          ) : <div className="homepage-progress-empty">We couldn&apos;t load your progress right now. <Link href="/dashboard">Open your dashboard <ArrowRight size={14} aria-hidden="true" /></Link></div> : (
+            <div className="homepage-progress-empty homepage-progress-empty--guest"><BookOpen size={22} aria-hidden="true" /><div><strong>Sign in to see your courses and progress.</strong><span>Your learning activity will appear here after you sign in.</span></div><Link href="/login?redirect=%2Fdashboard" className="homepage-guest-signin">Sign in</Link></div>
+          )}
         </div>
-        <div className="rounded-[26px] border border-orange-300/20 bg-[linear-gradient(145deg,rgba(251,146,60,.11),rgba(13,26,58,.86))] p-5 sm:p-6">
-          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-orange-200">Study rhythm</p>
-          <h2 className="mt-2 font-display text-2xl font-semibold text-white">Keep the streak alive.</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-300">Resume your latest lecture or pick a new practice set whenever you have a focused 20 minutes.</p>
-          <div className="mt-5 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#081127]/65 p-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-orange-400/15 text-xl text-orange-200">✦</span><div><p className="text-sm font-semibold text-white">{recentLearning[0]?.lastAccessedAt ? `Last active ${new Date(recentLearning[0].lastAccessedAt).toLocaleDateString("en-IN")}` : "Your next win starts here"}</p><p className="mt-1 text-xs text-slate-400">{recentLearning[0]?.progress ? `${recentLearning[0].progress}% complete` : "Browse a course and begin"}</p></div></div>
-          <Link href={recentLearning[0]?.courseRouteId ? `/learn/${encodeURIComponent(recentLearning[0].courseRouteId)}${recentLearning[0].lectureKey ? `?lecture=${encodeURIComponent(recentLearning[0].lectureKey)}` : ""}` : "/courses"} className="btn-gradient mt-5 inline-flex w-full items-center justify-center rounded-xl px-4 py-3 text-sm font-bold text-white">{recentLearning[0]?.courseRouteId ? "Continue learning" : "Explore courses"} <span className="ml-2" aria-hidden="true">→</span></Link>
+        <div className="homepage-rhythm-card">
+          <p className="homepage-dashboard-eyebrow homepage-dashboard-eyebrow--warm"><FlameIcon size={17} aria-hidden="true" /> Study Rhythm</p>
+          <h2>Keep the <span>Streak Alive.</span></h2>
+          <p className="homepage-rhythm-description">Resume your latest lecture or pick a new practice set whenever you have a focused 20 minutes.</p>
+          {latestLearning ? <Link href={nextLearningHref} className="homepage-rhythm-recommendation"><span className="homepage-rhythm-icon"><Sparkles size={20} aria-hidden="true" /></span><span className="homepage-rhythm-copy"><strong>{latestLearning.lectureTitle || "Resume your latest lecture"}</strong><span>{latestLearning.courseTitle || "Continue where you left off"}{latestLearning.progress != null ? ` · ${latestLearning.progress}% complete` : ""}</span>{latestLearning.lastAccessedAt ? <small>Last active {new Date(latestLearning.lastAccessedAt).toLocaleDateString("en-IN")}</small> : null}</span><ArrowRight size={17} aria-hidden="true" /></Link> : dashboardCourseCards[0] ? <Link href={dashboardCourseCards[0].href} className="homepage-rhythm-recommendation"><span className="homepage-rhythm-icon"><BookOpen size={20} aria-hidden="true" /></span><span className="homepage-rhythm-copy"><strong>Continue {dashboardCourseCards[0].title}</strong><span>{dashboardCourseCards[0].progress === null ? "Resume your course" : `${dashboardCourseCards[0].progress}% complete`}</span></span><ArrowRight size={17} aria-hidden="true" /></Link> : <div className="homepage-rhythm-recommendation"><span className="homepage-rhythm-icon"><Sparkles size={20} aria-hidden="true" /></span><span className="homepage-rhythm-copy"><strong>{isAuthenticated ? "Your next win starts here" : "Your next win starts here"}</strong><span>{isAuthenticated ? "Choose a course and start your routine" : "Browse a course and begin"}</span></span></div>}
+          <Link href="/courses" className="homepage-explore-button"><BookOpen size={19} aria-hidden="true" /> Explore Courses <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
       </section>
 
-      {learningActivity.length ? (
+      {additionalLearningActivity.length ? (
         <section className="animate-reveal mb-10" aria-labelledby="continue-learning-heading">
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><p className="text-[11px] font-bold uppercase tracking-[0.24em] text-cyan-300">Pick up where you left off</p><h2 id="continue-learning-heading" className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">Continue learning</h2></div><Link href="/dashboard" className="text-sm font-semibold text-cyan-200 hover:text-white">View all progress →</Link></div>
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><p className="text-[11px] font-bold uppercase tracking-[0.24em] text-cyan-300">More from your courses</p><h2 id="continue-learning-heading" className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">Continue learning</h2></div><Link href="/dashboard" className="text-sm font-semibold text-cyan-200 hover:text-white">View all progress →</Link></div>
           <div className="flex snap-x gap-4 overflow-x-auto pb-2 [scrollbar-width:thin]">
-            {learningActivity.map((item) => <article key={`${item.courseRouteId}-${item.lectureKey}`} className="min-w-[275px] snap-start rounded-2xl border border-cyan-300/15 bg-[#0d1a3a]/75 p-4 sm:min-w-[320px]"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="truncate text-xs font-bold uppercase tracking-[0.15em] text-cyan-300">{item.courseTitle}</p><h3 className="mt-2 truncate font-semibold text-white">{item.lectureTitle || "Recently watched lecture"}</h3></div><span className="shrink-0 text-sm font-bold text-cyan-200">{item.progress || 0}%</span></div><div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10"><span className="block h-full rounded-full bg-cyan-300" style={{ width: `${Math.min(100, Math.max(0, Number(item.progress || 0)))}%` }} /></div><p className="mt-3 text-xs text-slate-400">{item.completedModules || 0} modules complete{item.expiresAt ? ` · Access till ${new Date(item.expiresAt).toLocaleDateString("en-IN")}` : ""}</p><Link href={`/learn/${encodeURIComponent(item.courseRouteId)}${item.lectureKey ? `?lecture=${encodeURIComponent(item.lectureKey)}` : ""}`} className="mt-4 inline-flex rounded-lg border border-cyan-300/35 px-3 py-2 text-xs font-bold text-cyan-100 transition hover:bg-cyan-300/10">Resume lecture</Link></article>)}
+            {additionalLearningActivity.map((item) => <article key={`${item.courseRouteId}-${item.lectureKey}`} className="min-w-[275px] snap-start rounded-2xl border border-cyan-300/15 bg-[#0d1a3a]/75 p-4 sm:min-w-[320px]"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="truncate text-xs font-bold uppercase tracking-[0.15em] text-cyan-300">{item.courseTitle}</p><h3 className="mt-2 truncate font-semibold text-white">{item.lectureTitle || "Recently watched lecture"}</h3></div><span className="shrink-0 text-sm font-bold text-cyan-200">{item.progress || 0}%</span></div><div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10"><span className="block h-full rounded-full bg-cyan-300" style={{ width: `${Math.min(100, Math.max(0, Number(item.progress || 0)))}%` }} /></div><p className="mt-3 text-xs text-slate-400">{item.completedModules || 0} modules complete{item.expiresAt ? ` · Access till ${new Date(item.expiresAt).toLocaleDateString("en-IN")}` : ""}</p><Link href={`/learn/${encodeURIComponent(item.courseRouteId)}${item.lectureKey ? `?lecture=${encodeURIComponent(item.lectureKey)}` : ""}`} className="mt-4 inline-flex rounded-lg border border-cyan-300/35 px-3 py-2 text-xs font-bold text-cyan-100 transition hover:bg-cyan-300/10">Resume lecture</Link></article>)}
           </div>
         </section>
       ) : null}
@@ -1075,7 +1094,8 @@ export default function HomePage() {
       </section>
 
       <section className="animate-reveal mb-10 grid gap-4 lg:grid-cols-[.85fr_1.15fr]" aria-label="BadamClasses teaching team">
-        <div className="overflow-hidden rounded-[26px] border border-orange-300/20 bg-[linear-gradient(145deg,rgba(251,146,60,.13),rgba(13,26,58,.88))] p-5 sm:p-6"><div className="flex items-center gap-4"><img src="/new-logo.webp" alt="BadamClasses founder" className="h-16 w-16 rounded-2xl border border-orange-200/25 object-cover" /><div><p className="text-[11px] font-bold uppercase tracking-[0.24em] text-orange-200">Founder&apos;s vision</p><h2 className="mt-1 font-display text-2xl font-semibold text-white">Learn with purpose.</h2></div></div><p className="mt-5 text-sm leading-6 text-slate-300">Every class, PDF and test is designed to make focused preparation feel simple, consistent and achievable for every aspirant.</p><Link href="/about" className="mt-5 inline-flex rounded-xl border border-orange-300/35 px-4 py-2.5 text-sm font-bold text-orange-100 transition hover:bg-orange-400/10">Read our story →</Link></div>
+        <div className="overflow-hidden rounded-[26px] border border-orange-300/20 bg-[linear-gradient(145deg,rgba(251,146,60,.13),rgba(13,26,58,.88))] p-5 sm:p-6"><div className="flex items-center gap-4"><img src="/new-logo.webp" alt="BadamClasses founder" className="h-16 w-16 rounded-2xl border border-orange-200/25 object-cover" /><div><p className="text-[11px] font-bold uppercase tracking-[0.24em]
+ text-orange-200">Founder&apos;s vision</p><h2 className="mt-1 font-display text-2xl font-semibold text-white">Learn with purpose.</h2></div></div><p className="mt-5 text-sm leading-6 text-slate-300">Every class, PDF and test is designed to make focused preparation feel simple, consistent and achievable for every aspirant.</p><Link href="/about" className="mt-5 inline-flex rounded-xl border border-orange-300/35 px-4 py-2.5 text-sm font-bold text-orange-100 transition hover:bg-orange-400/10">Read our story →</Link></div>
         <div className="rounded-[26px] border border-white/10 bg-[#0d1a3a]/75 p-5 sm:p-6"><p className="text-[11px] font-bold uppercase tracking-[0.24em] text-cyan-300">Meet your teachers</p><h2 className="mt-2 font-display text-2xl font-semibold text-white">Guidance that stays practical.</h2><div className="mt-5 grid gap-3 sm:grid-cols-3">{Array.from(new Set(safeBatches.map((batch) => batch.instructor).filter(Boolean))).slice(0, 3).map((instructor) => <div key={instructor} className="rounded-2xl border border-white/10 bg-[#081127]/75 p-4"><span className="grid h-10 w-10 place-items-center rounded-full bg-cyan-400/15 text-lg text-cyan-200">✦</span><p className="mt-3 font-semibold text-white">{instructor}</p><p className="mt-1 text-xs leading-5 text-slate-400">Exam-focused classes, revision and doubt support.</p></div>)}</div></div>
       </section>
 
@@ -1286,12 +1306,9 @@ export default function HomePage() {
       <div className="section-divider" />
 
       <section id="course-finder" className="homepage-course-filters animate-reveal mb-10 rounded-2xl border border-white/10 bg-[#0d1a3a]/70 p-4 md:p-5">
-        <h2 className="mb-4 font-display text-2xl font-semibold">Find Your Course Fast</h2>
-        <div className="grid gap-3 md:grid-cols-4">
+        <h2 className="mb-4 font-display text-2xl font-semibold">Refine your results</h2>
+        <div className="grid gap-3 md:grid-cols-3">
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search batch or instructor" className="rounded-xl border border-white/10 bg-[#0b1634] px-3 py-2 text-sm outline-none" />
-          <select aria-label="Filter courses by category" value={category} onChange={(e) => setCategory(e.target.value)} className="rounded-xl border border-white/10 bg-[#0b1634] px-3 py-2 text-sm outline-none">
-            {categories.map((c) => <option key={c}>{c}</option>)}
-          </select>
           <label className="rounded-xl border border-white/10 bg-[#0b1634] px-3 py-2 text-sm">Max Price: <span className="inr-sign">{String.fromCharCode(0x20B9)}</span>{maxPrice}<input type="range" min="999" max="5000" step="100" value={maxPrice} onChange={(e) => setMaxPrice(Number(e.target.value))} className="mt-1 w-full" /></label>
           <label className="rounded-xl border border-white/10 bg-[#0b1634] px-3 py-2 text-sm">Max Duration: {maxMonths} mo<input type="range" min="6" max="12" step="1" value={maxMonths} onChange={(e) => setMaxMonths(Number(e.target.value))} className="mt-1 w-full" /></label>
         </div>
@@ -1300,7 +1317,8 @@ export default function HomePage() {
       <section id="batches" className="animate-reveal stagger-2 mb-14">
         <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">🔥 Featured <span className="text-amber-300">Batches</span></h2>
+            <h2 className="font-display text-3xl font-bold tracking-
+tight text-white sm:text-4xl">🔥 Featured <span className="text-amber-300">Batches</span></h2>
             <p className="mt-2 text-sm text-slate-300 sm:text-base">Choose your target batch and start preparation with BadamClasses</p>
             <span className="mt-3 block h-1 w-40 rounded-full bg-gradient-to-r from-amber-300 to-transparent" />
           </div>
@@ -1312,7 +1330,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 xl:gap-7">
-          {homepageFeaturedBatches.map((batch, idx) => {
+          {homepageFeaturedBatches.length ? homepageFeaturedBatches.map((batch, idx) => {
             const batchType = String(batch.type || "").toLowerCase();
             const isLiveNow = canRenderLiveBadges && isBatchLiveNow(batch, sliderConfig);
             const hasLiveClasses = Boolean(batch.liveClassEnabled) || batchType === "live";
@@ -1427,7 +1445,7 @@ export default function HomePage() {
               </div>
             </article>
             );
-          })}
+          }) : <div className="rounded-2xl border border-dashed border-white/15 bg-[#0d1a3a]/55 p-8 text-center sm:col-span-2 xl:col-span-3"><p className="font-semibold text-white">No courses match these filters.</p><p className="mt-1 text-sm text-slate-400">Try another exam category or adjust your search and price range.</p><button type="button" onClick={() => { setCategory("All Courses"); setQuery(""); setMaxPrice(5000); setMaxMonths(12); }} className="mt-4 inline-flex min-h-10 items-center justify-center rounded-full border border-indigo-300/35 px-4 py-2 text-sm font-semibold text-indigo-100 transition hover:bg-indigo-400/10">Clear filters</button></div>}
         </div>
       </section>
 
@@ -1571,7 +1589,8 @@ export default function HomePage() {
             </div>
           </div>
           <form onSubmit={handleContactSubmit} className="grid gap-3 rounded-2xl border border-white/10 bg-[#0b1634]/80 p-4">
-            <p className="text-sm font-semibold text-white">Send us a message</p>
+            <p className="text-sm font-semibold text-white">Send us a message</p
+>
             <label className="sr-only" htmlFor="homepage-contact-name">Your name</label>
             <input id="homepage-contact-name" autoComplete="name" required value={contactForm.name} onChange={(event) => setContactForm((current) => ({ ...current, name: event.target.value }))} placeholder="Your name" className="rounded-lg border border-white/10 bg-[#091127] px-3 py-2 text-sm text-white outline-none focus:border-indigo-300" />
             <label className="sr-only" htmlFor="homepage-contact-email">Your email</label>
@@ -1586,6 +1605,7 @@ export default function HomePage() {
     </main>
   );
 }
+
 
 
 
