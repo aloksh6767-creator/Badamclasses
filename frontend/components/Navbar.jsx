@@ -6,15 +6,25 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getUser, isAdminUser, logout } from "@/lib/auth";
 import { getUserScopedStorageEventName, readUserScopedString } from "@/lib/userScopedStorage";
+import { BookOpen, CalendarDays, ChartNoAxesColumnIncreasing, ChevronRight, House, LibraryBig, Mail, Menu, Newspaper, X } from "lucide-react";
 
 const menuItems = [
-  { label: "Home", href: "/" },
-  { label: "Courses", href: "/courses" },
-  { label: "Badam TestRank", href: "https://badamtestranker.vercel.app/test-rank" },
-  { label: "AI Planner", href: "/exam-planner" },
-  { label: "Current Affairs", href: "/current-affairs" },
-  { label: "Results", href: "/results" },
-  { label: "Contact", href: "/contact" }
+  { label: "Home", href: "/", Icon: House },
+  { label: "Courses", href: "/courses", Icon: BookOpen },
+  { label: "Badam TestRank", href: "https://badamtestranker.vercel.app/test-rank", Icon: ChartNoAxesColumnIncreasing },
+  { label: "AI Planner", href: "/exam-planner", Icon: CalendarDays },
+  { label: "Current Affairs", href: "/current-affairs", Icon: Newspaper },
+  { label: "Study Material", href: "/class-pdfs", Icon: LibraryBig },
+  { label: "Results", href: "/results", Icon: ChartNoAxesColumnIncreasing },
+  { label: "Contact", href: "/contact", Icon: Mail }
+];
+
+const primaryMenuItems = [
+  { label: "Home", href: "/", Icon: House },
+  { label: "Courses", href: "/courses", Icon: BookOpen },
+  { label: "Test Series", href: "/mock-tests", Icon: ChartNoAxesColumnIncreasing },
+  { label: "Study Material", href: "/class-pdfs", Icon: LibraryBig },
+  { label: "Free Resources", href: "/current-affairs", Icon: Newspaper }
 ];
 
 const AVATAR_KEY = "bsc_avatar";
@@ -103,43 +113,40 @@ export default function Navbar() {
   };
 
   return (
-    <header className="animate-nav sticky top-0 z-40 border-b border-white/10 bg-[#07122a]/85 backdrop-blur-xl">
+    <header className="app-header animate-nav sticky top-0 z-40 border-b border-white/10 bg-[#07122a]/90 backdrop-blur-xl">
       <div className="mx-auto flex w-[94%] max-w-7xl items-center justify-between gap-4 py-3">
         <Link href="/" className="logo-light-wrap flex items-center gap-3">
           <span className="logo-border-track" />
           <span className="logo-light-orbit">
             <span className="logo-light-dot" />
           </span>
-          <span className="logo-image-frame relative z-10 rounded-md">
-            <Image
-              src="/new-logo.webp"
-              alt="Badam Singh Classes Logo"
-              width={1536}
-              height={1024}
-              sizes="100px"
-              priority
-              fetchPriority="high"
-              className="h-14 w-auto max-w-[260px] rounded-md border border-white/15 object-contain"
-            />
-            <span className="logo-image-sheen" aria-hidden="true" />
-          </span>
+          <Image
+            src="/new-logo.webp"
+            alt="Badam Singh Classes Logo"
+            width={1536}
+            height={1024}
+            sizes="100px"
+            priority
+            fetchPriority="high"
+            className="relative z-10 h-12 w-auto max-w-[220px] rounded-md object-contain sm:h-14 sm:max-w-[260px]"
+          />
         </Link>
 
-        <nav className="hidden flex-1 flex-wrap items-center justify-center gap-3 text-sm lg:flex xl:gap-4">
-          {menuItems.map((item) => (
+        <nav className="hidden flex-1 flex-wrap items-center justify-center gap-2 text-sm xl:flex xl:gap-3">
+          {primaryMenuItems.map((item) => (
             <Link
               key={item.label}
               href={item.href}
               aria-current={isActivePath(item.href) ? "page" : undefined}
-              className={`nav-trail group relative overflow-hidden rounded-full border px-4 py-2 font-medium transition duration-200 hover:-translate-y-0.5 hover:border-orange-300/60 hover:text-white hover:shadow-[0_0_22px_rgba(251,146,60,0.4)] ${isActivePath(item.href) ? "border-orange-300/60 bg-orange-500/15 text-white shadow-[0_0_18px_rgba(251,146,60,0.22)]" : "border-indigo-300/20 bg-white/5 text-slate-200"}`}
+              className={`nav-trail group relative overflow-hidden rounded-xl border px-3 py-2.5 font-medium transition-colors duration-200 hover:border-indigo-300/45 hover:bg-white/[0.08] hover:text-white ${isActivePath(item.href) ? "border-indigo-300/50 bg-indigo-500/15 text-white" : "border-indigo-300/20 bg-white/5 text-slate-200"}`}
             >
               <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-indigo-400/0 via-orange-300/10 to-cyan-300/0 opacity-0 transition duration-200 group-hover:opacity-100" />
-              <span className="relative z-10">{item.label}</span>
+              <span className="relative z-10 inline-flex items-center gap-2"><item.Icon size={18} strokeWidth={1.8} aria-hidden="true" />{item.label}</span>
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <button onClick={toggleTheme} className="btn-anim rounded-lg border border-white/20 px-3 py-2 text-xs font-semibold text-slate-100">
             {theme === "dark" ? "Light" : "Dark"}
           </button>
@@ -224,22 +231,20 @@ export default function Navbar() {
         </div>
 
         <button
+          type="button"
           onClick={() => setMobileOpen((v) => !v)}
+          aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation-drawer"
-          className="btn-anim inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-white/5 text-slate-100 lg:hidden"
+          className="btn-anim inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-white/5 text-slate-100 xl:hidden"
         >
           <span className="sr-only">{mobileOpen ? "Close navigation" : "Open navigation"}</span>
-          <span className="flex w-4 flex-col gap-1">
-            <span className={`h-0.5 rounded-full bg-current transition ${mobileOpen ? "translate-y-1.5 rotate-45" : ""}`} />
-            <span className={`h-0.5 rounded-full bg-current transition ${mobileOpen ? "opacity-0" : ""}`} />
-            <span className={`h-0.5 rounded-full bg-current transition ${mobileOpen ? "-translate-y-1.5 -rotate-45" : ""}`} />
-          </span>
+          {mobileOpen ? <X size={24} strokeWidth={1.8} aria-hidden="true" /> : <Menu size={24} strokeWidth={1.8} aria-hidden="true" />}
         </button>
       </div>
 
       {mobileOpen ? (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+        <div className="fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
           <button
             type="button"
             aria-label="Close navigation"
@@ -248,7 +253,7 @@ export default function Navbar() {
           />
           <div
             id="mobile-navigation-drawer"
-            className="absolute right-3 top-3 flex max-h-[calc(100vh-1.5rem)] w-[min(19rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#081633]/95 shadow-[0_24px_80px_rgba(0,0,0,0.45)] ring-1 ring-white/10"
+            className="absolute right-3 top-3 flex max-h-[calc(100dvh-1.5rem)] w-[min(21rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-indigo-200/15 bg-[#0b1220]/95 shadow-[0_24px_80px_rgba(0,0,0,0.45)] ring-1 ring-white/10"
           >
             <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
               <div className="min-w-0">
@@ -258,10 +263,10 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-lg leading-none text-white"
                 aria-label="Close navigation"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-lg leading-none text-white"
               >
-                &times;
+                <X size={24} strokeWidth={1.8} aria-hidden="true" />
               </button>
             </div>
 
@@ -300,10 +305,10 @@ export default function Navbar() {
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
                     aria-current={isActivePath(item.href) ? "page" : undefined}
-                    className={`flex items-center justify-between rounded-xl border px-3 py-2.5 text-sm font-medium transition hover:border-orange-300/50 hover:bg-orange-500/10 ${isActivePath(item.href) ? "border-orange-300/45 bg-orange-500/15 text-white" : "border-white/10 bg-white/[0.04] text-slate-100"}`}
+                    className={`flex min-h-12 items-center justify-between rounded-xl border px-3 py-2.5 text-sm font-medium transition hover:border-indigo-300/50 hover:bg-indigo-500/10 ${isActivePath(item.href) ? "border-indigo-300/45 bg-indigo-500/15 text-white" : "border-white/10 bg-white/[0.04] text-slate-100"}`}
                   >
-                    <span>{item.label}</span>
-                    <span className="text-slate-500">&rsaquo;</span>
+                    <span className="inline-flex items-center gap-3"><item.Icon size={24} strokeWidth={1.8} aria-hidden="true" />{item.label}</span>
+                    <ChevronRight size={16} className="text-slate-500" aria-hidden="true" />
                   </Link>
                 ))}
               </nav>
@@ -314,4 +319,5 @@ export default function Navbar() {
     </header>
   );
 }
+
 

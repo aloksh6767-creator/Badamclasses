@@ -4,33 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import { getPublicApiUrl } from "@/lib/apiConfig";
 
-const FALLBACK_CURRENT_AFFAIRS_DATE = "2026-05-12T00:00:00.000Z";
-const FALLBACK_DAILY_LABEL = "12/5/2026";
-const FALLBACK_MONTHLY_LABEL = "May 2026";
-
-const fallbackData = {
-  generatedAt: FALLBACK_CURRENT_AFFAIRS_DATE,
-  dailyLabel: FALLBACK_DAILY_LABEL,
-  monthlyLabel: FALLBACK_MONTHLY_LABEL,
-  topics: ["All", "National", "International", "Economy", "Polity", "Science & Tech", "Sports"],
-  daily: [
-    { topic: "National", headline: "Govt announces new digital scholarship drive", summary: "Scholarship registrations open with AI-enabled verification and fast approvals." },
-    { topic: "Economy", headline: "RBI keeps policy rate unchanged", summary: "Focus remains on stable inflation and steady growth momentum." },
-    { topic: "Science & Tech", headline: "ISRO schedules new weather satellite launch", summary: "Mission to improve monsoon and climate forecasting." }
-  ],
-  monthly: [
-    { topic: "Polity", bucket: "Key Bills & Policies", highlights: ["Education reform updates", "Digital governance push", "Exam recruitment simplification"] },
-    { topic: "Economy", bucket: "Economy Highlights", highlights: ["Credit growth remains stable", "Banking reforms announced", "Inflation within target range"] },
-    { topic: "Sports", bucket: "Sports Highlights", highlights: ["National games announced", "New sports quotas for exams", "Khelo India updates"] }
-  ],
-  quiz: [
-    { id: 1, question: "Which institution announces monetary policy in India?", options: ["RBI", "SEBI", "NITI Aayog", "ECI"], answer: 0 },
-    { id: 2, question: "ISRO is associated with which field?", options: ["Space", "Railways", "Sports", "Banking"], answer: 0 },
-    { id: 3, question: "Which exam commonly uses current affairs?", options: ["SSC", "Railway", "Banking", "All of the above"], answer: 3 }
-  ],
-  source: "fallback"
-};
-
 const TabButton = ({ active, onClick, children }) => (
   <button
     onClick={onClick}
@@ -61,20 +34,12 @@ export default function CurrentAffairsSection() {
       const res = await apiFetch(`/current-affairs/dashboard?topic=${encodeURIComponent(selectedTopic)}`);
       setData(res);
     } catch (requestError) {
-      if (process.env.NODE_ENV !== "production") {
-        setData({ ...fallbackData, topic: selectedTopic });
-      } else {
-        setData(null);
-        setError(requestError.message || "Current affairs could not be loaded.");
-      }
+      setData(null);
+      setError(requestError.message || "Current affairs could not be loaded.");
     } finally {
       setLoading(false);
     }
   };
-
-  useEffect(() => {
-    load("All");
-  }, []);
 
   useEffect(() => {
     setAnswers({});
@@ -144,7 +109,7 @@ export default function CurrentAffairsSection() {
         </div>
       </div>
 
-      {loading ? <div className="rounded-xl border border-white/10 bg-[#0b1634] p-4 text-slate-300">Loading current affairs...</div> : null}
+      {loading ? <div role="status" aria-live="polite" className="rounded-xl border border-white/10 bg-[#0b1634] p-4 text-slate-300">Loading current affairs...</div> : null}
 
       {!loading && error ? (
         <div className="rounded-xl border border-rose-300/30 bg-rose-500/10 p-4 text-sm text-rose-100">
@@ -153,9 +118,11 @@ export default function CurrentAffairsSection() {
         </div>
       ) : null}
 
+      {!loading && !error && !data ? <p className="rounded-xl border border-dashed border-white/15 bg-[#0b1634]/70 p-5 text-sm text-slate-300">Current affairs will appear here when published.</p> : null}
+
       {!loading && data && tab === "daily" ? (
         <div>
-          <p className="mb-3 text-sm text-orange-200">Updated for {data.dailyLabel} ({topic})</p>
+          {data.daily?.length ? <p className="mb-3 text-sm text-orange-200">Updated for {data.dailyLabel} ({topic})</p> : null}
           <div className="grid gap-3 md:grid-cols-3">
             {(data.daily || []).map((item) => (
               <article key={`${item.topic || item.category}-${item.headline}`} className="rounded-xl border border-white/10 bg-[#0b1634] p-4">
@@ -165,12 +132,13 @@ export default function CurrentAffairsSection() {
               </article>
             ))}
           </div>
+          {!data.daily?.length ? <p className="rounded-xl border border-dashed border-white/15 bg-[#0b1634]/70 p-5 text-sm text-slate-300">No daily current affairs have been published for this topic yet.</p> : null}
         </div>
       ) : null}
 
       {!loading && data && tab === "monthly" ? (
         <div>
-          <p className="mb-3 text-sm text-orange-200">Monthly digest: {data.monthlyLabel} ({topic})</p>
+          {data.monthly?.length ? <p className="mb-3 text-sm text-orange-200">Monthly digest: {data.monthlyLabel} ({topic})</p> : null}
           <div className="grid gap-3 md:grid-cols-3">
             {(data.monthly || []).map((bucket) => (
               <article key={`${bucket.topic}-${bucket.bucket}`} className="rounded-xl border border-white/10 bg-[#0b1634] p-4">
@@ -184,6 +152,7 @@ export default function CurrentAffairsSection() {
               </article>
             ))}
           </div>
+          {!data.monthly?.length ? <p className="rounded-xl border border-dashed border-white/15 bg-[#0b1634]/70 p-5 text-sm text-slate-300">No monthly digest has been published for this topic yet.</p> : null}
         </div>
       ) : null}
 
@@ -220,12 +189,14 @@ export default function CurrentAffairsSection() {
             </article>
           ))}
 
-          <div className="flex flex-wrap items-center gap-3">
+          {!data.quiz?.length ? <p className="rounded-xl border border-dashed border-white/15 bg-[#0b1634]/70 p-5 text-sm text-slate-300">No current affairs quiz is available yet.</p> : null}
+          {data.quiz?.length ? <div className="flex flex-wrap items-center gap-3">
             <button onClick={onSubmitQuiz} className="btn-gradient btn-anim rounded-lg px-4 py-2 font-semibold text-white">Submit Quiz</button>
             {submitted ? <p className="text-sm text-orange-200">Score: {score}/{(data.quiz || []).length}</p> : null}
-          </div>
+          </div> : null}
         </div>
       ) : null}
     </section>
   );
 }
+

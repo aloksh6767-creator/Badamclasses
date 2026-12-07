@@ -8,8 +8,9 @@ import StatsCounter from "@/components/StatsCounter";
 import { siteContact } from "@/lib/siteContact";
 import TestimonialsCarousel from "@/components/TestimonialsCarousel";
 import CurrentAffairsSection from "@/components/CurrentAffairsSection";
-import { batches, exams, faqs, features, testimonials } from "@/lib/fixtures";
+import { batches, exams, faqs, features } from "@/lib/fixtures";
 import { getToken, getUser } from "@/lib/auth";
+import { apiFetch } from "@/lib/api";
 import { getPublicApiUrl } from "@/lib/apiConfig";
 import { isCurrentBatch } from "@/lib/batchCatalog";
 import { getCourseFallbackImage, resolveCourseImage } from "@/lib/courseImages";
@@ -45,6 +46,14 @@ const isRenderableImage = (value = "") => {
 
 const resolveBannerImage = (value, fallback) => {
   return isRenderableImage(value) ? value : fallback;
+};
+
+const formatBatchStartDate = (value) => {
+  if (!value) return "Schedule to be announced";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+  const formatted = date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  return date.getTime() < Date.now() ? `Started ${formatted}` : `Starts ${formatted}`;
 };
 
 const homepagePrimaryBanners = [
@@ -283,14 +292,6 @@ const sortLatestBatches = (items = []) => {
 const shouldShowOnHomePage = (batch) => batch?.isActive !== false && batch?.status !== "hidden" && batch?.status !== "draft";
 
 const stats = [];
-const examResultStats = [];
-
-const liveClassHighlights = [
-  { label: "LIVE", title: "Daily Maths + Reasoning", teacher: "Badam Sir", time: "08:00 AM", status: "Live support + replay" },
-  { label: "UPCOMING", title: "Railway Foundation Practice", teacher: "Badam Sir", time: "12:00 PM", status: "Class PDF included" },
-  { label: "SAVED", title: "Arithmetic Revision Replay", teacher: "Badam Sir", time: "Recorded", status: "Previous live saved" }
-];
-
 const homepageMockTests = mockExamCategories.slice(0, 3);
 
 const homepageIconTabs = [
@@ -466,7 +467,11 @@ export default function HomePage() {
   const [showAdmissionPopup, setShowAdmissionPopup] = useState(false);
   const [admissionForm, setAdmissionForm] = useState({ name: "", email: "", mobile: "", exam: "" });
   const [admissionStatus, setAdmissionStatus] = useState("");
+  const [contactForm, setContactForm] = useState({ name: "", email: "", message: "" });
+  const [contactSubmitting, setContactSubmitting] = useState(false);
+  const [contactNotice, setContactNotice] = useState("");
   const [remoteContent, setRemoteContent] = useState(null);
+  const [publishedContentLoading, setPublishedContentLoading] = useState(true);
   const [remoteBatches, setRemoteBatches] = useState([]);
   const [studentDashboard, setStudentDashboard] = useState(null);
   const [studentDashboardLoading, setStudentDashboardLoading] = useState(false);
@@ -644,6 +649,8 @@ export default function HomePage() {
         if (active) {
           startTransition(() => setRemoteContent(null));
         }
+      } finally {
+        if (active) setPublishedContentLoading(false);
       }
     };
 
@@ -715,6 +722,18 @@ export default function HomePage() {
     return visible.filter(Boolean);
   }, [finalBatches]);
 
+  const liveClassHighlights = useMemo(() => safeBatches
+    .filter((batch) => (batch.liveClassEnabled || String(batch.type || "").toLowerCase() === "live") && (batch.batchTime || batch.classTiming))
+    .slice(0, 3)
+    .map((batch) => ({
+      label: isBatchLiveNow(batch, sliderConfig) ? "LIVE NOW" : "BATCH TIME",
+      title: batch.liveClassTitle || batch.title,
+      teacher: batch.instructor || "BadamClasses",
+      time: batch.batchTime || batch.classTiming,
+      status: batch.classScheduleNote || batch.liveClassNote || "Open course details for the current class plan.",
+      href: `/courses/${encodeURIComponent(batch.id)}`
+    })), [safeBatches, sliderConfig]);
+
   useEffect(() => {
     const hasDiscount = safeBatches.some((b) => b.discountPercent || b.offerLabel || (b.offerPrice && b.offerPrice < b.priceValue));
     const dismissed = typeof window !== "undefined" ? localStorage.getItem("bsc_offer_dismissed") : "1";
@@ -767,6 +786,21 @@ export default function HomePage() {
     }
 
     setAdmissionStatus("Thanks! Our team will contact you shortly.");
+  };
+
+  const handleContactSubmit = async (event) => {
+    event.preventDefault();
+    setContactSubmitting(true);
+    setContactNotice("");
+    try {
+      const response = await apiFetch("/inquiries", { method: "POST", body: JSON.stringify(contactForm) });
+      setContactNotice(response?.message || "Your message has been received.");
+      setContactForm({ name: "", email: "", message: "" });
+    } catch (error) {
+      setContactNotice(error.message || "Your message could not be sent. Please try again.");
+    } finally {
+      setContactSubmitting(false);
+    }
   };
 
   const categories = ["All", ...Array.from(new Set(safeBatches.map((b) => b.category)))];
@@ -833,7 +867,7 @@ export default function HomePage() {
       ) : null}
 
       <div className="mb-5 flex justify-center sm:mb-6">
-        <div className="relative isolate grid h-[82px] w-full max-w-[520px] grid-cols-2 rounded-full border border-violet-200/30 bg-[#070810] p-1.5 shadow-[0_8px_28px_rgba(5,8,25,.45),0_0_22px_rgba(91,33,182,.2)] ring-1 ring-white/[.04] sm:h-[76px]">
+        <div className="relative isolate grid min-h-[74px] w-full max-w-[520px] grid-cols-2 rounded-full border border-violet-200/30 bg-[#070810] p-1.5 shadow-[0_8px_28px_rgba(5,8,25,.45),0_0_22px_rgba(91,33,182,.2)] ring-1 ring-white/[.04] sm:min-h-[76px]">
           <span aria-hidden="true" className="nav-switch-indicator nav-switch-home absolute inset-y-1.5 left-1.5 z-0 w-[calc(50%-6px)] rounded-full bg-gradient-to-r from-violet-700 via-violet-600 to-indigo-600 shadow-[0_4px_18px_rgba(91,33,182,.5)]" />
           <a href="/" aria-label="Open Badam Classes homepage" aria-current="page" className="relative z-10 flex min-w-0 items-center justify-center gap-1.5 rounded-full px-1.5 text-[clamp(12px,3.7vw,15px)] font-bold tracking-tight text-white transition-colors duration-300 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 min-[360px]:gap-2.5 min-[360px]:px-2.5 sm:gap-3 sm:px-4 sm:text-base">
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/[.14] text-white ring-1 ring-white/20 min-[360px]:h-9 min-[360px]:w-9 sm:h-10 sm:w-10">
@@ -933,6 +967,20 @@ export default function HomePage() {
         </div>
       </section>
 
+      <nav className="homepage-category-nav mb-10" aria-label="Browse courses by exam">
+        <div className="homepage-section-heading">
+          <div><p className="homepage-eyebrow">Choose your exam</p><h2>Find your preparation path</h2></div>
+          <Link href="/courses">All courses <ArrowRight size={16} aria-hidden="true" /></Link>
+        </div>
+        <div className="homepage-category-list">
+          {categories.map((examCategory) => (
+            <button key={examCategory} type="button" aria-pressed={category === examCategory} onClick={() => { setCategory(examCategory); document.getElementById("course-finder")?.scrollIntoView({ behavior: "smooth", block: "center" }); }}>
+              {examCategory === "All" ? "All courses" : examCategory}<ArrowRight size={15} aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+      </nav>
+
       <section className="app-home-overview mb-12" aria-label="Student learning overview">
         <nav className="app-quick-access mb-8" aria-label="Quick access">
           {[
@@ -1026,13 +1074,6 @@ export default function HomePage() {
           </div>
         </section>
       ) : null}
-
-      <section className="animate-reveal mb-10" aria-labelledby="students-choice-heading">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><p className="text-[11px] font-bold uppercase tracking-[0.24em] text-amber-300">Curated for serious aspirants</p><h2 id="students-choice-heading" className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">Students&apos; choice</h2></div><Link href="/courses" className="text-sm font-semibold text-amber-200 hover:text-white">Explore all courses →</Link></div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {homepageFeaturedBatches.slice(0, 3).map((batch, index) => <Link key={batch.id} href={`/courses/${encodeURIComponent(batch.id)}`} className="group overflow-hidden rounded-2xl border border-amber-300/20 bg-[#0d1a3a]/75 transition hover:-translate-y-1 hover:border-amber-300/50"><div className="relative aspect-[2.7/1] overflow-hidden bg-[#081127]"><img src={batch.image || resolveCourseImage(batch)} alt={batch.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading={index === 0 ? "eager" : "lazy"} /><span className="absolute left-3 top-3 rounded-full bg-amber-300 px-2.5 py-1 text-[10px] font-black text-slate-950">TOP {index + 1}</span></div><div className="p-4"><h3 className="font-display text-lg font-semibold text-white">{batch.title}</h3><p className="mt-1 text-xs text-slate-400">{batch.instructor} · {batch.duration}</p><div className="mt-4 flex items-center justify-between"><span className="text-lg font-bold text-amber-300"><span className="inr-sign">{String.fromCharCode(0x20B9)}</span>{(batch.offerPrice || batch.priceValue || 0).toLocaleString("en-IN")}</span><span className="text-xs font-bold text-amber-100">View course →</span></div></div></Link>)}
-        </div>
-      </section>
 
       <section className="animate-reveal mb-10 grid gap-4 lg:grid-cols-[1fr_1.1fr]" aria-label="Free resources and watch history">
         <div className="rounded-[26px] border border-white/10 bg-[#0d1a3a]/75 p-5 sm:p-6"><div className="flex items-end justify-between gap-3"><div><p className="text-[11px] font-bold uppercase tracking-[0.24em] text-emerald-300">No-cost study tools</p><h2 className="mt-2 font-display text-2xl font-semibold text-white">Free for you</h2></div><Link href="/class-pdfs" className="text-xs font-semibold text-emerald-200">See resources →</Link></div><div className="mt-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">{homepageIconTabs.slice(0, 3).map((tab) => <a key={tab.label} href={tab.href} className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#081127]/75 p-3 transition hover:border-emerald-300/35"><span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${tab.iconClass}`}>{tab.icon}</span><span><span className="block text-sm font-semibold text-white">{tab.label}</span><span className="mt-1 block text-xs text-slate-400">Open your study resource</span></span><span className="ml-auto text-slate-400" aria-hidden="true">→</span></a>)}</div></div>
@@ -1250,7 +1291,7 @@ export default function HomePage() {
       <StatsCounter items={stats} />
       <div className="section-divider" />
 
-      <section className="homepage-course-filters animate-reveal mb-10 rounded-2xl border border-white/10 bg-[#0d1a3a]/70 p-4 md:p-5">
+      <section id="course-finder" className="homepage-course-filters animate-reveal mb-10 rounded-2xl border border-white/10 bg-[#0d1a3a]/70 p-4 md:p-5">
         <h2 className="mb-4 font-display text-2xl font-semibold">Find Your Course Fast</h2>
         <div className="grid gap-3 md:grid-cols-4">
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search batch or instructor" className="rounded-xl border border-white/10 bg-[#0b1634] px-3 py-2 text-sm outline-none" />
@@ -1352,8 +1393,8 @@ export default function HomePage() {
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   <div className="rounded-2xl border border-white/10 bg-[#081127]/80 px-3 py-3">
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Starts</p>
-                    <p className="mt-1 text-sm font-semibold text-white">{batch.startDate || "Soon"}</p>
+                    <p className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Course start</p>
+                    <p className="mt-1 text-sm font-semibold text-white">{formatBatchStartDate(batch.startDate)}</p>
                   </div>
                   <div className="rounded-2xl border border-white/10 bg-[#081127]/80 px-3 py-3">
                     <p className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Batch time</p>
@@ -1421,15 +1462,16 @@ export default function HomePage() {
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           {liveClassHighlights.map((item) => (
-            <article key={item.title} className="rounded-2xl border border-white/10 bg-[#071126]/70 p-4">
+            <Link href={item.href} key={item.href} className="homepage-schedule-card rounded-2xl border border-white/10 bg-[#071126]/70 p-4">
               <span className={`rounded-full px-3 py-1 text-[11px] font-black uppercase tracking-[0.16em] ${item.label === "LIVE" ? "bg-red-500 text-white" : "border border-white/15 text-slate-200"}`}>
                 {item.label}
               </span>
               <h3 className="mt-4 font-display text-xl text-white">{item.title}</h3>
               <p className="mt-2 text-sm text-slate-300">{item.teacher} | {item.time}</p>
               <p className="mt-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs text-emerald-100">{item.status}</p>
-            </article>
+            </Link>
           ))}
+          {!liveClassHighlights.length ? <p className="rounded-2xl border border-dashed border-white/15 bg-[#071126]/45 p-5 text-sm text-slate-300 md:col-span-3">Live class timings will appear here when they are published with a batch. <Link href="/batches" className="ml-1 font-semibold text-indigo-200 underline-offset-4 hover:underline">Browse batches</Link></p> : null}
         </div>
       </section>
 
@@ -1448,13 +1490,7 @@ export default function HomePage() {
             <article key={test.exam} className="card-anim rounded-2xl border border-white/10 bg-[#0d1a3a]/70 p-5 transition hover:border-orange-300/40">
               <p className="text-xs uppercase tracking-[0.22em] text-orange-300">{test.exam}</p>
               <h3 className="mt-3 font-display text-2xl text-white">{test.totalTests} Mock Tests</h3>
-              <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-slate-300">
-                <span className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">Free: {test.freeTests}</span>
-                <span className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">Paid: {test.paidTests}</span>
-                <span className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">Time: {test.duration}</span>
-                <span className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">Level: {test.difficulty}</span>
-              </div>
-              <p className="mt-3 text-xs text-slate-400">{test.pattern} | {test.sections}</p>
+              <p className="mt-3 text-sm text-slate-300">Browse current {test.exam} practice tests, previous-year questions and test series.</p>
               <Link href="/mock-tests" className="btn-gradient btn-anim mt-5 inline-flex rounded-xl px-4 py-2 text-sm font-semibold text-white">
                 Start Practice
               </Link>
@@ -1473,11 +1509,6 @@ export default function HomePage() {
 
       <CurrentAffairsSection />
 
-      <section id="results" className="animate-reveal mb-14 rounded-2xl border border-white/10 bg-[#0d1a3a]/70 p-5">
-        <h2 className="mb-4 font-display text-3xl font-semibold">Exam Results Snapshot</h2>
-        <StatsCounter items={examResultStats} />
-      </section>
-
       <section className="animate-reveal mb-14 rounded-2xl border border-white/10 bg-[#0d1a3a]/70 p-5">
         <h2 className="mb-5 font-display text-3xl font-semibold">FAQ</h2>
         <div className="space-y-3">
@@ -1494,17 +1525,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <TestimonialsCarousel items={remoteContent?.successStories?.length ? remoteContent.successStories : testimonials} />
+      <TestimonialsCarousel items={Array.isArray(remoteContent?.successStories) ? remoteContent.successStories : []} loading={publishedContentLoading} />
 
-      <section className="animate-reveal stagger-3 mb-10 rounded-3xl border border-orange-300/30 bg-gradient-to-r from-[#10224e] to-[#1a2b57] p-6 md:p-10">
+      <section className="homepage-app-promo animate-reveal stagger-3 mb-10 rounded-3xl border border-orange-300/30 bg-gradient-to-r from-[#10224e] to-[#1a2b57] p-6 md:p-10">
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-orange-200">Mobile App</p>
         <h2 className="mt-2 font-display text-3xl font-semibold">Study Anytime Anywhere with the BadamClasses App</h2>
         <p className="mt-2 text-slate-300">Access live classes, recorded lectures, quizzes, and notes directly from your mobile app.</p>
-        <div className="mt-6 grid items-center gap-6 md:grid-cols-[1fr_auto]">
+        <div className="mt-6 grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
           <div>
             <div className="flex flex-wrap gap-3">
-              <span className="btn-gradient rounded-xl px-5 py-3 font-semibold text-white">Android Coming Soon</span>
-              <span className="rounded-xl border border-white/20 px-5 py-3 font-semibold text-slate-100">iOS Coming Soon</span>
+              <Link href="/dashboard" className="btn-gradient inline-flex min-h-12 items-center justify-center rounded-xl px-5 py-3 font-semibold text-white">Open your learning dashboard</Link>
             </div>
             <ul className="mt-5 grid gap-2 text-sm text-slate-200 sm:grid-cols-2">
               {appFeatureList.map((item) => (
@@ -1512,34 +1542,24 @@ export default function HomePage() {
               ))}
             </ul>
           </div>
-          <div className="grid gap-4 sm:grid-cols-[auto_auto] sm:items-center">
-            <div className="rounded-2xl border border-white/15 bg-white p-4 text-center text-slate-950">
-              <div className="grid h-28 w-28 grid-cols-4 gap-1">
-                {Array.from({ length: 16 }).map((_, index) => (
-                  <span key={index} className={`${index % 3 === 0 ? "bg-slate-950" : "bg-slate-300"}`} />
-                ))}
-              </div>
-              <p className="mt-2 text-xs font-bold">QR Soon</p>
-            </div>
-            <div className="phone-mock">
-              <div className="phone-screen">
-                <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=700&q=80" alt="App Preview" className="h-full w-full object-cover" />
-              </div>
-            </div>
+          <div className="homepage-app-note">
+            <span className="homepage-app-note__icon" aria-hidden="true"><BookOpen size={26} /></span>
+            <p className="font-semibold text-white">One account for every device</p>
+            <p className="mt-2 text-sm leading-6 text-slate-300">Use BadamClasses in your browser. App download links will appear here when they are available.</p>
           </div>
         </div>
       </section>
 
-      <section className="animate-reveal stagger-4 mb-10 rounded-3xl border border-white/10 bg-[#0d1a3a]/80 p-8 text-center">
+      <section className="homepage-certificate animate-reveal stagger-4 mb-10 rounded-3xl border border-white/10 bg-[#0d1a3a]/80 p-8 text-center">
         <h2 className="font-display text-3xl font-semibold">Certificate Preview</h2>
-        <p className="mx-auto mt-2 max-w-2xl text-slate-300">Get a completion certificate after finishing your batch and tests.</p>
+        <p className="mx-auto mt-2 max-w-2xl text-slate-300">A sample of the completion certificate available after meeting the course requirements.</p>
         <div className="certificate-shine mx-auto mt-5 max-w-3xl rounded-2xl border border-orange-300/35 bg-gradient-to-br from-[#132c5f] to-[#0c1a3d] p-8 text-left">
           <p className="text-xs uppercase tracking-[0.2em] text-orange-300">BadamClasses</p>
           <h3 className="mt-2 font-display text-3xl text-white">Certificate of Achievement</h3>
           <p className="mt-2 text-slate-200">Awarded for outstanding performance in competitive exam preparation.</p>
         </div>
-        <div className="mt-5 flex justify-center gap-3">
-          <button className="btn-gradient btn-anim rounded-xl px-5 py-3 font-semibold text-white">Join Batch</button>
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <Link href="/batches" className="btn-gradient btn-anim rounded-xl px-5 py-3 font-semibold text-white">Browse batches</Link>
           <Link href="/courses" className="btn-anim rounded-xl border border-white/20 px-5 py-3 font-semibold text-slate-100 transition hover:border-orange-300">Explore Courses</Link>
         </div>
       </section>
@@ -1550,23 +1570,29 @@ export default function HomePage() {
             <h2 className="font-display text-3xl font-semibold">Contact & Support</h2>
             <p className="mt-2 text-slate-300">Need help choosing a batch or facing login issues? Our support team is ready.</p>
             <div className="mt-4 space-y-2 text-sm text-slate-300">
-              {siteContact.email ? <p>Support Email: <span className="text-orange-200">{siteContact.email}</span></p> : null}
-              {siteContact.whatsappDisplay ? <p>WhatsApp Helpline: <span className="text-orange-200">{siteContact.whatsappDisplay}</span></p> : null}
-              <p>Office Hours: <span className="text-orange-200">7 AM - 10 PM (IST)</span></p>
+              {siteContact.email ? <p>Email: <a className="text-indigo-200 underline-offset-4 hover:underline" href={`mailto:${siteContact.email}`}>{siteContact.email}</a></p> : null}
+              {siteContact.whatsappDisplay ? <p>WhatsApp: <a className="text-indigo-200 underline-offset-4 hover:underline" href={`https://wa.me/${siteContact.whatsapp}`}>{siteContact.whatsappDisplay}</a></p> : null}
+              {siteContact.officeHours ? <p>Office hours: <span className="text-slate-100">{siteContact.officeHours}</span></p> : null}
+              {siteContact.address ? <p>Address: <span className="text-slate-100">{siteContact.address}</span></p> : null}
             </div>
           </div>
-          <div className="grid gap-3 rounded-2xl border border-white/10 bg-[#0b1634]/80 p-4">
-            <p className="text-sm text-slate-300">Send us a quick message</p>
-            <input placeholder="Name" className="rounded-lg border border-white/10 bg-[#091127] px-3 py-2 text-sm text-white outline-none" />
-            <input placeholder="Email" className="rounded-lg border border-white/10 bg-[#091127] px-3 py-2 text-sm text-white outline-none" />
-            <textarea placeholder="How can we help you?" rows="3" className="rounded-lg border border-white/10 bg-[#091127] px-3 py-2 text-sm text-white outline-none" />
-            <button className="btn-gradient btn-anim rounded-lg px-4 py-2 text-sm font-semibold text-white">Submit Query</button>
-          </div>
+          <form onSubmit={handleContactSubmit} className="grid gap-3 rounded-2xl border border-white/10 bg-[#0b1634]/80 p-4">
+            <p className="text-sm font-semibold text-white">Send us a message</p>
+            <label className="sr-only" htmlFor="homepage-contact-name">Your name</label>
+            <input id="homepage-contact-name" autoComplete="name" required value={contactForm.name} onChange={(event) => setContactForm((current) => ({ ...current, name: event.target.value }))} placeholder="Your name" className="rounded-lg border border-white/10 bg-[#091127] px-3 py-2 text-sm text-white outline-none focus:border-indigo-300" />
+            <label className="sr-only" htmlFor="homepage-contact-email">Your email</label>
+            <input id="homepage-contact-email" type="email" autoComplete="email" required value={contactForm.email} onChange={(event) => setContactForm((current) => ({ ...current, email: event.target.value }))} placeholder="Email address" className="rounded-lg border border-white/10 bg-[#091127] px-3 py-2 text-sm text-white outline-none focus:border-indigo-300" />
+            <label className="sr-only" htmlFor="homepage-contact-message">How can we help?</label>
+            <textarea id="homepage-contact-message" required value={contactForm.message} onChange={(event) => setContactForm((current) => ({ ...current, message: event.target.value }))} placeholder="How can we help you?" rows="3" className="rounded-lg border border-white/10 bg-[#091127] px-3 py-2 text-sm text-white outline-none focus:border-indigo-300" />
+            <button type="submit" disabled={contactSubmitting} className="btn-gradient btn-anim min-h-11 rounded-lg px-4 py-2 text-sm font-semibold text-white disabled:cursor-wait disabled:opacity-70">{contactSubmitting ? "Sending…" : "Send message"}</button>
+            {contactNotice ? <p role="status" aria-live="polite" className="text-sm text-slate-200">{contactNotice}</p> : null}
+          </form>
         </div>
       </section>
     </main>
   );
 }
+
 
 
 

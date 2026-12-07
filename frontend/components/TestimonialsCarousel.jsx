@@ -25,7 +25,7 @@ function LaurelWreathIcon({ className = "" }) {
     </svg>
   );
 }
-export default function TestimonialsCarousel({ items = [] }) {
+export default function TestimonialsCarousel({ items = [], loading = false }) {
   const groups = useMemo(() => {
     const result = [];
     for (let index = 0; index < items.length; index += 3) {
@@ -53,8 +53,6 @@ export default function TestimonialsCarousel({ items = [] }) {
 
   const visibleItems = groups[activeGroup] || groups[0];
 
-  if (!items.length) return null;
-
   return (
     <section id="results" className="animate-reveal stagger-2 mb-14">
       <div className="mb-8 px-2 text-center">
@@ -65,14 +63,9 @@ export default function TestimonialsCarousel({ items = [] }) {
           </h2>
           <LaurelWreathIcon className="hidden h-10 w-10 shrink-0 text-orange-400 drop-shadow-[0_0_12px_rgba(251,146,60,0.3)] sm:block md:h-12 md:w-12" />
         </div>
-        <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-          <p className="text-sm font-medium text-slate-300 sm:text-base">हमारे विद्यार्थियों की मेहनत और सफलता</p>
-          <span className="inline-flex rounded-full border border-orange-300/35 bg-orange-500/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-orange-200">
-            500+ Selections
-          </span>
-        </div>
+        <p className="mt-4 text-sm font-medium text-slate-300 sm:text-base">हमारे विद्यार्थियों की मेहनत और सफलता</p>
       </div>
-      <div key={`success-group-${activeGroup}`} className="success-group-transition grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {loading ? <p role="status" aria-live="polite" className="rounded-2xl border border-white/10 bg-[#0d1a3a]/70 p-6 text-center text-sm text-slate-300">Loading student success stories…</p> : !items.length ? <p className="rounded-2xl border border-dashed border-white/15 bg-[#0d1a3a]/70 p-6 text-center text-sm text-slate-300">Student success stories will appear here when they are published.</p> : <div key={`success-group-${activeGroup}`} className="success-group-transition grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {visibleItems.map((item) => (
           <a
             key={item.name}
@@ -96,7 +89,7 @@ export default function TestimonialsCarousel({ items = [] }) {
             </div>
           </a>
         ))}
-      </div>
+      </div>}
       {groups.length > 1 ? (
         <div className="mt-5 flex items-center justify-center gap-2" aria-label="Student success story slides">
           {groups.map((_, index) => (
@@ -114,3 +107,4 @@ export default function TestimonialsCarousel({ items = [] }) {
     </section>
   );
 }
+
