@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { getUser, isAdminUser, logout } from "@/lib/auth";
 import { getUserScopedStorageEventName, readUserScopedString } from "@/lib/userScopedStorage";
 import { BookOpen, CalendarDays, ChartNoAxesColumnIncreasing, ChevronRight, House, LibraryBig, Mail, Menu, Newspaper, X } from "lucide-react";
+import styles from "./Navbar.module.css";
 
 const menuItems = [
   { label: "Home", href: "/", Icon: House },
@@ -132,16 +133,17 @@ export default function Navbar() {
           />
         </Link>
 
-        <nav className="hidden flex-1 flex-wrap items-center justify-center gap-2 text-sm xl:flex xl:gap-3">
+        <nav className={styles.desktopNav} aria-label="Primary navigation">
           {primaryMenuItems.map((item) => (
             <Link
               key={item.label}
               href={item.href}
               aria-current={isActivePath(item.href) ? "page" : undefined}
-              className={`nav-trail group relative overflow-hidden rounded-xl border px-3 py-2.5 font-medium transition-colors duration-200 hover:border-indigo-300/45 hover:bg-white/[0.08] hover:text-white ${isActivePath(item.href) ? "border-indigo-300/50 bg-indigo-500/15 text-white" : "border-indigo-300/20 bg-white/5 text-slate-200"}`}
+              className={`${styles.navItem} ${isActivePath(item.href) ? styles.active : ""}`}
             >
-              <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-indigo-400/0 via-orange-300/10 to-cyan-300/0 opacity-0 transition duration-200 group-hover:opacity-100" />
-              <span className="relative z-10 inline-flex items-center gap-2"><item.Icon size={18} strokeWidth={1.8} aria-hidden="true" />{item.label}</span>
+              <item.Icon className={styles.navIcon} size={18} strokeWidth={1.8} aria-hidden="true" />
+              <span>{item.label}</span>
+              <span className={styles.underline} aria-hidden="true" />
             </Link>
           ))}
         </nav>
@@ -243,6 +245,21 @@ export default function Navbar() {
         </button>
       </div>
 
+      <nav className={styles.mobileNav} aria-label="Primary navigation">
+        {primaryMenuItems.map((item) => (
+          <Link
+            key={item.label}
+            href={item.href}
+            aria-current={isActivePath(item.href) ? "page" : undefined}
+            className={`${styles.navItem} ${styles.mobileItem} ${isActivePath(item.href) ? styles.active : ""}`}
+          >
+            <item.Icon className={styles.navIcon} size={17} strokeWidth={1.8} aria-hidden="true" />
+            <span>{item.label}</span>
+            <span className={styles.underline} aria-hidden="true" />
+          </Link>
+        ))}
+      </nav>
+
       {mobileOpen ? (
         <div className="fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
           <button
@@ -319,5 +336,4 @@ export default function Navbar() {
     </header>
   );
 }
-
 
