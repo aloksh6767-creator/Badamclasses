@@ -63,35 +63,35 @@ const formatBatchStartDate = (value) => {
 const homepagePrimaryBanners = [
   {
     id: "railway-foundation-batch",
-    image: "/homepage-railway-foundation-banner.jpg",
-    fallback: "/homepage-railway-foundation-banner.jpg",
+    image: "/slider-railway-batch.webp",
+    fallback: "/slider-railway-batch.webp",
     alt: "Railway Foundation Batch, target 2027",
     label: "Railway Foundation Batch",
     enrollHref: "/courses/railway-foundation"
   },
   {
     id: "recorded-batch-2",
-    image: "/homepage-recorded-batch-banner-2.webp",
-    fallback: "/homepage-recorded-batch-banner-2.webp",
+    image: "/slider-welcome-badamclasses-3x1.webp",
+    fallback: "/slider-welcome-badamclasses-3x1.webp",
     alt: "Badam Classes Recorded Batch 2.0",
     label: "Recorded Batch 2.0",
     enrollHref: "/courses/recorded-batch"
   },
   {
     id: "ssc-foundation-batch",
-    image: "/homepage-ssc-foundation-banner.jpg",
-    fallback: "/homepage-ssc-foundation-banner.jpg",
+    image: "/slider-journey-made-simple.webp",
+    fallback: "/slider-journey-made-simple.webp",
     alt: "SSC Foundation Batch, target 2027",
     label: "SSC Foundation Batch",
     enrollHref: "/courses/ssc-complete"
   },
   {
     id: "vardi-batch-2-foundation",
-    image: "/vardi-batch-2-banner.webp",
-    fallback: "/vardi-batch-2-banner.webp",
-    alt: "Vardi Batch 2.0 Foundation Batch for police and competitive exams",
-    label: "Vardi Batch 2.0 Foundation Batch",
-    enrollHref: "/courses/vardi-batch-2"
+    image: "/slider-new-batch-starts.webp",
+    fallback: "/slider-new-batch-starts.webp",
+    alt: "New Batches at Phoolbagh Branch for police and competitive exams",
+    label: "New Batches at Phoolbagh Branch",
+    enrollHref: "/batches"
   }
 ];
 
@@ -132,18 +132,18 @@ const getHomepageCarouselBanners = (content) => {
 const homepageFeaturedBatchDefinitions = [
   {
     key: "recorded-batch",
-    image: "/homepage-recorded-batch-banner-2.webp",
+    image: "/slider-welcome-badamclasses-3x1.webp",
     matches: (batch) => /recorded.*batch|batch.*recorded/i.test(batch.title),
     preferred: (batch) => /recorded.*batch\s*2(?:\.0)?|batch\s*2(?:\.0).*recorded/i.test(batch.title)
   },
   {
     key: "railway-foundation",
-    image: "/homepage-railway-foundation-banner.jpg",
+    image: "/slider-railway-batch.webp",
     matches: (batch) => /railway.*foundation/i.test(batch.title)
   },
   {
     key: "ssc-foundation",
-    image: "/homepage-ssc-foundation-banner.jpg",
+    image: "/slider-journey-made-simple.webp",
     matches: (batch) => /ssc.*(?:foundation|complete)/i.test(batch.title)
   }
 ];
