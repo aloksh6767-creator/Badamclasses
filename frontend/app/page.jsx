@@ -1,9 +1,14 @@
 "use client";
 
 import "./homepage.css";
-import { startTransition, useEffect, useMemo, useState } from "react";
+import { startTransition, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { A11y, Autoplay, EffectCoverflow, Keyboard, Pagination } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import "swiper/css/effect-coverflow";
+import "swiper/css/pagination";
 import StatsCounter from "@/components/StatsCounter";
 import { siteContact } from "@/lib/siteContact";
 import TestimonialsCarousel from "@/components/TestimonialsCarousel";
@@ -23,7 +28,6 @@ const createHomeIcon = (children) => function HomeIcon({ size = 18, ...props }) 
 const ArrowRight = createHomeIcon(<><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>);
 const BookOpen = createHomeIcon(<><path d="M12 7v14" /><path d="M3 18.5V5.8A1.8 1.8 0 0 1 5.1 4C8 4 10.5 5 12 7c1.5-2 4-3 6.9-3A1.8 1.8 0 0 1 21 5.8v12.7c-3.6-1.3-6.6-.9-9 1.5-2.4-2.4-5.4-2.8-9-1.5Z" /></>);
 const CalendarCheck = createHomeIcon(<><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /><path d="m8 15 2.2 2.2L16 12" /></>);
-const ChartNoAxesColumnIncreasing = createHomeIcon(<><path d="M3 3v18h18" /><path d="M8 15v-4M13 15V7M18 15v-7" /><path d="m7 8 4-3 4 2 5-5" /></>);
 const ClipboardCheck = createHomeIcon(<><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V3h6v1M8 12h3M8 16h2" /><path d="m13 14 1.5 1.5L18 12" /></>);
 const GraduationCap = createHomeIcon(<><path d="m2 10 10-6 10 6-10 6-10-6Z" /><path d="M6 12.5v4.2c3.4 2.4 8.6 2.4 12 0v-4.2M22 10v6" /></>);
 const Newspaper = createHomeIcon(<><path d="M4 4h16v17H4z" /><path d="M8 8h8M8 12h8M8 16h4" /><path d="M2 7v12a2 2 0 0 0 2 2" /></>);
@@ -59,109 +63,87 @@ const formatBatchStartDate = (value) => {
 const homepagePrimaryBanners = [
   {
     id: "railway-foundation-batch",
-    image: "/railway-foundation-batch.png",
-    fallback: HOMEPAGE_BANNER_FALLBACKS.hero,
+    image: "/homepage-railway-foundation-banner.jpg",
+    fallback: "/homepage-railway-foundation-banner.jpg",
     alt: "Railway Foundation Batch, target 2027",
     label: "Railway Foundation Batch",
     enrollHref: "/courses/railway-foundation"
   },
   {
     id: "recorded-batch-2",
-    image: "/recorded-batch-2-2026.webp",
-    fallback: HOMEPAGE_BANNER_FALLBACKS.hero,
+    image: "/homepage-recorded-batch-banner-2.webp",
+    fallback: "/homepage-recorded-batch-banner-2.webp",
     alt: "Badam Classes Recorded Batch 2.0",
     label: "Recorded Batch 2.0",
     enrollHref: "/courses/recorded-batch"
   },
   {
-    id: "recorded-batch-2-banner-4",
-    image: "/recorded-batch-2-0-upload.png",
-    fallback: HOMEPAGE_BANNER_FALLBACKS.hero,
-    alt: "Badam Classes Recorded Batch 2.0 with live and recorded classes",
-    label: "Recorded Batch 2.0",
-    enrollHref: "/courses/recorded-batch"
-  },
-  {
-    id: "recorded-batch-2-banner-3",
-    image: "/recorded-batch-2-2026.png",
-    fallback: HOMEPAGE_BANNER_FALLBACKS.hero,
-    alt: "Badam Classes Recorded Batch 2.0 with updated content",
-    label: "Recorded Batch 2.0",
-    enrollHref: "/courses/recorded-batch"
-  },
-  {
-    id: "recorded-batch-2-banner-2",
-    image: "/recorded-batch.webp",
-    fallback: HOMEPAGE_BANNER_FALLBACKS.hero,
-    alt: "Badam Classes Recorded Batch 2.0 course banner",
-    label: "Recorded Batch 2.0",
-    enrollHref: "/courses/recorded-batch"
-  },
-  {
-    id: "recorded-batch-2-promo",
-    image: "/recorded-batch.jpg",
-    fallback: HOMEPAGE_BANNER_FALLBACKS.hero,
-    alt: "Recorded Batch 2.0 promotional banner",
-    label: "Recorded Batch 2.0",
-    enrollHref: "/courses/recorded-batch"
-  },
-  {
     id: "ssc-foundation-batch",
-    image: "/ssc-foundation-batch-2027.png",
-    fallback: HOMEPAGE_BANNER_FALLBACKS.hero,
+    image: "/homepage-ssc-foundation-banner.jpg",
+    fallback: "/homepage-ssc-foundation-banner.jpg",
     alt: "SSC Foundation Batch, target 2027",
     label: "SSC Foundation Batch",
     enrollHref: "/courses/ssc-complete"
   },
   {
-    id: "railway-foundation-batch-promotional",
-    image: "/railway-batch-banner-new.webp",
-    fallback: HOMEPAGE_BANNER_FALLBACKS.hero,
-    alt: "Railway Foundation Batch promotional banner",
-    label: "Railway Foundation Batch",
-    enrollHref: "/courses/railway-foundation"
-  },
-  {
     id: "vardi-batch-2-foundation",
     image: "/vardi-batch-2-banner.webp",
-    fallback: HOMEPAGE_BANNER_FALLBACKS.hero,
+    fallback: "/vardi-batch-2-banner.webp",
     alt: "Vardi Batch 2.0 Foundation Batch for police and competitive exams",
     label: "Vardi Batch 2.0 Foundation Batch",
     enrollHref: "/courses/vardi-batch-2"
-  },
-  {
-    id: "mega-test-series",
-    image: "/mega-test-3-banner.webp",
-    fallback: HOMEPAGE_BANNER_FALLBACKS.hero,
-    alt: "Badam Classes Mega Test Series",
-    label: "Mega Test Series",
-    enrollHref: "/mock-tests"
-  },
-  {
-    id: "phoolbagh-branch-new-batch-2026",
-    image: "/phoolbagh-new-batch-2026.webp",
-    fallback: HOMEPAGE_BANNER_FALLBACKS.hero,
-    alt: "Phoolbagh Branch New Batch 2026",
-    label: "Phoolbagh Branch New Batch 2026",
-    enrollHref: "/courses/phoolbagh-branch-new-batch-2026"
   }
 ];
+
+const normalizeHomepageBanner = (banner, index = 0) => {
+  const image = String(banner?.image || banner?.imageUrl || "").trim();
+  if (!isRenderableImage(image) || banner?.isActive === false || banner?.active === false || banner?.enabled === false || ["hidden", "draft"].includes(String(banner?.status || "").toLowerCase())) return null;
+  const courseId = banner?.routeId || banner?.slug || banner?.courseId || banner?.id || banner?._id;
+  return {
+    id: String(banner?.id || banner?._id || `published-home-banner-${index}`),
+    image,
+    fallback: homepagePrimaryBanners[0].fallback,
+    alt: String(banner?.alt || banner?.title || "BadamClasses featured batch"),
+    label: String(banner?.title || banner?.label || "Featured batch"),
+    subtitle: String(banner?.subtitle || ""),
+    ctaLabel: String(banner?.ctaLabel || banner?.buttonText || banner?.cta?.label || "Explore batch"),
+    enrollHref: String(banner?.href || banner?.link || banner?.ctaHref || banner?.cta?.href || banner?.enrollHref || (courseId ? `/courses/${encodeURIComponent(courseId)}` : "/batches"))
+  };
+};
+
+const getHomepageCarouselBanners = (content) => {
+  const publishedList = [content?.carouselBanners, content?.banners]
+    .find((items) => Array.isArray(items) && items.length);
+  if (publishedList) {
+    const normalized = publishedList.map(normalizeHomepageBanner).filter(Boolean);
+    return normalized.length ? normalized : homepagePrimaryBanners;
+  }
+
+  const publishedCourses = Array.isArray(content?.featuredBatches)
+    ? content.featuredBatches.map(normalizeHomepageBanner).filter(Boolean)
+    : [];
+  if (publishedCourses.length) return publishedCourses;
+
+  const publishedBanner = normalizeHomepageBanner(content?.banner);
+  if (!publishedBanner) return homepagePrimaryBanners;
+  return [publishedBanner, ...homepagePrimaryBanners.filter((banner) => banner.image !== publishedBanner.image)];
+};
 
 const homepageFeaturedBatchDefinitions = [
   {
     key: "recorded-batch",
-    image: "/recorded-batch-2-2026.webp",
+    image: "/homepage-recorded-batch-banner-2.webp",
     matches: (batch) => /recorded.*batch|batch.*recorded/i.test(batch.title),
     preferred: (batch) => /recorded.*batch\s*2(?:\.0)?|batch\s*2(?:\.0).*recorded/i.test(batch.title)
   },
   {
     key: "railway-foundation",
-    image: "/railway-foundation-batch.png",
+    image: "/homepage-railway-foundation-banner.jpg",
     matches: (batch) => /railway.*foundation/i.test(batch.title)
   },
   {
     key: "ssc-foundation",
-    image: "/ssc-foundation-batch-2027.png",
+    image: "/homepage-ssc-foundation-banner.jpg",
     matches: (batch) => /ssc.*(?:foundation|complete)/i.test(batch.title)
   }
 ];
@@ -454,7 +436,11 @@ const examIconMap = {
 };
 export default function HomePage() {
   const [mounted, setMounted] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const [activePromoBanner, setActivePromoBanner] = useState(0);
+  const promoSwiperRef = useRef(null);
+  const promoResumeTimerRef = useRef(null);
+  const promoHoveredRef = useRef(false);
   const [userName, setUserName] = useState("");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
@@ -495,20 +481,16 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    if (!mounted) return undefined;
-    let interval;
-    const initialDelay = window.setTimeout(() => {
-      setActivePromoBanner((current) => (current + 1) % homepagePrimaryBanners.length);
-      interval = window.setInterval(() => {
-        setActivePromoBanner((current) => (current + 1) % homepagePrimaryBanners.length);
-      }, 8000);
-    }, 10000);
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setReducedMotion(mediaQuery.matches);
+    updatePreference();
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
+  }, []);
 
-    return () => {
-      window.clearTimeout(initialDelay);
-      if (interval) window.clearInterval(interval);
-    };
-  }, [mounted]);
+  useEffect(() => () => {
+    if (promoResumeTimerRef.current) window.clearTimeout(promoResumeTimerRef.current);
+  }, []);
 
   useEffect(() => {
     const user = getUser();
@@ -828,15 +810,20 @@ export default function HomePage() {
       href: routeId ? `/learn/${encodeURIComponent(routeId)}` : "/dashboard"
     };
   });
-  const completedCourseCount = Number.isFinite(Number(studentDashboard?.stats?.completedCourses))
-    ? Number(studentDashboard.stats.completedCourses)
-    : purchasedCourses.filter((course) => course.completed).length;
-  const performanceCards = [
-    { label: "Enrolled courses", value: studentDashboardLoading ? "…" : String(purchasedCourses.length), Icon: BookOpen },
-    { label: "Courses completed", value: studentDashboardLoading ? "…" : String(completedCourseCount), Icon: GraduationCap },
-    { label: "Average progress", value: studentDashboardLoading ? "…" : (purchasedCourses.length ? `${averageProgress}%` : "—"), Icon: ChartNoAxesColumnIncreasing }
-  ];
-  const promoIndices = [-1, 0, 1].map((offset) => (activePromoBanner + offset + homepagePrimaryBanners.length) % homepagePrimaryBanners.length);
+  const carouselBanners = useMemo(() => getHomepageCarouselBanners(remoteContent), [remoteContent]);
+  const activePromoIndex = carouselBanners.length ? activePromoBanner % carouselBanners.length : 0;
+  const activePromo = carouselBanners[activePromoIndex];
+  const pauseCarousel = () => {
+    if (promoResumeTimerRef.current) window.clearTimeout(promoResumeTimerRef.current);
+    promoSwiperRef.current?.autoplay?.stop();
+  };
+  const resumeCarousel = () => {
+    if (promoResumeTimerRef.current) window.clearTimeout(promoResumeTimerRef.current);
+    promoResumeTimerRef.current = window.setTimeout(() => {
+      const swiper = promoSwiperRef.current;
+      if (swiper && !swiper.destroyed && !promoHoveredRef.current && !swiper.el.matches(":focus-within")) swiper.autoplay?.start();
+    }, 1500);
+  };
 
   return (
     <main className="homepage-main mx-auto w-[94%] max-w-7xl py-10 text-slate-100">
@@ -884,55 +871,96 @@ export default function HomePage() {
         </div>
       </div>
 
-      <section className="relative mb-10 overflow-hidden rounded-[28px] border border-white/10 bg-[#081127]/80 px-2 py-3 shadow-[0_24px_70px_rgba(2,6,23,.34)] sm:px-4 sm:py-5" aria-label="Badam Singh Classes featured banners" aria-roledescription="carousel">
-        <div className="flex items-center justify-center gap-3 sm:gap-5">
-          {promoIndices.map((bannerIndex, position) => {
-            const banner = homepagePrimaryBanners[bannerIndex];
-            const isActive = position === 1;
+      <section
+        className="homepage-coverflow-shell mb-10"
+        aria-label="Featured BadamClasses batches"
+        aria-roledescription="carousel"
+        onMouseEnter={() => { promoHoveredRef.current = true; pauseCarousel(); }}
+        onMouseLeave={() => { promoHoveredRef.current = false; resumeCarousel(); }}
+        onFocusCapture={pauseCarousel}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) resumeCarousel();
+        }}
+        onTouchStart={pauseCarousel}
+        onTouchEnd={resumeCarousel}
+        onPointerDown={pauseCarousel}
+        onPointerUp={resumeCarousel}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") pauseCarousel();
+        }}
+        onKeyUp={(event) => {
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") resumeCarousel();
+        }}
+      >
+        <Swiper
+          modules={[A11y, Autoplay, EffectCoverflow, Keyboard, Pagination]}
+          effect="coverflow"
+          coverflowEffect={{ rotate: 6, stretch: -150, depth: 110, modifier: 1, slideShadows: false }}
+          centeredSlides
+          slidesPerView="auto"
+          loop={carouselBanners.length > 1}
+          watchSlidesProgress
+          speed={reducedMotion ? 0 : 650}
+          grabCursor
+          keyboard={{ enabled: true, onlyInViewport: true }}
+          autoplay={{ delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true, enabled: !reducedMotion && carouselBanners.length > 1 }}
+          pagination={{ clickable: true }}
+          className="homepage-coverflow-swiper"
+          onSwiper={(swiper) => {
+            promoSwiperRef.current = swiper;
+            setActivePromoBanner(swiper.realIndex || 0);
+          }}
+          onRealIndexChange={(swiper) => setActivePromoBanner(swiper.realIndex || 0)}
+          onTouchStart={pauseCarousel}
+          onTouchEnd={resumeCarousel}
+        >
+          {carouselBanners.map((banner, index) => {
+            const isActive = index === activePromoIndex;
             return (
-              <div key={`${banner.id}-${position}`} className={`${isActive ? "w-full md:w-[72%]" : "hidden md:block md:w-[14%]"} shrink-0 transition-[opacity,transform] duration-500 ${isActive ? "z-10 opacity-100" : "opacity-45 hover:opacity-70"}`}>
-                <div className="new-batch-hero">
-                  <a href={banner.enrollHref} className="new-batch-hero-frame block overflow-hidden rounded-2xl" aria-label={`Open ${banner.label}`}>
-                    <Image
-                      src={banner.image}
-                      alt={banner.alt}
-                      width={2172}
-                      height={724}
-                      sizes="(max-width: 768px) 94vw, 920px"
-                      priority={isActive}
-                      fetchPriority={isActive ? "high" : "auto"}
-                      unoptimized
-                      className="new-batch-hero-image"
-                      onError={(event) => {
-                        event.currentTarget.onerror = null;
-                        event.currentTarget.src = banner.fallback;
-                      }}
-                    />
-                  </a>
-                </div>
-              </div>
+              <SwiperSlide key={banner.id} className="homepage-coverflow-slide">
+                <a
+                  href={banner.enrollHref}
+                  className={`homepage-coverflow-card${isActive ? " is-active" : ""}`}
+                  aria-label={`${banner.ctaLabel || "View batch"}: ${banner.label}`}
+                  aria-current={isActive ? "true" : undefined}
+                  onClick={(event) => {
+                    const swiper = promoSwiperRef.current;
+                    if (!swiper || swiper.realIndex === index) return;
+                    event.preventDefault();
+                    pauseCarousel();
+                    swiper.slideToLoop(index);
+                    resumeCarousel();
+                  }}
+                >
+                  <Image
+                    src={banner.image}
+                    alt={banner.alt}
+                    width={2172}
+                    height={724}
+                    sizes="(max-width: 640px) 84vw, (max-width: 900px) 78vw, 620px"
+                    priority={isActive}
+                    loading={isActive ? "eager" : "lazy"}
+                    unoptimized={/^https?:\/\//i.test(banner.image)}
+                    className="homepage-coverflow-image"
+                    onError={(event) => {
+                      event.currentTarget.onerror = null;
+                      event.currentTarget.src = banner.fallback;
+                    }}
+                  />
+                  <span className="homepage-coverflow-caption">
+                    <span className="homepage-coverflow-title">{banner.label}</span>
+                    <span className="homepage-coverflow-cta">{banner.ctaLabel || "View batch"} <ArrowRight size={16} aria-hidden="true" /></span>
+                  </span>
+                </a>
+              </SwiperSlide>
             );
           })}
-        </div>
-        <div className="homepage-carousel-indicators absolute inset-x-0 bottom-3 z-20 flex items-center justify-center gap-1.5" aria-label="Choose a featured batch">
-          {homepagePrimaryBanners.map((banner, index) => <button type="button" key={banner.id} onClick={() => setActivePromoBanner(index)} className={`h-2 rounded-full transition-all ${index === activePromoBanner ? "w-7 bg-indigo-300" : "w-2 bg-white/45 hover:bg-white/75"}`} aria-label={`Show ${banner.label}`} aria-pressed={index === activePromoBanner} />)}
-        </div>
-        <button
-          type="button"
-          onClick={() => setActivePromoBanner((current) => (current - 1 + homepagePrimaryBanners.length) % homepagePrimaryBanners.length)}
-          aria-label="Show previous banner"
-          className="absolute left-2 top-1/2 z-10 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/35 bg-slate-950/55 text-xl text-white shadow-lg backdrop-blur-sm transition hover:bg-slate-950/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:left-4 sm:h-11 sm:w-11"
-        >
-          <span aria-hidden="true">‹</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setActivePromoBanner((current) => (current + 1) % homepagePrimaryBanners.length)}
-          aria-label="Show next banner"
-          className="absolute right-2 top-1/2 z-10 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/35 bg-slate-950/55 text-xl text-white shadow-lg backdrop-blur-sm transition hover:bg-slate-950/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:right-4 sm:h-11 sm:w-11"
-        >
-          <span aria-hidden="true">›</span>
-        </button>
+        </Swiper>
+        {carouselBanners.length > 1 ? <>
+          <button type="button" onClick={() => { pauseCarousel(); promoSwiperRef.current?.slidePrev(); resumeCarousel(); }} aria-label="Show previous banner" className="homepage-coverflow-arrow homepage-coverflow-arrow--prev"><span aria-hidden="true">‹</span></button>
+          <button type="button" onClick={() => { pauseCarousel(); promoSwiperRef.current?.slideNext(); resumeCarousel(); }} aria-label="Show next banner" className="homepage-coverflow-arrow homepage-coverflow-arrow--next"><span aria-hidden="true">›</span></button>
+        </> : null}
+        <span className="sr-only" aria-live="polite" aria-atomic="true">{activePromo?.label}</span>
       </section>
 
       <section className="homepage-hero animate-reveal mb-12 grid items-center gap-8 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#0c1f48] via-[#0b1634] to-[#08122b] p-6 shadow-glow md:p-8 lg:grid-cols-2 lg:p-10">
@@ -1018,27 +1046,7 @@ export default function HomePage() {
             )}
           </section>
 
-          <section className="app-panel app-performance" aria-labelledby="student-performance-heading">
-            <div className="app-panel__heading"><div><p className="app-eyebrow">Your learning at a glance</p><h2 id="student-performance-heading">Student Performance</h2></div><ChartNoAxesColumnIncreasing size={21} aria-hidden="true" /></div>
-            {userName ? <div className="app-performance__grid">
-              {performanceCards.map(({ label, value, Icon }) => <div className="app-performance__metric" key={label}><Icon size={18} aria-hidden="true" /><span>{label}</span><strong>{value}</strong></div>)}
-            </div> : <div className="app-course-empty"><p>Sign in to view progress from your enrolled courses.</p><Link href="/login?redirect=%2Fdashboard">Open your dashboard <ArrowRight size={14} aria-hidden="true" /></Link></div>}
-            {userName && learningActivity.length ? <p className="app-performance__footnote">{learningActivity.length} recent learning {learningActivity.length === 1 ? "activity" : "activities"} on your account</p> : null}
-          </section>
         </div>
-
-        <section className="app-panel app-explore" aria-labelledby="explore-courses-heading">
-          <div className="app-panel__heading"><div><p className="app-eyebrow">Find your next learning path</p><h2 id="explore-courses-heading">Explore Courses</h2></div><Link href="/courses" className="app-panel__link">All courses <ArrowRight size={15} aria-hidden="true" /></Link></div>
-          <div className="app-explore__grid">
-            {homepageFeaturedBatches.slice(0, 3).map((batch) => (
-              <article className="app-explore-card" key={batch.id}>
-                <Link href={`/courses/${encodeURIComponent(batch.id)}`} className="app-explore-card__image"><img src={batch.image || resolveCourseImage(batch)} alt="" loading="lazy" /><span>{batch.category}</span></Link>
-                <div className="app-explore-card__body"><p>{batch.instructor}</p><h3>{batch.title}</h3><div className="app-explore-card__footer"><strong>{batch.offerPrice && Number(batch.offerPrice) < Number(batch.priceValue) ? `₹${Number(batch.offerPrice).toLocaleString("en-IN")}` : batch.priceValue !== null && batch.priceValue !== undefined && batch.priceValue !== "" ? `₹${Number(batch.priceValue).toLocaleString("en-IN")}` : "Price on request"}</strong><Link href={`/courses/${encodeURIComponent(batch.id)}`}>View details <ArrowRight size={14} aria-hidden="true" /></Link></div></div>
-              </article>
-            ))}
-            {!homepageFeaturedBatches.length ? <p className="app-course-empty">Browse the course catalog to find the right batch for your goal.</p> : null}
-          </div>
-        </section>
       </section>
 
       <section className="animate-reveal mb-10 grid gap-4 lg:grid-cols-[1.15fr_.85fr]" aria-label="Your learning progress">
