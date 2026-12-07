@@ -294,6 +294,11 @@ const matchesHomeCourseCategory = (batch, selectedCategory) => {
   if (selectedCategory === "General") return /\bgeneral\b/.test(category) || /general batch/.test(title);
   return Boolean(category) && !/\bgeneral\b|\bssc\b|staff selection|cgl|chsl|railway|\brrb\b|\balp\b|ntpc|police|vardi|constable/.test(text);
 };
+const getReportedProgress = (value) => {
+  if (value === null || value === undefined || value === "") return null;
+  const progress = Number(value);
+  return Number.isFinite(progress) ? Math.min(100, Math.max(0, progress)) : null;
+};
 
 const stats = [];
 const homepageMockTests = mockExamCategories.slice(0, 3);
@@ -730,7 +735,8 @@ export default function HomePage() {
       const matchC = matchesHomeCourseCategory(b, category);
       const matchP = b.priceValue <= maxPrice;
       const matchD = b.months <= maxMonths;
-      return b.featured !== false && matchQ && matchC && matchP && matchD;
+      const matchFeatured = category !== "All Courses" || b.featured !== false;
+      return matchFeatured && matchQ && matchC && matchP && matchD;
     });
   }, [query, category, maxPrice, maxMonths, displayBatches]);
 
@@ -834,10 +840,8 @@ export default function HomePage() {
   const learningActivity = Array.isArray(studentDashboard?.learningActivity) ? studentDashboard.learningActivity : [];
   const purchasedCourses = Array.isArray(studentDashboard?.purchasedCourses) ? studentDashboard.purchasedCourses : [];
   const progressValues = purchasedCourses
-    .filter((item) => item?.progress !== null && item?.progress !== undefined && item?.progress !== "")
-    .map((item) => Number(item.progress))
-    .filter((progress) => Number.isFinite(progress))
-    .map((progress) => Math.min(100, Math.max(0, progress)));
+    .map((item) => getReportedProgress(item?.progress))
+    .filter((progress) => progress !== null);
   const averageProgress = progressValues.length
     ? Math.round(progressValues.reduce((sum, progress) => sum + progress, 0) / progressValues.length)
     : null;
@@ -849,7 +853,7 @@ export default function HomePage() {
       title: enrollment.courseTitle || course.title || "Your course",
       instructor: course.instructor?.name || enrollment.instructor?.name || enrollment.instructor || "BadamClasses",
       image: resolveCourseImage(course),
-      progress: enrollment.progress !== null && enrollment.progress !== undefined && enrollment.progress !== "" && Number.isFinite(Number(enrollment.progress)) ? Math.min(100, Math.max(0, Number(enrollment.progress))) : null,
+      progress: getReportedProgress(enrollment.progress),
       href: routeId ? `/learn/${encodeURIComponent(routeId)}` : "/dashboard"
     };
   });
@@ -1086,15 +1090,12 @@ export default function HomePage() {
         </section>
       ) : null}
 
-      <section className="animate-reveal mb-10 grid gap-4 lg:grid-cols-[1fr_1.1fr]" aria-label="Free resources and watch history">
-        <div className="rounded-[26px] border border-white/10 bg-[#0d1a3a]/75 p-5 sm:p-6"><div className="flex items-end justify-between gap-3"><div><p className="text-[11px] font-bold uppercase tracking-[0.24em] text-emerald-300">No-cost study tools</p><h2 className="mt-2 font-display text-2xl font-semibold text-white">Free for you</h2></div><Link href="/class-pdfs" className="text-xs font-semibold text-emerald-200">See resources →</Link></div><div className="mt-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">{homepageIconTabs.slice(0, 3).map((tab) => <a key={tab.label} href={tab.href} className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#081127]/75 p-3 transition hover:border-emerald-300/35"><span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${tab.iconClass}`}>{tab.icon}</span><span><span className="block text-sm font-semibold text-white">{tab.label}</span><span className="mt-1 block text-xs text-slate-400">Open your study resource</span></span><span className="ml-auto text-slate-400" aria-hidden="true">→</span></a>)}</div></div>
+      {isAuthenticated && purchasedCourses.length > 0 ? (
+      <section className="animate-reveal mb-10" aria-label="Watch history">
         <div className="rounded-[26px] border border-white/10 bg-[#0d1a3a]/75 p-5 sm:p-6"><div className="flex items-end justify-between gap-3"><div><p className="text-[11px] font-bold uppercase tracking-[0.24em] text-sky-300">Your recent activity</p><h2 className="mt-2 font-display text-2xl font-semibold text-white">Watch history</h2></div><Link href="/dashboard" className="text-xs font-semibold text-sky-200">Open dashboard →</Link></div>{recentLearning.length ? <div className="mt-4 space-y-2">{recentLearning.slice(0, 3).map((item) => <Link key={`${item.courseRouteId}-history-${item.lectureKey}`} href={`/learn/${encodeURIComponent(item.courseRouteId)}${item.lectureKey ? `?lecture=${encodeURIComponent(item.lectureKey)}` : ""}`} className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#081127]/75 p-3 transition hover:border-sky-300/35"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-sky-400/15 text-sky-200">▶</span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-white">{item.lectureTitle || "Course lecture"}</span><span className="mt-1 block truncate text-xs text-slate-400">{item.courseTitle}</span></span><span className="text-xs font-bold text-sky-200">{item.progress || 0}%</span></Link>)}</div> : <div className="mt-4 rounded-xl border border-dashed border-white/15 p-5 text-center text-sm text-slate-400">Your watched lectures will appear here after you start learning.</div>}</div>
       </section>
+      ) : null}
 
-      <section className="animate-reveal mb-10 grid gap-4 lg:grid-cols-[.85fr_1.15fr]" aria-label="BadamClasses teaching team">
-        <div className="overflow-hidden rounded-[26px] border border-orange-300/20 bg-[linear-gradient(145deg,rgba(251,146,60,.13),rgba(13,26,58,.88))] p-5 sm:p-6"><div className="flex items-center gap-4"><img src="/new-logo.webp" alt="BadamClasses founder" className="h-16 w-16 rounded-2xl border border-orange-200/25 object-cover" /><div><p className="text-[11px] font-bold uppercase tracking-[0.24em] text-orange-200">Founder&apos;s vision</p><h2 className="mt-1 font-display text-2xl font-semibold text-white">Learn with purpose.</h2></div></div><p className="mt-5 text-sm leading-6 text-slate-300">Every class, PDF and test is designed to make focused preparation feel simple, consistent and achievable for every aspirant.</p><Link href="/about" className="mt-5 inline-flex rounded-xl border border-orange-300/35 px-4 py-2.5 text-sm font-bold text-orange-100 transition hover:bg-orange-400/10">Read our story →</Link></div>
-        <div className="rounded-[26px] border border-white/10 bg-[#0d1a3a]/75 p-5 sm:p-6"><p className="text-[11px] font-bold uppercase tracking-[0.24em] text-cyan-300">Meet your teachers</p><h2 className="mt-2 font-display text-2xl font-semibold text-white">Guidance that stays practical.</h2><div className="mt-5 grid gap-3 sm:grid-cols-3">{Array.from(new Set(safeBatches.map((batch) => batch.instructor).filter(Boolean))).slice(0, 3).map((instructor) => <div key={instructor} className="rounded-2xl border border-white/10 bg-[#081127]/75 p-4"><span className="grid h-10 w-10 place-items-center rounded-full bg-cyan-400/15 text-lg text-cyan-200">✦</span><p className="mt-3 font-semibold text-white">{instructor}</p><p className="mt-1 text-xs leading-5 text-slate-400">Exam-focused classes, revision and doubt support.</p></div>)}</div></div>
-      </section>
 
       <section aria-label="BadamTestRanker mock test promotion" className="animate-reveal mb-10">
         <div
@@ -1135,28 +1136,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <nav className="homepage-quick-tabs animate-reveal mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Homepage quick tabs">
-        {homepageIconTabs.map((tab) => (
-          <a
-            key={tab.label}
-            href={tab.href}
-            className={`card-anim group relative flex min-h-[150px] flex-col items-center justify-center overflow-hidden rounded-2xl border px-5 py-5 text-center shadow-[0_22px_55px_rgba(2,6,23,0.32)] transition hover:-translate-y-1 hover:border-orange-300/38 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 ${tab.cardClass}`}
-          >
-            <span className={`pointer-events-none absolute -top-10 h-28 w-28 rounded-full blur-2xl ${tab.glowClass}`} aria-hidden="true" />
-            <span className={`relative flex h-24 w-24 items-center justify-center rounded-full border border-white/20 ${tab.iconClass} transition group-hover:scale-105`}>
-              {tab.icon}
-            </span>
-            <span className="relative mt-4 text-2xl font-semibold leading-tight text-white drop-shadow-[0_2px_10px_rgba(2,6,23,0.65)]">
-              {tab.label}
-            </span>
-            <span className="pointer-events-none absolute inset-x-5 bottom-0 h-px bg-gradient-to-r from-transparent via-white/28 to-transparent" aria-hidden="true" />
-          </a>
-        ))}
-      </nav>
-
-      {showAdmissionPopup ? (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#020b1f]/80 px-4 py-6 backdrop-blur-sm">
-          <section className="relative max-h-[calc(100vh-3rem)] w-full max-w-xl overflow-y-auto rounded-3xl border border-blue-300/75 bg-[#061a3d] shadow-[0_0_0_1px_rgba(59,130,246,0.2),0_0_70px_rgba(37,99,235,0.35)]">
+    {showAdmissionPopup ? (
+      <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#020b1f]/80 px-4 py-6 backdrop-blur-sm">
+        <section className="relative max-h-[calc(100vh-3rem)] w-full max-w-xl overflow-y-auto rounded-3xl border border-blue-300/75 bg-[#061a3d] shadow-[0_0_0_1px_rgba(59,130,246,0.2),0_0_70px_rgba(37,99,235,0.35)]">
             <div className="flex items-center justify-between border-b border-blue-200/15 px-6 py-4 sm:px-8">
               <div className="h-12 w-52 overflow-hidden rounded-xl border border-blue-300/30 bg-[#07152f] shadow-[0_0_24px_rgba(37,99,235,0.25)]">
                 <img src="/new-logo.webp" alt="Badam Singh Classes" className="h-full w-full object-cover object-center" />
@@ -1597,6 +1579,11 @@ export default function HomePage() {
           </form>
         </div>
       </section>
+      <section className="animate-reveal mb-10 grid gap-4 lg:grid-cols-[.85fr_1.15fr]" aria-label="BadamClasses teaching team">
+        <div className="overflow-hidden rounded-[26px] border border-orange-300/20 bg-[linear-gradient(145deg,rgba(251,146,60,.13),rgba(13,26,58,.88))] p-5 sm:p-6"><div className="flex items-center gap-4"><img src="/new-logo.webp" alt="BadamClasses founder" className="h-16 w-16 rounded-2xl border border-orange-200/25 object-cover" /><div><p className="text-[11px] font-bold uppercase tracking-[0.24em] text-orange-200">Founder&apos;s vision</p><h2 className="mt-1 font-display text-2xl font-semibold text-white">Learn with purpose.</h2></div></div><p className="mt-5 text-sm leading-6 text-slate-300">Every class, PDF and test is designed to make focused preparation feel simple, consistent and achievable for every aspirant.</p><Link href="/about" className="mt-5 inline-flex rounded-xl border border-orange-300/35 px-4 py-2.5 text-sm font-bold text-orange-100 transition hover:bg-orange-400/10">Read our story →</Link></div>
+        <div className="rounded-[26px] border border-white/10 bg-[#0d1a3a]/75 p-5 sm:p-6"><p className="text-[11px] font-bold uppercase tracking-[0.24em] text-cyan-300">Meet your teachers</p><h2 className="mt-2 font-display text-2xl font-semibold text-white">Guidance that stays practical.</h2><div className="mt-5 grid gap-3 sm:grid-cols-3">{Array.from(new Set(safeBatches.map((batch) => batch.instructor).filter(Boolean))).slice(0, 3).map((instructor) => <div key={instructor} className="rounded-2xl border border-white/10 bg-[#081127]/75 p-4"><span className="grid h-10 w-10 place-items-center rounded-full bg-cyan-400/15 text-lg text-cyan-200">✦</span><p className="mt-3 font-semibold text-white">{instructor}</p><p className="mt-1 text-xs leading-5 text-slate-400">Exam-focused classes, revision and doubt support.</p></div>)}</div></div>
+      </section>
+
     </main>
   );
 }
