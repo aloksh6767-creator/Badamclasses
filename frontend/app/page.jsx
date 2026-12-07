@@ -16,7 +16,17 @@ import { getCourseFallbackImage, resolveCourseImage } from "@/lib/courseImages";
 import { filterDeletedCourses, filterDeletedCoursesFromStorage, readDeletedCourseKeys, readLocalCourses } from "@/lib/localCourseState";
 import { mockExamCategories } from "@/lib/mockTestCatalog";
 import { applySliderConfig, getLiveCountdown, getOfferBanner, getSliderConfig, isBatchLiveNow, pruneExpiredLiveNow } from "@/lib/sliderConfig";
-import { ArrowRight, BookOpen, CalendarCheck, ChartNoAxesColumnIncreasing, ClipboardCheck, GraduationCap, Newspaper, Sparkles } from "lucide-react";
+const createHomeIcon = (children) => function HomeIcon({ size = 18, ...props }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...props}>{children}</svg>;
+};
+const ArrowRight = createHomeIcon(<><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>);
+const BookOpen = createHomeIcon(<><path d="M12 7v14" /><path d="M3 18.5V5.8A1.8 1.8 0 0 1 5.1 4C8 4 10.5 5 12 7c1.5-2 4-3 6.9-3A1.8 1.8 0 0 1 21 5.8v12.7c-3.6-1.3-6.6-.9-9 1.5-2.4-2.4-5.4-2.8-9-1.5Z" /></>);
+const CalendarCheck = createHomeIcon(<><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /><path d="m8 15 2.2 2.2L16 12" /></>);
+const ChartNoAxesColumnIncreasing = createHomeIcon(<><path d="M3 3v18h18" /><path d="M8 15v-4M13 15V7M18 15v-7" /><path d="m7 8 4-3 4 2 5-5" /></>);
+const ClipboardCheck = createHomeIcon(<><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V3h6v1M8 12h3M8 16h2" /><path d="m13 14 1.5 1.5L18 12" /></>);
+const GraduationCap = createHomeIcon(<><path d="m2 10 10-6 10 6-10 6-10-6Z" /><path d="M6 12.5v4.2c3.4 2.4 8.6 2.4 12 0v-4.2M22 10v6" /></>);
+const Newspaper = createHomeIcon(<><path d="M4 4h16v17H4z" /><path d="M8 8h8M8 12h8M8 16h4" /><path d="M2 7v12a2 2 0 0 0 2 2" /></>);
+const Sparkles = createHomeIcon(<><path d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3Z" /><path d="m19 14 .8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14ZM5 14l.6 1.4L7 16l-1.4.6L5 18l-.6-1.4L3 16l1.4-.6L5 14Z" /></>);
 const NOTICE_KEY = "badamclasses_site_notice";
 const ADMISSION_POPUP_DISMISSED_KEY = "badamclasses_admission_popup_dismissed";
 
