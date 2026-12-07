@@ -493,6 +493,21 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
+    const syncCarouselVisibility = () => {
+      const swiper = promoSwiperRef.current;
+      if (!swiper || swiper.destroyed) return;
+      if (document.hidden) {
+        swiper.autoplay?.stop();
+      } else if (!reducedMotion && !promoHoveredRef.current && !swiper.el.matches(":focus-within")) {
+        swiper.autoplay?.start();
+      }
+    };
+
+    document.addEventListener("visibilitychange", syncCarouselVisibility);
+    return () => document.removeEventListener("visibilitychange", syncCarouselVisibility);
+  }, [reducedMotion]);
+
+  useEffect(() => {
     const user = getUser();
     if (user?.name) {
       setUserName(user.name.split(" ")[0]);
@@ -788,10 +803,8 @@ export default function HomePage() {
   const categories = ["All", ...Array.from(new Set(safeBatches.map((b) => b.category)))];
   const publishedNotice = remoteContent?.notice;
   const publishedOfferBanner = remoteContent?.offerBanner;
-  const publishedBanner = remoteContent?.banner;
   const enquiryPopup = remoteContent?.enquiryPopup;
   const offerBannerImage = resolveBannerImage(publishedOfferBanner?.image || offerBanner?.image, HOMEPAGE_BANNER_FALLBACKS.offer);
-  const heroBannerImage = resolveBannerImage(publishedBanner?.image, HOMEPAGE_BANNER_FALLBACKS.legacyBatch);
   const canRenderLiveBadges = mounted;
   const learningActivity = Array.isArray(studentDashboard?.learningActivity) ? studentDashboard.learningActivity : [];
   const purchasedCourses = Array.isArray(studentDashboard?.purchasedCourses) ? studentDashboard.purchasedCourses : [];
@@ -895,7 +908,7 @@ export default function HomePage() {
         <Swiper
           modules={[A11y, Autoplay, EffectCoverflow, Keyboard, Pagination]}
           effect="coverflow"
-          coverflowEffect={{ rotate: 6, stretch: -150, depth: 110, modifier: 1, slideShadows: false }}
+          coverflowEffect={{ rotate: 7, stretch: -220, depth: 150, modifier: 1, slideShadows: false }}
           centeredSlides
           slidesPerView="auto"
           loop={carouselBanners.length > 1}
@@ -937,7 +950,7 @@ export default function HomePage() {
                     alt={banner.alt}
                     width={2172}
                     height={724}
-                    sizes="(max-width: 640px) 84vw, (max-width: 900px) 78vw, 620px"
+                    sizes="(max-width: 640px) 84vw, (max-width: 900px) 78vw, (max-width: 1280px) 64vw, 820px"
                     priority={isActive}
                     loading={isActive ? "eager" : "lazy"}
                     unoptimized={/^https?:\/\//i.test(banner.image)}
@@ -948,7 +961,10 @@ export default function HomePage() {
                     }}
                   />
                   <span className="homepage-coverflow-caption">
-                    <span className="homepage-coverflow-title">{banner.label}</span>
+                    <span className="homepage-coverflow-copy">
+                      {isActive ? <h1 className="homepage-coverflow-title">{banner.label}</h1> : <span className="homepage-coverflow-title">{banner.label}</span>}
+                      {banner.subtitle ? <span className="homepage-coverflow-subtitle">{banner.subtitle}</span> : null}
+                    </span>
                     <span className="homepage-coverflow-cta">{banner.ctaLabel || "View batch"} <ArrowRight size={16} aria-hidden="true" /></span>
                   </span>
                 </a>
@@ -961,38 +977,6 @@ export default function HomePage() {
           <button type="button" onClick={() => { pauseCarousel(); promoSwiperRef.current?.slideNext(); resumeCarousel(); }} aria-label="Show next banner" className="homepage-coverflow-arrow homepage-coverflow-arrow--next"><span aria-hidden="true">›</span></button>
         </> : null}
         <span className="sr-only" aria-live="polite" aria-atomic="true">{activePromo?.label}</span>
-      </section>
-
-      <section className="homepage-hero animate-reveal mb-12 grid items-center gap-8 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#0c1f48] via-[#0b1634] to-[#08122b] p-6 shadow-glow md:p-8 lg:grid-cols-2 lg:p-10">
-        <div>
-          <p className="mb-3 inline-block rounded-full border border-orange-300/30 bg-orange-500/10 px-3 py-1 text-xs text-orange-200">India's Trusted Online Exam Prep Platform</p>
-          <h1 className="font-display text-4xl font-bold leading-tight md:text-5xl">{publishedBanner?.title || "Prepare Smarter with BadamClasses"}</h1>
-          <p className="mt-4 max-w-2xl text-slate-300">{publishedBanner?.subtitle || "Join India's growing learning platform for SSC, Railway, Police, Teaching and other competitive exams."}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={publishedBanner?.ctaHref || "/batches"} className="btn-gradient btn-anim w-full rounded-xl px-5 py-3 text-center font-semibold text-white sm:w-auto">{publishedBanner?.ctaLabel || "Start Learning"}</Link>
-            <Link href="/batches" className="btn-anim w-full rounded-xl border border-white/20 px-5 py-3 text-center font-semibold text-slate-100 transition hover:border-orange-300 sm:w-auto">View Batches</Link>
-          </div>
-        </div>
-
-        <div className="relative">
-          <Image
-            src={heroBannerImage}
-            alt="Students learning"
-            width={1536}
-            height={1024}
-            sizes="(max-width: 768px) 92vw, 50vw"
-            unoptimized={/^https?:\/\//i.test(heroBannerImage)}
-            className="cinematic-zoom float-soft homepage-hero-image h-auto max-h-[70svh] w-full rounded-2xl bg-[#08122b] object-contain md:h-96"
-            onError={(event) => {
-              event.currentTarget.onerror = null;
-              event.currentTarget.src = HOMEPAGE_BANNER_FALLBACKS.hero;
-            }}
-          />
-          <span className="floating-chip chip-a">SSC</span>
-          <span className="floating-chip chip-b">Railway</span>
-          <span className="floating-chip chip-c">Teaching</span>
-          <div className="absolute -bottom-4 left-4 rounded-xl border border-orange-300/40 bg-[#0c1f48]/90 px-4 py-2 text-sm text-orange-200">Live + Recorded + Mock Tests</div>
-        </div>
       </section>
 
       <nav className="homepage-category-nav mb-10" aria-label="Browse courses by exam">
@@ -1602,7 +1586,6 @@ export default function HomePage() {
     </main>
   );
 }
-
 
 
 
