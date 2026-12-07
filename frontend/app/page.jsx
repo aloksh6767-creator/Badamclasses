@@ -908,7 +908,7 @@ export default function HomePage() {
         <Swiper
           modules={[A11y, Autoplay, EffectCoverflow, Keyboard, Pagination]}
           effect="coverflow"
-          coverflowEffect={{ rotate: 7, stretch: -220, depth: 150, modifier: 1, slideShadows: false }}
+          coverflowEffect={{ rotate: 7, stretch: 60, depth: 150, modifier: 1, slideShadows: false }}
           centeredSlides
           slidesPerView="auto"
           loop={carouselBanners.length > 1}
