@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { MessageCircle } from "lucide-react";
+import { siteContact } from "@/lib/siteContact";
 
 const footerLinks = [
   { label: "About Us", href: "/about" },
@@ -63,7 +65,7 @@ export default function Footer() {
           </div>
           <div>
             <h4 className="mb-2 text-white">Social Media</h4>
-            <div className="flex gap-3 text-slate-300">
+            <div className="flex flex-wrap gap-3 text-slate-300">
               <a
                 href="https://www.instagram.com/badamsinghclassesgwalior/"
                 target="_blank"
@@ -84,6 +86,18 @@ export default function Footer() {
                 <YouTubeIcon />
                 YouTube
               </a>
+              {siteContact.whatsapp ? (
+                <a
+                  href={`https://wa.me/${siteContact.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Chat with BadamClasses on WhatsApp at ${siteContact.whatsappDisplay}`}
+                  className="btn-anim inline-flex items-center gap-2 rounded-md border border-emerald-300/30 px-3 py-1 text-emerald-100 transition hover:border-emerald-300 hover:bg-emerald-400/10"
+                >
+                  <MessageCircle size={16} aria-hidden="true" />
+                  WhatsApp {siteContact.whatsappDisplay}
+                </a>
+              ) : null}
               <Link
                 href="/contact"
                 className="btn-anim rounded-md border border-white/15 px-3 py-1 hover:border-orange-300"
@@ -101,3 +115,4 @@ export default function Footer() {
     </footer>
   );
 }
+
