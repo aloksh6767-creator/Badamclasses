@@ -621,3 +621,33 @@
  .homepage-main .bsc-premium-hero__actions a,.homepage-main .bsc-premium-hero__exam-card { transition:none; }
  .homepage-main .bsc-premium-hero__actions a:hover,.homepage-main .bsc-premium-hero__exam-card:hover { transform:none; }
 }
+
+
+/* Blend the student artwork into the navy hero instead of showing a hard image rectangle. */
+.homepage-main .bsc-premium-hero__visual {
+  overflow: visible;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 62%, rgba(24, 83, 164, .28), transparent 68%);
+}
+.homepage-main .bsc-premium-hero__student {
+  width: 112%;
+  max-width: none;
+  max-height: 530px;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  mix-blend-mode: screen;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  filter: drop-shadow(0 20px 32px rgba(0, 0, 0, .26));
+  -webkit-mask-image: radial-gradient(ellipse 82% 82% at 50% 52%, #000 62%, rgba(0,0,0,.92) 77%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 82% at 50% 52%, #000 62%, rgba(0,0,0,.92) 77%, transparent 100%);
+}
+@media (max-width: 1100px) {
+  .homepage-main .bsc-premium-hero__student { width: 108%; max-height: 480px; }
+}
+@media (max-width: 767px) {
+  .homepage-main .bsc-premium-hero__visual { overflow: hidden; }
+  .homepage-main .bsc-premium-hero__student { width: 100%; max-height: 340px; }
+}
