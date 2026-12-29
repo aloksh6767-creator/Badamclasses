@@ -535,3 +535,89 @@
   }
 }
 
+
+
+/* Badam Singh Classes — premium navy / royal-blue / gold homepage hero */
+.homepage-brand-switch .nav-switch-indicator { background: linear-gradient(100deg,#174b9b,#0b2a62 70%,#b87912); box-shadow: 0 4px 18px rgba(20,75,155,.32); }
+.homepage-brand-switch > div { border-color: rgba(226,178,65,.24); background: #06142e; box-shadow: 0 10px 30px rgba(0,0,0,.24); }
+.homepage-brand-switch a[aria-current="page"] { color: #fff; }
+.homepage-main .bsc-premium-hero {
+  position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0,1.04fr) minmax(250px,.82fr) minmax(250px,.72fr);
+  align-items: center; gap: clamp(1rem,2vw,2rem); min-height: 560px; overflow: hidden;
+  padding: clamp(1.25rem,3vw,2.7rem); border: 1px solid rgba(92,145,220,.24); border-radius: 1.8rem;
+  background: radial-gradient(ellipse at 54% 45%,rgba(18,70,143,.48),transparent 36%),linear-gradient(115deg,#06142d 0%,#071d42 48%,#041127 100%);
+  box-shadow: 0 28px 75px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.045);
+}
+.homepage-main .bsc-premium-hero::before { content:"";position:absolute;inset:auto -8% -45% -8%;height:55%;z-index:-1;border-radius:50%;border-top:2px solid rgba(244,173,27,.72);background:linear-gradient(180deg,rgba(13,55,120,.2),transparent 70%);transform:rotate(-3deg); }
+.homepage-main .bsc-premium-hero__copy { position:relative;z-index:2;min-width:0; }
+.homepage-main .bsc-premium-hero__trust { display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1.25rem;padding:.55rem .9rem;border:1px solid rgba(85,153,245,.48);border-radius:99px;background:rgba(16,56,111,.48);color:#e8f1ff;font-size:.76rem;font-weight:750; }
+.homepage-main .bsc-premium-hero__trust span { color:#f6b923;font-size:1rem; }
+.homepage-main .bsc-premium-hero h1 { max-width:15ch;margin:0;color:#fff;font-family:"Sora","Plus Jakarta Sans",sans-serif;font-size:clamp(2.15rem,3.5vw,3.55rem);font-weight:800;line-height:1.09;letter-spacing:-.045em; }
+.homepage-main .bsc-premium-hero h1 span { color:#ffb91f;text-shadow:0 5px 24px rgba(239,157,18,.12); }
+.homepage-main .bsc-premium-hero__description { max-width:38rem;margin:1.25rem 0 0;color:#c8d7ed;font-size:clamp(.92rem,1.2vw,1.05rem);line-height:1.75; }
+.homepage-main .bsc-premium-hero__actions { display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.65rem; }
+.homepage-main .bsc-premium-hero__actions a { display:inline-flex;min-height:3.35rem;align-items:center;justify-content:center;gap:.6rem;border-radius:.9rem;padding:.8rem 1.15rem;font-size:.9rem;font-weight:800;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease; }
+.homepage-main .bsc-premium-hero__actions a:hover { transform:translateY(-2px); }
+.homepage-main .bsc-premium-hero__primary { color:#101b32;background:linear-gradient(115deg,#ffd34f,#f4a900 75%,#e98a00);box-shadow:0 10px 28px rgba(234,155,9,.2); }
+.homepage-main .bsc-premium-hero__secondary { color:#f3f7ff;border:1px solid rgba(122,169,232,.68);background:rgba(6,24,53,.72); }
+.homepage-main .bsc-premium-hero__secondary:hover { border-color:#f3b52b; }
+.homepage-main .bsc-premium-hero__features { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin-top:1.65rem; }
+.homepage-main .bsc-premium-hero__features span { display:flex;min-width:0;align-items:center;gap:.4rem;color:#d8e5f7;font-size:.67rem;font-weight:700;line-height:1.35; }
+.homepage-main .bsc-premium-hero__features svg { flex:0 0 auto;color:#f5ad1c; }
+.homepage-main .bsc-premium-hero__visual { position:relative;align-self:stretch;display:flex;min-width:0;min-height:390px;align-items:flex-end;justify-content:center; }
+.homepage-main .bsc-premium-hero__glow { position:absolute;left:50%;top:22%;width:min(95%,340px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(28,105,205,.5),rgba(14,53,117,.18) 55%,transparent 72%);transform:translateX(-50%); }
+.homepage-main .bsc-premium-hero__student { position:relative;z-index:1;width:100%;height:100%;max-height:480px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 22px 34px rgba(0,0,0,.28)); }
+.homepage-main .bsc-premium-hero__visual-tag { position:absolute;z-index:2;bottom:1rem;left:50%;display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap;border:1px solid rgba(244,184,49,.42);border-radius:99px;background:rgba(5,20,45,.86);padding:.48rem .8rem;color:#ffe5a1;font-size:.68rem;font-weight:750;transform:translateX(-50%);backdrop-filter:blur(12px); }
+.homepage-main .bsc-premium-hero__exams { position:relative;z-index:2;display:grid;gap:.7rem;min-width:0; }
+.homepage-main .bsc-premium-hero__exam-heading { margin:0 0 .15rem;color:#fff;font-size:1rem;font-weight:800; }
+.homepage-main .bsc-premium-hero__exam-heading span { display:block;width:4.2rem;height:3px;margin-top:.55rem;border-radius:9px;background:linear-gradient(90deg,#f7a900,#f97316); }
+.homepage-main .bsc-premium-hero__exam-card { display:flex;min-width:0;min-height:5.15rem;align-items:center;gap:.75rem;border:1px solid rgba(90,147,223,.35);border-radius:1.05rem;background:linear-gradient(115deg,rgba(15,43,84,.9),rgba(5,22,48,.92));padding:.72rem .8rem;color:#fff;text-align:left;transition:transform .18s ease,border-color .18s ease,background .18s ease; }
+.homepage-main .bsc-premium-hero__exam-card:hover { transform:translateX(-3px);border-color:rgba(246,177,33,.75);background:linear-gradient(115deg,rgba(20,58,111,.96),rgba(7,27,57,.96)); }
+.homepage-main .bsc-premium-hero__exam-icon { display:grid;width:3rem;height:3rem;flex:0 0 auto;place-items:center;border-radius:.8rem;background:linear-gradient(145deg,#ffbd32,#e8750a);color:#fff;font-size:1.45rem;box-shadow:0 8px 22px rgba(232,126,9,.2); }
+.homepage-main .bsc-premium-hero__exam-card--blue .bsc-premium-hero__exam-icon { background:linear-gradient(145deg,#38a4ff,#0756bf);box-shadow:0 8px 22px rgba(23,114,220,.2); }
+.homepage-main .bsc-premium-hero__exam-card--green .bsc-premium-hero__exam-icon { background:linear-gradient(145deg,#27c58a,#08784f);box-shadow:0 8px 22px rgba(18,160,111,.2); }
+.homepage-main .bsc-premium-hero__exam-card--purple .bsc-premium-hero__exam-icon { background:linear-gradient(145deg,#a779ff,#6234c7);box-shadow:0 8px 22px rgba(121,76,220,.2); }
+.homepage-main .bsc-premium-hero__exam-copy { display:grid;min-width:0;flex:1;gap:.18rem; }
+.homepage-main .bsc-premium-hero__exam-copy strong { color:#fff;font-size:.9rem;line-height:1.25; }
+.homepage-main .bsc-premium-hero__exam-copy small { color:#b9cbe3;font-size:.65rem;line-height:1.35; }
+.homepage-main .bsc-premium-hero__exam-card > svg { flex:0 0 auto;color:#c5d7ef; }
+.homepage-main > section:has(+ .section-divider) { scroll-margin-top:6rem; }
+.homepage-main > section:has(+ .section-divider) + .section-divider { opacity:.28; }
+.homepage-main > section:has(+ .section-divider) .stat-text-card { border-color:rgba(218,166,50,.25);background:linear-gradient(145deg,rgba(9,34,73,.96),rgba(4,17,39,.98));box-shadow:0 14px 38px rgba(0,0,0,.2); }
+.homepage-main > section:has(+ .section-divider) .stat-number-animate { color:#ffc247; }
+.homepage-main > section:has(+ .section-divider) .stat-label-animate { color:#d4e1f2; }
+@media (max-width:1100px) {
+ .homepage-main .bsc-premium-hero { grid-template-columns:minmax(0,1fr) minmax(220px,.8fr); }
+ .homepage-main .bsc-premium-hero__visual { grid-column:2;grid-row:1;min-height:360px; }
+ .homepage-main .bsc-premium-hero__exams { grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr)); }
+ .homepage-main .bsc-premium-hero__exam-heading { grid-column:1/-1; }
+ .homepage-main .bsc-premium-hero__exam-card { min-height:4.7rem;padding:.55rem;gap:.5rem; }
+ .homepage-main .bsc-premium-hero__exam-icon { width:2.5rem;height:2.5rem; }
+}
+@media (max-width:767px) {
+ .homepage-main .bsc-premium-hero { grid-template-columns:minmax(0,1fr);gap:.8rem;min-height:0;padding:1.1rem;border-radius:1.25rem; }
+ .homepage-main .bsc-premium-hero__trust { margin-bottom:.9rem;font-size:.65rem; }
+ .homepage-main .bsc-premium-hero h1 { max-width:17ch;font-size:clamp(2rem,8.5vw,2.65rem)!important;line-height:1.12!important; }
+ .homepage-main .bsc-premium-hero__description { margin-top:.8rem;font-size:.88rem;line-height:1.6; }
+ .homepage-main .bsc-premium-hero__actions { display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:1.1rem; }
+ .homepage-main .bsc-premium-hero__actions a { min-height:3.1rem;padding:.65rem .5rem;font-size:.76rem; }
+ .homepage-main .bsc-premium-hero__features { grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-top:1.1rem; }
+ .homepage-main .bsc-premium-hero__features span { font-size:.68rem; }
+ .homepage-main .bsc-premium-hero__visual { grid-column:auto;grid-row:auto;min-height:260px;max-height:340px; }
+ .homepage-main .bsc-premium-hero__student { max-height:340px; }
+ .homepage-main .bsc-premium-hero__exams { grid-column:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem; }
+ .homepage-main .bsc-premium-hero__exam-heading { grid-column:1/-1;margin-bottom:.15rem; }
+ .homepage-main .bsc-premium-hero__exam-card { min-height:4.6rem;padding:.55rem;border-radius:.85rem; }
+ .homepage-main .bsc-premium-hero__exam-icon { width:2.25rem;height:2.25rem;border-radius:.65rem;font-size:1.1rem; }
+ .homepage-main .bsc-premium-hero__exam-copy strong { font-size:.73rem; }
+ .homepage-main .bsc-premium-hero__exam-copy small { font-size:.56rem; }
+ .homepage-main .bsc-premium-hero__exam-card > svg { display:none; }
+}
+@media (max-width:380px) {
+ .homepage-main .bsc-premium-hero__actions { grid-template-columns:1fr; }
+ .homepage-main .bsc-premium-hero__exam-copy small { font-size:.53rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .homepage-main .bsc-premium-hero__actions a,.homepage-main .bsc-premium-hero__exam-card { transition:none; }
+ .homepage-main .bsc-premium-hero__actions a:hover,.homepage-main .bsc-premium-hero__exam-card:hover { transform:none; }
+}
