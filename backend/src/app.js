@@ -30,6 +30,17 @@ startAutomationScheduler();
 app.disable("x-powered-by");
 app.set("trust proxy", 1);
 
+// Friendly root response so opening the backend deployment URL does not show
+// Express' default "Cannot GET /" message. Detailed status remains at /api/health.
+app.get("/", (req, res) => {
+  res.status(200).json({
+    service: "BadamClasses API",
+    status: "running",
+    health: "/api/health",
+    message: "Backend API is running. Use the frontend website to access BadamClasses."
+  });
+});
+
 const localAllowedOrigins = [
   "http://localhost:3000",
   "http://127.0.0.1:3000",
