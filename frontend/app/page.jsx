@@ -853,7 +853,7 @@ export default function HomePage() {
         </div>
       ) : null}
 
-      <div className="mb-5 flex justify-center sm:mb-6">
+      <div className="homepage-brand-switch mb-5 flex justify-center sm:mb-6">
         <div className="relative isolate grid min-h-[74px] w-full max-w-[520px] grid-cols-2 rounded-full border border-violet-200/30 bg-[#070810] p-1.5 shadow-[0_8px_28px_rgba(5,8,25,.45),0_0_22px_rgba(91,33,182,.2)] ring-1 ring-white/[.04] sm:min-h-[76px]">
           <span aria-hidden="true" className="nav-switch-indicator nav-switch-home absolute inset-y-1.5 left-1.5 z-0 w-[calc(50%-6px)] rounded-full bg-gradient-to-r from-violet-700 via-violet-600 to-indigo-600 shadow-[0_4px_18px_rgba(91,33,182,.5)]" />
           <a href="/" aria-label="Open Badam Classes homepage" aria-current="page" className="relative z-10 flex min-w-0 items-center justify-center gap-1.5 rounded-full px-1.5 text-[clamp(12px,3.7vw,15px)] font-bold tracking-tight text-white transition-colors duration-300 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 min-[360px]:gap-2.5 min-[360px]:px-2.5 sm:gap-3 sm:px-4 sm:text-base">
@@ -963,36 +963,56 @@ export default function HomePage() {
         <span className="sr-only" aria-live="polite" aria-atomic="true">{activePromo?.label}</span>
       </section>
 
-      <section className="homepage-hero animate-reveal mb-12 grid items-center gap-8 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#0c1f48] via-[#0b1634] to-[#08122b] p-6 shadow-glow md:p-8 lg:grid-cols-2 lg:p-10">
-        <div>
-          <p className="mb-3 inline-block rounded-full border border-orange-300/30 bg-orange-500/10 px-3 py-1 text-xs text-orange-200">India's Trusted Online Exam Prep Platform</p>
-          <h1 className="font-display text-4xl font-bold leading-tight md:text-5xl">{publishedBanner?.title || "Prepare Smarter with BadamClasses"}</h1>
-          <p className="mt-4 max-w-2xl text-slate-300">{publishedBanner?.subtitle || "Join India's growing learning platform for SSC, Railway, Police, Teaching and other competitive exams."}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={publishedBanner?.ctaHref || "/batches"} className="btn-gradient btn-anim w-full rounded-xl px-5 py-3 text-center font-semibold text-white sm:w-auto">{publishedBanner?.ctaLabel || "Start Learning"}</Link>
-            <Link href="/batches" className="btn-anim w-full rounded-xl border border-white/20 px-5 py-3 text-center font-semibold text-slate-100 transition hover:border-orange-300 sm:w-auto">View Batches</Link>
+      <section className="bsc-premium-hero animate-reveal mb-12" aria-labelledby="bsc-home-title">
+        <div className="bsc-premium-hero__copy">
+          <p className="bsc-premium-hero__trust"><span aria-hidden="true">✦</span> India&apos;s Trusted Platform for Government Exams</p>
+          <h1 id="bsc-home-title">{publishedBanner?.title || <>Prepare for Your<br />Dream Government Job<br />with <span>Badam Singh Classes</span></>}</h1>
+          <p className="bsc-premium-hero__description">{publishedBanner?.subtitle || "Comprehensive courses, real exam practice and expert guidance — everything you need to prepare with confidence for SSC, Railway, Banking, Teaching and other competitive exams."}</p>
+          <div className="bsc-premium-hero__actions">
+            <Link href={publishedBanner?.ctaHref || "/courses"} className="bsc-premium-hero__primary">{publishedBanner?.ctaLabel || "Explore Courses"} <ArrowRight size={18} aria-hidden="true" /></Link>
+            <Link href="/mock-tests/free-practice" className="bsc-premium-hero__secondary"><CalendarCheck size={18} aria-hidden="true" /> Start Free Mock Test</Link>
+          </div>
+          <div className="bsc-premium-hero__features" aria-label="Learning features">
+            <span><BookOpen size={19} aria-hidden="true" /> Live &amp; Recorded<br />Classes</span>
+            <span><ClipboardCheck size={19} aria-hidden="true" /> Topic-wise<br />Practice</span>
+            <span><CalendarCheck size={19} aria-hidden="true" /> Full-Length<br />Mock Tests</span>
+            <span><GraduationCap size={19} aria-hidden="true" /> Study Notes<br />&amp; PDFs</span>
           </div>
         </div>
 
-        <div className="relative">
+        <div className="bsc-premium-hero__visual">
+          <span className="bsc-premium-hero__glow" aria-hidden="true" />
           <Image
-            src={heroBannerImage}
-            alt="Students learning"
-            width={1536}
-            height={1024}
-            sizes="(max-width: 768px) 92vw, 50vw"
-            unoptimized={/^https?:\/\//i.test(heroBannerImage)}
-            className="cinematic-zoom float-soft homepage-hero-image h-auto max-h-[70svh] w-full rounded-2xl bg-[#08122b] object-contain md:h-96"
-            onError={(event) => {
-              event.currentTarget.onerror = null;
-              event.currentTarget.src = HOMEPAGE_BANNER_FALLBACKS.hero;
-            }}
+            src="/login-student-study.webp"
+            alt="Student preparing for competitive exams with Badam Singh Classes"
+            width={760}
+            height={900}
+            priority
+            sizes="(max-width: 767px) 88vw, (max-width: 1100px) 42vw, 34vw"
+            className="bsc-premium-hero__student"
           />
-          <span className="floating-chip chip-a">SSC</span>
-          <span className="floating-chip chip-b">Railway</span>
-          <span className="floating-chip chip-c">Teaching</span>
-          <div className="absolute -bottom-4 left-4 rounded-xl border border-orange-300/40 bg-[#0c1f48]/90 px-4 py-2 text-sm text-orange-200">Live + Recorded + Mock Tests</div>
+          <span className="bsc-premium-hero__visual-tag"><GraduationCap size={16} aria-hidden="true" /> Learn • Practice • Crack</span>
         </div>
+
+        <aside className="bsc-premium-hero__exams" aria-label="Explore courses by exam">
+          <div className="bsc-premium-hero__exam-heading">Explore Courses by Exam<span /></div>
+          {[
+            { title: "SSC Exams", detail: "CGL, CHSL, CPO, MTS & More", match: /ssc/i, icon: "✦", tone: "orange" },
+            { title: "Railway Exams", detail: "RRB NTPC, Group D, ALP & More", match: /railway|rrb/i, icon: "▣", tone: "blue" },
+            { title: "Banking Exams", detail: "IBPS, SBI, RRB, RBI & More", match: /bank/i, icon: "▤", tone: "green" },
+            { title: "Teaching Exams", detail: "CTET, TET, KVS, DSSSB & More", match: /teach|ctet|tet/i, icon: "▧", tone: "purple" }
+          ].map((exam) => (
+            <button key={exam.title} type="button" className={`bsc-premium-hero__exam-card bsc-premium-hero__exam-card--${exam.tone}`} onClick={() => {
+              const matchingCategory = categories.find((item) => item !== "All" && exam.match.test(item));
+              if (matchingCategory) setCategory(matchingCategory);
+              document.getElementById("course-finder")?.scrollIntoView({ behavior: "smooth", block: "center" });
+            }}>
+              <span className="bsc-premium-hero__exam-icon" aria-hidden="true">{exam.icon}</span>
+              <span className="bsc-premium-hero__exam-copy"><strong>{exam.title}</strong><small>{exam.detail}</small></span>
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
+          ))}
+        </aside>
       </section>
 
       <nav className="homepage-category-nav mb-10" aria-label="Browse courses by exam">
