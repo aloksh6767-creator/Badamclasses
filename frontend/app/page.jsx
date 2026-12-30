@@ -14,7 +14,7 @@ import { siteContact } from "@/lib/siteContact";
 import TestimonialsCarousel from "@/components/TestimonialsCarousel";
 import CurrentAffairsSection from "@/components/CurrentAffairsSection";
 import { batches, exams, faqs, features } from "@/lib/fixtures";
-import { getDefaultRouteForUser, getToken, getUser } from "@/lib/auth";
+import { getToken, getUser } from "@/lib/auth";
 import { apiFetch } from "@/lib/api";
 import { getPublicApiUrl } from "@/lib/apiConfig";
 import { isCurrentBatch } from "@/lib/batchCatalog";
@@ -499,11 +499,6 @@ export default function HomePage() {
       setUserName(user.name.split(" ")[0]);
     }
 
-    // Keep the public homepage as the logged-out entry point. Signed-in
-    // students and staff return to their existing role-based main workspace.
-    if (user && token) {
-      window.location.replace(getDefaultRouteForUser(user));
-    }
   }, []);
 
   useEffect(() => {
@@ -1109,7 +1104,7 @@ export default function HomePage() {
         ) : null}
       </section>
 
-      <section className="animate-reveal mb-10 grid gap-4 lg:grid-cols-[1.15fr_.85fr]" aria-label="Your learning progress">
+      {userName ? (\n        <section className="animate-reveal mb-10 grid gap-4 lg:grid-cols-[1.15fr_.85fr]" aria-label="Your learning progress">
         <div className="rounded-[26px] border border-white/10 bg-[#0d1a3a]/75 p-5 shadow-[0_20px_55px_rgba(2,6,23,.24)] sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
@@ -1132,9 +1127,7 @@ export default function HomePage() {
           <div className="mt-5 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#081127]/65 p-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-orange-400/15 text-xl text-orange-200">✦</span><div><p className="text-sm font-semibold text-white">{recentLearning[0]?.lastAccessedAt ? `Last active ${new Date(recentLearning[0].lastAccessedAt).toLocaleDateString("en-IN")}` : "Your next win starts here"}</p><p className="mt-1 text-xs text-slate-400">{recentLearning[0]?.progress ? `${recentLearning[0].progress}% complete` : "Browse a course and begin"}</p></div></div>
           <Link href={recentLearning[0]?.courseRouteId ? `/learn/${encodeURIComponent(recentLearning[0].courseRouteId)}${recentLearning[0].lectureKey ? `?lecture=${encodeURIComponent(recentLearning[0].lectureKey)}` : ""}` : "/courses"} className="btn-gradient mt-5 inline-flex w-full items-center justify-center rounded-xl px-4 py-3 text-sm font-bold text-white">{recentLearning[0]?.courseRouteId ? "Continue learning" : "Explore courses"} <span className="ml-2" aria-hidden="true">→</span></Link>
         </div>
-      </section>
-
-      {learningActivity.length ? (
+      </section>\n      ) : null}\n\n      {learningActivity.length ? (
         <section className="animate-reveal mb-10" aria-labelledby="continue-learning-heading">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><p className="text-[11px] font-bold uppercase tracking-[0.24em] text-cyan-300">Pick up where you left off</p><h2 id="continue-learning-heading" className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">Continue learning</h2></div><Link href="/dashboard" className="text-sm font-semibold text-cyan-200 hover:text-white">View all progress →</Link></div>
           <div className="flex snap-x gap-4 overflow-x-auto pb-2 [scrollbar-width:thin]">
