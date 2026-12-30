@@ -1,4 +1,5 @@
 const LOCAL_API_URL = "http://localhost:5000/api";
+const PRODUCTION_API_URL = "https://badamclasses.onrender.com/api";
 
 const trimTrailingSlash = (value = "") => String(value || "").trim().replace(/\/+$/, "");
 const isLocalhost = (hostname = "") => hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";
@@ -28,7 +29,7 @@ export const getPrimaryApiUrl = () => {
     return browserLocalApiUrl;
   }
 
-  return process.env.NODE_ENV === "production" ? "" : LOCAL_API_URL;
+  return process.env.NODE_ENV === "production" ? PRODUCTION_API_URL : LOCAL_API_URL;
 };
 
 export const getFallbackApiUrl = (primaryApiUrl = getPrimaryApiUrl()) => {
