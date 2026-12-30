@@ -14,7 +14,7 @@ import { siteContact } from "@/lib/siteContact";
 import TestimonialsCarousel from "@/components/TestimonialsCarousel";
 import CurrentAffairsSection from "@/components/CurrentAffairsSection";
 import { batches, exams, faqs, features } from "@/lib/fixtures";
-import { getToken, getUser } from "@/lib/auth";
+import { getToken } from "@/lib/auth";
 import { apiFetch } from "@/lib/api";
 import { getPublicApiUrl } from "@/lib/apiConfig";
 import { isCurrentBatch } from "@/lib/batchCatalog";
@@ -493,12 +493,9 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    const user = getUser();
-    const token = getToken();
-    if (user?.name) {
-      setUserName(user.name.split(" ")[0]);
-    }
-
+    // The homepage stays a marketing surface for signed-in and signed-out visitors.
+    // Personal learning activity is shown only inside the authenticated dashboard.
+    setUserName("");
   }, []);
 
   useEffect(() => {
@@ -1131,7 +1128,7 @@ export default function HomePage() {
       </section>
       ) : null}
 
-      {learningActivity.length ? (
+      {userName && learningActivity.length ? (
         <section className="animate-reveal mb-10" aria-labelledby="continue-learning-heading">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><p className="text-[11px] font-bold uppercase tracking-[0.24em] text-cyan-300">Pick up where you left off</p><h2 id="continue-learning-heading" className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">Continue learning</h2></div><Link href="/dashboard" className="text-sm font-semibold text-cyan-200 hover:text-white">View all progress →</Link></div>
           <div className="flex snap-x gap-4 overflow-x-auto pb-2 [scrollbar-width:thin]">
