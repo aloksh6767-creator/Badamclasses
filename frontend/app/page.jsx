@@ -863,8 +863,8 @@ export default function HomePage() {
       <section className="bsc-premium-hero animate-reveal mb-12" aria-labelledby="bsc-home-title">
         <div className="bsc-premium-hero__copy">
           <p className="bsc-premium-hero__trust"><span aria-hidden="true">✦</span> India&apos;s Trusted Platform for Government Exams</p>
-          <h1 id="bsc-home-title">{publishedBanner?.title || <>Prepare for Your<br />Dream Government Job<br />with <span>Badam Singh Classes</span></>}</h1>
-          <p className="bsc-premium-hero__description">{publishedBanner?.subtitle || "Comprehensive courses, real exam practice and expert guidance — everything you need to prepare with confidence for SSC, Railway, Banking, Teaching and other competitive exams."}</p>
+          <h1 id="bsc-home-title">{publishedBanner?.title || <>Your Complete Platform for<br /><span>Government Exam</span><br />Preparation</>}</h1>
+          <p className="bsc-premium-hero__description">{publishedBanner?.subtitle || "Expert guidance, live and recorded classes, PYQs, mock tests and quality study material for SSC, Railway, Banking, Teaching and other competitive exams."}</p>
           <div className="bsc-premium-hero__actions">
             <Link href={publishedBanner?.ctaHref || "/courses"} className="bsc-premium-hero__primary">{publishedBanner?.ctaLabel || "Explore Courses"} <ArrowRight size={18} aria-hidden="true" /></Link>
             <Link href="/mock-tests/free-practice" className="bsc-premium-hero__secondary"><CalendarCheck size={18} aria-hidden="true" /> Start Free Mock Test</Link>
@@ -891,25 +891,41 @@ export default function HomePage() {
           <span className="bsc-premium-hero__visual-tag"><GraduationCap size={16} aria-hidden="true" /> Learn • Practice • Crack</span>
         </div>
 
-        <aside className="bsc-premium-hero__exams" aria-label="Explore courses by exam">
-          <div className="bsc-premium-hero__exam-heading">Explore Courses by Exam<span /></div>
+      </section>
+
+      <section className="landing-trust-strip animate-reveal" aria-label="How BadamClasses supports your preparation">
+        {[
+          { title: "Expert Faculty", detail: "Learn from experienced educators", icon: "✦" },
+          { title: "Exam-focused Courses", detail: "Paths for major government exams", icon: "▱" },
+          { title: "Free Mock Tests", detail: "Practice with exam-level questions", icon: "✓" },
+          { title: "Performance Analytics", detail: "Track progress and improve", icon: "↗" }
+        ].map((item) => (
+          <div className="landing-trust-item" key={item.title}>
+            <span className="landing-trust-icon" aria-hidden="true">{item.icon}</span>
+            <span><strong>{item.title}</strong><small>{item.detail}</small></span>
+          </div>
+        ))}
+      </section>
+
+      <section className="landing-exam-pathways animate-reveal" aria-labelledby="landing-exam-title">
+        <div className="landing-center-heading"><span>YOUR NEXT STEP</span><h2 id="landing-exam-title">Explore Courses by Exam</h2></div>
+        <div className="landing-exam-grid">
           {[
-            { title: "SSC Exams", detail: "CGL, CHSL, CPO, MTS & More", match: /ssc/i, icon: "✦", tone: "orange" },
-            { title: "Railway Exams", detail: "RRB NTPC, Group D, ALP & More", match: /railway|rrb/i, icon: "▣", tone: "blue" },
-            { title: "Banking Exams", detail: "IBPS, SBI, RRB, RBI & More", match: /bank/i, icon: "▤", tone: "green" },
-            { title: "Teaching Exams", detail: "CTET, TET, KVS, DSSSB & More", match: /teach|ctet|tet/i, icon: "▧", tone: "purple" }
+            { title: "SSC Exams", detail: "CGL, CHSL, CPO, MTS & More", icon: "✦", tone: "gold" },
+            { title: "Railway Exams", detail: "RRB NTPC, Group D, ALP & More", icon: "▣", tone: "blue" },
+            { title: "Banking Exams", detail: "IBPS, SBI, RRB, RBI & More", icon: "▤", tone: "green" },
+            { title: "Teaching Exams", detail: "CTET, TET, KVS, DSSSB & More", icon: "◆", tone: "purple" },
+            { title: "Police Exams", detail: "UP Police, Delhi Police, SSC GD", icon: "⬟", tone: "rose" },
+            { title: "State Govt. Exams", detail: "MPPSC, UPPSC, RPSC & More", icon: "▥", tone: "teal" }
           ].map((exam) => (
-            <button key={exam.title} type="button" className={`bsc-premium-hero__exam-card bsc-premium-hero__exam-card--${exam.tone}`} onClick={() => {
-              const matchingCategory = categories.find((item) => item !== "All" && exam.match.test(item));
-              if (matchingCategory) setCategory(matchingCategory);
-              document.getElementById("course-finder")?.scrollIntoView({ behavior: "smooth", block: "center" });
-            }}>
-              <span className="bsc-premium-hero__exam-icon" aria-hidden="true">{exam.icon}</span>
-              <span className="bsc-premium-hero__exam-copy"><strong>{exam.title}</strong><small>{exam.detail}</small></span>
-              <ArrowRight size={18} aria-hidden="true" />
-            </button>
+            <Link className={`landing-exam-card landing-exam-card--${exam.tone}`} href="/courses" key={exam.title}>
+              <span className="landing-exam-icon" aria-hidden="true">{exam.icon}</span>
+              <strong>{exam.title}</strong>
+              <small>{exam.detail}</small>
+              <span className="landing-exam-arrow" aria-hidden="true">→</span>
+            </Link>
           ))}
-        </aside>
+        </div>
       </section>
 
       <div className="homepage-brand-switch mb-5 flex justify-center sm:mb-6">
@@ -1564,7 +1580,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <TestimonialsCarousel items={Array.isArray(remoteContent?.successStories) ? remoteContent.successStories : []} loading={publishedContentLoading} />
+      <section id="success-stories" className="landing-success-stories" aria-label="Student success stories">
+        <TestimonialsCarousel items={Array.isArray(remoteContent?.successStories) ? remoteContent.successStories : []} loading={publishedContentLoading} />
+      </section>
 
       <section className="homepage-app-promo animate-reveal stagger-3 mb-10 rounded-3xl border border-orange-300/30 bg-gradient-to-r from-[#10224e] to-[#1a2b57] p-6 md:p-10">
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-orange-200">Mobile App</p>
@@ -1601,6 +1619,11 @@ export default function HomePage() {
           <Link href="/batches" className="btn-gradient btn-anim rounded-xl px-5 py-3 font-semibold text-white">Browse batches</Link>
           <Link href="/courses" className="btn-anim rounded-xl border border-white/20 px-5 py-3 font-semibold text-slate-100 transition hover:border-orange-300">Explore Courses</Link>
         </div>
+      </section>
+
+      <section className="landing-final-cta animate-reveal" aria-labelledby="landing-final-title">
+        <div><span>YOUR GOAL. YOUR NEXT STEP.</span><h2 id="landing-final-title">Your Government Job Journey Starts Here.</h2><p>Join Badam Singh Classes and take a confident step towards your dream career.</p></div>
+        <div className="landing-final-actions"><Link href="/courses">Explore Courses <ArrowRight size={17} aria-hidden="true" /></Link><Link href="/register">Create Free Account</Link></div>
       </section>
 
       <section id="contact" className="animate-reveal mb-12 rounded-3xl border border-white/10 bg-[#0d1a3a]/70 p-6 md:p-8">
