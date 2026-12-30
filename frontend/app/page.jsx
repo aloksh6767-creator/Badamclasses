@@ -882,6 +882,16 @@ export default function HomePage() {
 
       </section>
 
+      <nav className="landing-quick-nav" aria-label="Quick learning navigation">
+        <div className="landing-quick-nav__track">
+          <Link href="/" className="landing-quick-nav__link is-active" aria-current="page"><span className="landing-quick-nav__icon" aria-hidden="true">⌂</span><span>Home</span></Link>
+          <Link href="/courses" className="landing-quick-nav__link"><GraduationCap size={30} aria-hidden="true" /><span>Courses</span></Link>
+          <Link href="/mock-tests" className="landing-quick-nav__link"><CalendarCheck size={30} aria-hidden="true" /><span>Test Series</span></Link>
+          <Link href="/class-pdfs" className="landing-quick-nav__link"><BookOpen size={30} aria-hidden="true" /><span>Study Material</span></Link>
+          <Link href="#free-resources" className="landing-quick-nav__link"><Newspaper size={30} aria-hidden="true" /><span>Free Resources</span></Link>
+        </div>
+      </nav>
+
       <section className="landing-trust-strip animate-reveal" aria-label="How BadamClasses supports your preparation">
         {[
           { title: "Expert Faculty", detail: "Learn from experienced educators", icon: "✦" },
@@ -1076,7 +1086,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="landing-free-preview" aria-labelledby="landing-free-title">
+      <section id="free-resources" className="landing-free-preview" aria-labelledby="landing-free-title">
         <div className="landing-free-art" aria-hidden="true"><span className="landing-free-book">▤</span><span className="landing-free-screen">▶</span><span className="landing-free-plant">✦</span></div>
         <div className="landing-free-copy"><span className="landing-free-badge">✦ Free Learning</span><h2 id="landing-free-title">Access Free Resources<br />to Boost Your Preparation</h2><p>Start learning today with free mock tests, current affairs and study materials.</p></div>
         <div className="landing-free-links">
