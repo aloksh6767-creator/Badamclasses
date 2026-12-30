@@ -1469,9 +1469,29 @@
   transition:width .2s ease,background .2s ease;
 }
 .homepage-main .landing-selection-dots button[aria-current="true"] { width:1.35rem; border-radius:999px; background:#ffb719; }
-@keyframes selection-card-in {
-  from { opacity:.65; transform:translateY(5px) scale(.985); }
-  to { opacity:1; transform:translateY(0) scale(1); }
+@keyframes selection-card-slide-forward {
+  from { opacity:.68; transform:translateX(32px) scale(.975); }
+  to { opacity:1; transform:translateX(0) scale(1); }
+}
+@keyframes selection-card-slide-backward {
+  from { opacity:.68; transform:translateX(-32px) scale(.975); }
+  to { opacity:1; transform:translateX(0) scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .homepage-main .landing-selection-card[data-slide-direction="forward"] {
+    animation:selection-card-slide-forward .42s cubic-bezier(.22,1,.36,1) both;
+  }
+  .homepage-main .landing-selection-card[data-slide-direction="backward"] {
+    animation:selection-card-slide-backward .42s cubic-bezier(.22,1,.36,1) both;
+  }
+}
+.homepage-main .landing-selection-stage { touch-action:pan-y; }
+.homepage-main .landing-selection-dots button {
+  transition:width .35s cubic-bezier(.22,1,.36,1),background-color .25s ease,transform .35s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .homepage-main .landing-selection-card { animation:none !important; }
+  .homepage-main .landing-selection-dots button { transition:none !important; }
 }
 @media (max-width:900px) {
   .homepage-main .landing-selection-stage { min-height:410px; }
