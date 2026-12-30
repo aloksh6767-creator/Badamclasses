@@ -438,6 +438,7 @@ export default function HomePage() {
   const [mounted, setMounted] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [activePromoBanner, setActivePromoBanner] = useState(0);
+  const [activeBatchSlide, setActiveBatchSlide] = useState(0);
   const promoSwiperRef = useRef(null);
   const promoResumeTimerRef = useRef(null);
   const promoHoveredRef = useRef(false);
@@ -703,6 +704,8 @@ export default function HomePage() {
     return visible.filter(Boolean);
   }, [finalBatches]);
 
+  const normalizedBatchSlide = homepageFeaturedBatches.length ? activeBatchSlide % homepageFeaturedBatches.length : 0;
+
   const liveClassHighlights = useMemo(() => safeBatches
     .filter((batch) => (batch.liveClassEnabled || String(batch.type || "").toLowerCase() === "live") && (batch.batchTime || batch.classTiming))
     .slice(0, 3)
@@ -927,8 +930,16 @@ export default function HomePage() {
             <span>📊 Exam-Oriented Preparation</span>
           </div>
         </div>
+        <div className="landing-batch-carousel-controls" role="group" aria-label="Featured batch carousel controls">
+          <span aria-live="polite">Batch {homepageFeaturedBatches.length ? normalizedBatchSlide + 1 : 0} of {homepageFeaturedBatches.length}</span>
+          <button type="button" aria-label="Previous featured batch" disabled={homepageFeaturedBatches.length < 2} onClick={() => setActiveBatchSlide((current) => (current - 1 + homepageFeaturedBatches.length) % homepageFeaturedBatches.length)}>←</button>
+          <button type="button" aria-label="Next featured batch" disabled={homepageFeaturedBatches.length < 2} onClick={() => setActiveBatchSlide((current) => (current + 1) % homepageFeaturedBatches.length)}>→</button>
+        </div>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 xl:gap-7">
-          {homepageFeaturedBatches.map((batch, idx) => {
+          {(homepageFeaturedBatches.length
+            ? [...homepageFeaturedBatches.slice(normalizedBatchSlide), ...homepageFeaturedBatches.slice(0, normalizedBatchSlide)]
+            : []
+          ).map((batch, idx) => {
             const batchType = String(batch.type || "").toLowerCase();
             const isLiveNow = canRenderLiveBadges && isBatchLiveNow(batch, sliderConfig);
             const hasLiveClasses = Boolean(batch.liveClassEnabled) || batchType === "live";
@@ -1068,6 +1079,28 @@ export default function HomePage() {
           <Link href="/batches?mode=live"><span>▻</span><strong>Free<br />Classes</strong><small>→</small></Link>
           <Link href="/current-affairs"><span>◷</span><strong>Current<br />Affairs</strong><small>→</small></Link>
           <Link href="/class-pdfs"><span>▤</span><strong>Study<br />Resources</strong><small>→</small></Link>
+        </div>
+      </section>
+
+      <section className="landing-selections" aria-labelledby="landing-selections-title">
+        <div className="landing-selections__heading">
+          <span>Student achievements</span>
+          <h2 id="landing-selections-title">Student <em>Selections</em></h2>
+          <p>Celebrating students featured in BadamClasses selection highlights.</p>
+        </div>
+        <div className="landing-selections__grid">
+          {[
+            { src: "/success-stories/akshay-morya-mp-police-si.webp", name: "Akshay Morya", exam: "MP Police SI" },
+            { src: "/success-stories/jayraj-yadav-mp-police-si.webp", name: "Jayraj Yadav", exam: "MP Police SI" },
+            { src: "/success-stories/manish-jatav-rpf-constable-2025-clean.jpg", name: "Manish Jatav", exam: "RPF Constable 2025" },
+            { src: "/success-stories/rahul-gurjar-up-police-si-2025-clean.jpg", name: "Rahul Gurjar", exam: "UP Police SI 2025" },
+            { src: "/success-stories/shruti-rajawat-rpf-constable.webp", name: "Shruti Rajawat", exam: "RPF Constable" }
+          ].map((student) => (
+            <article className="landing-selection-card" key={student.name}>
+              <img src={student.src} alt={`${student.name} — ${student.exam} selection`} loading="lazy" decoding="async" />
+              <div><strong>{student.name}</strong><span>{student.exam}</span></div>
+            </article>
+          ))}
         </div>
       </section>
 
