@@ -3,6 +3,8 @@ export const metadata = {
   robots: { index: false, follow: false }
 };
 
+import ProtectedRoute from "@/components/ProtectedRoute";
+
 export default function DashboardLayout({ children }) {
-  return children;
+  return <ProtectedRoute mode="student">{children}</ProtectedRoute>;
 }

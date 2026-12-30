@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import AdminPanel from "@/components/AdminPanel";
 import { apiFetch } from "@/lib/api";
-import { getToken, getUser, isAdminUser, logout } from "@/lib/auth";
+import { getDefaultRouteForUser, getToken, getUser, isAdminUser, logout } from "@/lib/auth";
 
 export default function AdminPage() {
   const [ready, setReady] = useState(false);
@@ -16,9 +16,13 @@ export default function AdminPage() {
     const localUser = getUser();
     const token = getToken();
 
-    if (!localUser || !token || !isAdminUser(localUser)) {
-      setUser(null);
-      setReady(true);
+    if (!localUser || !token) {
+      window.location.replace(`/login?redirect=${encodeURIComponent("/admin")}`);
+      return;
+    }
+
+    if (!isAdminUser(localUser)) {
+      window.location.replace(getDefaultRouteForUser(localUser));
       return;
     }
 

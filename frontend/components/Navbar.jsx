@@ -220,7 +220,7 @@ export default function Navbar() {
                 <span className="relative z-10">Login</span>
               </Link>
               <Link
-                href="/signup"
+                href="/register"
                 className="btn-light-wrap btn-anim relative overflow-hidden rounded-lg bg-orange-500 px-3 py-2 text-xs font-semibold text-white transition hover:bg-orange-400"
               >
                 <span className="btn-light-sweep" />
@@ -283,7 +283,7 @@ export default function Navbar() {
                 ) : (
                   <>
                     <Link href="/login" onClick={() => setMobileOpen(false)} className="btn-anim rounded-xl border border-white/20 bg-white/5 px-3 py-2 text-center text-xs font-semibold text-white">Login</Link>
-                    <Link href="/signup" onClick={() => setMobileOpen(false)} className="btn-anim rounded-xl bg-orange-500 px-3 py-2 text-center text-xs font-semibold text-white">Register</Link>
+                    <Link href="/register" onClick={() => setMobileOpen(false)} className="btn-anim rounded-xl bg-orange-500 px-3 py-2 text-center text-xs font-semibold text-white">Register</Link>
                   </>
                 )}
                 {user && isAdmin ? (
