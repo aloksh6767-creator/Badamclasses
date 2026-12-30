@@ -14,7 +14,7 @@ import { siteContact } from "@/lib/siteContact";
 import TestimonialsCarousel from "@/components/TestimonialsCarousel";
 import CurrentAffairsSection from "@/components/CurrentAffairsSection";
 import { batches, exams, faqs, features } from "@/lib/fixtures";
-import { getToken, getUser } from "@/lib/auth";
+import { getDefaultRouteForUser, getToken, getUser } from "@/lib/auth";
 import { apiFetch } from "@/lib/api";
 import { getPublicApiUrl } from "@/lib/apiConfig";
 import { isCurrentBatch } from "@/lib/batchCatalog";
@@ -494,8 +494,15 @@ export default function HomePage() {
 
   useEffect(() => {
     const user = getUser();
+    const token = getToken();
     if (user?.name) {
       setUserName(user.name.split(" ")[0]);
+    }
+
+    // Keep the public homepage as the logged-out entry point. Signed-in
+    // students and staff return to their existing role-based main workspace.
+    if (user && token) {
+      window.location.replace(getDefaultRouteForUser(user));
     }
   }, []);
 
