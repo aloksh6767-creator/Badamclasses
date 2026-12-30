@@ -1101,14 +1101,13 @@ export default function HomePage() {
             { src: "/success-stories/rahul-gurjar-up-police-si-2025-clean.jpg", name: "Rahul Gurjar", exam: "UP Police SI 2025" },
             { src: "/success-stories/shruti-rajawat-rpf-constable.webp", name: "Shruti Rajawat", exam: "RPF Constable" }
           ];
-          const pageSize = 3;
-          const pageCount = Math.ceil(students.length / pageSize);
+          const pageCount = students.length;
           const page = Math.min(activeSelectionSlide, pageCount - 1);
-          const visibleStudents = students.slice(page * pageSize, (page + 1) * pageSize);
+          const visibleStudents = [students[page]];
           return (
             <>
               <div className="landing-batch-carousel-controls landing-selection-carousel-controls" role="group" aria-label="Student selection carousel controls">
-                <span aria-live="polite">Students {page * pageSize + 1}-{Math.min((page + 1) * pageSize, students.length)} of {students.length}</span>
+                <span aria-live="polite">Student {page + 1} of {students.length}</span>
                 <button type="button" aria-label="Previous student selections" disabled={pageCount < 2} onClick={() => setActiveSelectionSlide((current) => (current - 1 + pageCount) % pageCount)}>←</button>
                 <button type="button" aria-label="Next student selections" disabled={pageCount < 2} onClick={() => setActiveSelectionSlide((current) => (current + 1) % pageCount)}>→</button>
               </div>
