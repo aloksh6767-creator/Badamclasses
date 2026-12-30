@@ -440,6 +440,11 @@ export default function HomePage() {
   const [activePromoBanner, setActivePromoBanner] = useState(0);
   const [activeBatchSlide, setActiveBatchSlide] = useState(0);
   const [activeSelectionSlide, setActiveSelectionSlide] = useState(0);
+  const [selectionDirection, setSelectionDirection] = useState(1);
+  const [selectionTimerResetKey, setSelectionTimerResetKey] = useState(0);
+  const [selectionHovered, setSelectionHovered] = useState(false);
+  const [selectionPageVisible, setSelectionPageVisible] = useState(true);
+  const selectionTouchStartX = useRef(null);
   const promoSwiperRef = useRef(null);
   const promoResumeTimerRef = useRef(null);
   const promoHoveredRef = useRef(false);
@@ -489,6 +494,22 @@ export default function HomePage() {
     mediaQuery.addEventListener("change", updatePreference);
     return () => mediaQuery.removeEventListener("change", updatePreference);
   }, []);
+
+  useEffect(() => {
+    const updateVisibility = () => setSelectionPageVisible(!document.hidden);
+    updateVisibility();
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => document.removeEventListener("visibilitychange", updateVisibility);
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion || selectionHovered || !selectionPageVisible) return undefined;
+    const timer = window.setTimeout(() => {
+      setSelectionDirection(1);
+      setActiveSelectionSlide((current) => (current + 1) % 5);
+    }, 3000);
+    return () => window.clearTimeout(timer);
+  }, [activeSelectionSlide, reducedMotion, selectionHovered, selectionPageVisible, selectionTimerResetKey]);
 
   useEffect(() => () => {
     if (promoResumeTimerRef.current) window.clearTimeout(promoResumeTimerRef.current);
@@ -1137,16 +1158,36 @@ export default function HomePage() {
           const previous = students[(page - 1 + students.length) % students.length];
           const current = students[page];
           const next = students[(page + 1) % students.length];
-          const go = (offset) => setActiveSelectionSlide((index) => (index + offset + students.length) % students.length);
+          const go = (offset) => {
+            setSelectionDirection(offset < 0 ? -1 : 1);
+            setActiveSelectionSlide((index) => (index + offset + students.length) % students.length);
+            setSelectionTimerResetKey((key) => key + 1);
+          };
           return (
             <>
               <div className="landing-selection-counter" aria-live="polite">Student {page + 1} of {students.length}</div>
-              <div className="landing-selection-stage" aria-roledescription="carousel" aria-label="Student selection highlights">
+              <div
+                className={`landing-selection-stage${reducedMotion ? " is-reduced-motion" : ""}`}
+                aria-roledescription="carousel"
+                aria-label="Student selection highlights"
+                onMouseEnter={() => setSelectionHovered(true)}
+                onMouseLeave={() => setSelectionHovered(false)}
+                onTouchStart={(event) => { selectionTouchStartX.current = event.changedTouches[0]?.clientX ?? null; }}
+                onTouchEnd={(event) => {
+                  const startX = selectionTouchStartX.current;
+                  const endX = event.changedTouches[0]?.clientX;
+                  selectionTouchStartX.current = null;
+                  if (startX === null || typeof endX !== "number") return;
+                  const distance = endX - startX;
+                  if (Math.abs(distance) >= 40) go(distance < 0 ? 1 : -1);
+                }}
+                onTouchCancel={() => { selectionTouchStartX.current = null; }}
+              >
                 <button type="button" className="landing-selection-arrow landing-selection-arrow--left" aria-label="Previous student selection" onClick={() => go(-1)}>‹</button>
                 <button type="button" className="landing-selection-side landing-selection-side--previous" aria-label={`Show ${previous.name}'s selection`} onClick={() => go(-1)}>
                   <img src={previous.src} alt="" loading="lazy" decoding="async" />
                 </button>
-                <article className="landing-selection-card" aria-label={`${current.name}, ${current.exam}`}>
+                <article key={current.name} className="landing-selection-card" data-slide-direction={selectionDirection < 0 ? "backward" : "forward"} aria-label={`${current.name}, ${current.exam}`}>
                   <img src={current.src} alt={`${current.name} — ${current.exam} selection`} loading="eager" decoding="async" />
                   <div><strong>{current.name}</strong><span>Selected in {current.exam}</span></div>
                 </article>
@@ -1157,7 +1198,11 @@ export default function HomePage() {
               </div>
               <div className="landing-selection-dots" role="group" aria-label="Choose student selection">
                 {students.map((student, index) => (
-                  <button key={student.name} type="button" aria-label={`Show student ${index + 1}: ${student.name}`} aria-current={page === index ? "true" : undefined} onClick={() => setActiveSelectionSlide(index)} />
+                  <button key={student.name} type="button" aria-label={`Show student ${index + 1}: ${student.name}`} aria-current={page === index ? "true" : undefined} onClick={() => {
+                    setSelectionDirection(index < page ? -1 : 1);
+                    setActiveSelectionSlide(index);
+                    setSelectionTimerResetKey((key) => key + 1);
+                  }} />
                 ))}
               </div>
             </>
