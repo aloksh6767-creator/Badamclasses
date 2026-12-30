@@ -865,7 +865,7 @@ export default function HomePage() {
         <div className="bsc-premium-hero__visual">
           <span className="bsc-premium-hero__glow" aria-hidden="true" />
           <Image
-            src="/login-student-study.webp"
+            src="/landing-hero-reference.jpg"
             alt="Student preparing for competitive exams with Badam Singh Classes"
             width={760}
             height={900}
@@ -1578,9 +1578,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="success-stories" className="landing-success-stories" aria-label="Student success stories">
-        <TestimonialsCarousel items={Array.isArray(remoteContent?.successStories) ? remoteContent.successStories : []} loading={publishedContentLoading} />
-      </section>
+      {Array.isArray(remoteContent?.successStories) && remoteContent.successStories.length > 0 ? (
+        <section id="success-stories" className="landing-success-stories" aria-label="Student success stories">
+          <TestimonialsCarousel items={remoteContent.successStories} loading={publishedContentLoading} />
+        </section>
+      ) : null}
 
       <section className="homepage-app-promo animate-reveal stagger-3 mb-10 rounded-3xl border border-orange-300/30 bg-gradient-to-r from-[#10224e] to-[#1a2b57] p-6 md:p-10">
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-orange-200">Mobile App</p>
