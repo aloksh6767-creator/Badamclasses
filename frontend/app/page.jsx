@@ -1179,7 +1179,10 @@ export default function HomePage() {
                   selectionTouchStartX.current = null;
                   if (startX === null || typeof endX !== "number") return;
                   const distance = endX - startX;
-                  if (Math.abs(distance) >= 40) go(distance < 0 ? 1 : -1);
+                  if (Math.abs(distance) >= 40) {
+                    event.preventDefault();
+                    go(distance < 0 ? 1 : -1);
+                  }
                 }}
                 onTouchCancel={() => { selectionTouchStartX.current = null; }}
               >
