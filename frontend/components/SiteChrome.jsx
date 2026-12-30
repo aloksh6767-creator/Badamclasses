@@ -8,14 +8,20 @@ import ScrollProgress from "@/components/ScrollProgress";
 import FloatingEnrollButton from "@/components/FloatingEnrollButton";
 import BackToTop from "@/components/BackToTop";
 import AnnouncementTicker from "@/components/AnnouncementTicker";
+import PublicLandingChrome from "@/components/PublicLandingChrome";
 
 export default function SiteChrome({ children }) {
   const pathname = usePathname() || "";
+  const isPublicHome = pathname === "/";
   const isSaasRoute = pathname === "/ai-saas" || pathname.startsWith("/ai-saas/");
   const isLiveRoute = pathname === "/live" || pathname.startsWith("/live/");
   const isMaintenanceRoute = pathname === "/maintenance";
   const isTestRankRoute = pathname === "/test-rank" || pathname.startsWith("/test-rank/");
   const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+
+  if (isPublicHome) {
+    return <PublicLandingChrome>{children}</PublicLandingChrome>;
+  }
 
   if (isSaasRoute || isMaintenanceRoute || isTestRankRoute || isAdminRoute) {
     return children;
