@@ -7,12 +7,11 @@ import { getToken, getUser } from "@/lib/auth";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "Courses", href: "/courses" },
-  { label: "Batches", href: "/batches" },
+  { label: "Courses⌄", href: "/courses" },
   { label: "Mock Tests", href: "/mock-tests" },
   { label: "Current Affairs", href: "/current-affairs" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" }
+  { label: "Study Material", href: "/class-pdfs" },
+  { label: "Success Stories", href: "/#success-stories" }
 ];
 
 export default function PublicLandingChrome({ children }) {
