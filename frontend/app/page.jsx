@@ -884,11 +884,25 @@ export default function HomePage() {
 
       <nav className="landing-quick-nav" aria-label="Quick learning navigation">
         <div className="landing-quick-nav__track">
-          <Link href="/" className="landing-quick-nav__link is-active" aria-current="page"><span className="landing-quick-nav__icon" aria-hidden="true">⌂</span><span>Home</span></Link>
-          <Link href="/courses" className="landing-quick-nav__link"><GraduationCap size={30} aria-hidden="true" /><span>Courses</span></Link>
-          <Link href="/mock-tests" className="landing-quick-nav__link"><CalendarCheck size={30} aria-hidden="true" /><span>Test Series</span></Link>
-          <Link href="/class-pdfs" className="landing-quick-nav__link"><BookOpen size={30} aria-hidden="true" /><span>Study Material</span></Link>
-          <Link href="#free-resources" className="landing-quick-nav__link"><Newspaper size={30} aria-hidden="true" /><span>Free Resources</span></Link>
+          <Link href="/" className="landing-quick-nav__link is-active" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z" fill="currentColor" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round"/><path d="M2 10 12 2l10 8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            <span>Home</span>
+          </Link>
+          <Link href="/courses" className="landing-quick-nav__link">
+            <GraduationCap size={34} aria-hidden="true" /><span>Courses</span>
+          </Link>
+          <Link href="/mock-tests" className="landing-quick-nav__link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13M10 20V8M16 20V4M22 20H2" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/><path d="m3 10 6-4 5 2 7-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            <span>Test Series</span>
+          </Link>
+          <Link href="/class-pdfs" className="landing-quick-nav__link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H21v13H5.5A2.5 2.5 0 0 0 3 19.5v-13Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M3 7h18M6 9h12M6 12h9M6 15h7M5.5 17H21" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/><path d="M18 17v5l2-1.5 2 1.5v-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/></svg>
+            <span>Study Material</span>
+          </Link>
+          <Link href="#free-resources" className="landing-quick-nav__link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h8l5 5V21H6a2 2 0 0 1-2-2V4.8a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M14 3v5h5M8 12h7M8 15h5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/><path d="m15.5 17.5 2 2 3.5-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            <span>Free Resources</span>
+          </Link>
         </div>
       </nav>
 
