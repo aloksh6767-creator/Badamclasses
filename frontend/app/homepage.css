@@ -1331,3 +1331,165 @@
   .homepage-main .landing-quick-nav__icon { width:1.55rem; height:1.55rem; }
   .homepage-main .landing-quick-nav__icon { font-size:1.8rem; }
 }
+
+
+/* Student selection carousel: one featured poster with dimmed neighbors. */
+.homepage-main .landing-selections {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  width:100vw;
+  margin:0 calc((100% - 100vw)/2) 1.3rem !important;
+  padding:2rem max(3vw,calc((100vw - 1280px)/2)) 2.2rem;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(16,66,143,.48),transparent 48%),
+    radial-gradient(ellipse at 0% 8%,rgba(13,92,193,.45),transparent 23%),
+    linear-gradient(120deg,#020b1c,#041631 52%,#020b1d);
+  color:#fff;
+}
+.homepage-main .landing-selections::before,
+.homepage-main .landing-selections::after {
+  position:absolute;
+  z-index:-1;
+  width:36rem;
+  height:9rem;
+  border-top:2px solid rgba(37,128,255,.72);
+  border-radius:50%;
+  box-shadow:0 -8px 25px rgba(0,112,255,.32);
+  content:"";
+  pointer-events:none;
+}
+.homepage-main .landing-selections::before { top:-5rem; left:-8rem; transform:rotate(-24deg); }
+.homepage-main .landing-selections::after { right:-12rem; bottom:-6rem; transform:rotate(-23deg); }
+.homepage-main .landing-selections__heading { position:relative; z-index:1; margin-bottom:1.2rem; }
+.homepage-main .landing-selections__heading > span {
+  border:1px solid #e8a900;
+  background:rgba(255,183,25,.13);
+  color:#ffc329;
+  font-size:.8rem;
+  letter-spacing:.06em;
+}
+.homepage-main .landing-selections__heading h2 { color:#f8fafc; font-size:clamp(2rem,4.4vw,3.4rem); }
+.homepage-main .landing-selections__heading h2 em { color:#ffb719; }
+.homepage-main .landing-selections__heading p { color:#d0d8e6; font-size:1rem; }
+.homepage-main .landing-selection-counter {
+  display:table;
+  margin:0 auto .75rem;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:999px;
+  background:rgba(104,126,164,.35);
+  padding:.4rem .85rem;
+  color:#f1f5f9;
+  font-size:.9rem;
+  font-weight:800;
+}
+.homepage-main .landing-selection-stage {
+  position:relative;
+  display:flex;
+  min-height:clamp(360px,38vw,500px);
+  align-items:center;
+  justify-content:center;
+  margin:0 auto;
+}
+.homepage-main .landing-selection-card {
+  position:relative;
+  z-index:2;
+  width:min(42vw,540px);
+  overflow:hidden;
+  border:3px solid #ffbd24;
+  border-radius:1.2rem;
+  background:#f8fafc;
+  box-shadow:0 0 0 1px rgba(255,255,255,.45),0 0 28px rgba(255,183,25,.42),0 22px 55px rgba(0,0,0,.42);
+  animation:selection-card-in .32s ease-out both;
+}
+.homepage-main .landing-selection-card img {
+  display:block;
+  width:100%;
+  height:clamp(290px,34vw,440px);
+  object-fit:contain;
+  object-position:center;
+  background:#101a2a;
+}
+.homepage-main .landing-selection-card > div {
+  justify-items:center;
+  gap:.12rem;
+  padding:.65rem .8rem .75rem;
+  background:linear-gradient(100deg,#f4b923,#ffdc69);
+  text-align:center;
+}
+.homepage-main .landing-selection-card strong { color:#0c1730; font-size:1.1rem; }
+.homepage-main .landing-selection-card span { color:#17233c; font-size:.84rem; font-weight:800; }
+.homepage-main .landing-selection-side {
+  position:absolute;
+  top:50%;
+  z-index:1;
+  display:block;
+  width:min(27vw,350px);
+  height:clamp(270px,30vw,380px);
+  overflow:hidden;
+  transform:translateY(-50%) scale(.92);
+  border:1px solid rgba(142,174,224,.5);
+  border-radius:1rem;
+  background:#09162c;
+  opacity:.48;
+  filter:brightness(.62) saturate(.78);
+  transition:opacity .2s ease,transform .2s ease;
+}
+.homepage-main .landing-selection-side:hover { opacity:.72; transform:translateY(-50%) scale(.96); }
+.homepage-main .landing-selection-side--previous { left:calc(50% - min(42vw,540px)/2 - min(27vw,350px) + 2.4rem); }
+.homepage-main .landing-selection-side--next { right:calc(50% - min(42vw,540px)/2 - min(27vw,350px) + 2.4rem); }
+.homepage-main .landing-selection-side img { width:100%; height:100%; object-fit:contain; }
+.homepage-main .landing-selection-arrow {
+  position:absolute;
+  top:50%;
+  z-index:3;
+  display:grid;
+  width:3.1rem;
+  height:3.1rem;
+  place-items:center;
+  transform:translateY(-50%);
+  border:2px solid rgba(226,232,240,.8);
+  border-radius:50%;
+  background:rgba(3,13,30,.8);
+  color:#fff;
+  font-size:2rem;
+  line-height:1;
+  transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.homepage-main .landing-selection-arrow:hover { border-color:#ffbb22; background:#0b2551; box-shadow:0 0 18px rgba(37,99,235,.5); }
+.homepage-main .landing-selection-arrow--left { left:1rem; }
+.homepage-main .landing-selection-arrow--right { right:1rem; }
+.homepage-main .landing-selection-dots { display:flex; justify-content:center; gap:.45rem; margin:1rem auto 0; }
+.homepage-main .landing-selection-dots button {
+  width:.7rem;
+  height:.7rem;
+  border:0;
+  border-radius:50%;
+  background:#738096;
+  transition:width .2s ease,background .2s ease;
+}
+.homepage-main .landing-selection-dots button[aria-current="true"] { width:1.35rem; border-radius:999px; background:#ffb719; }
+@keyframes selection-card-in {
+  from { opacity:.65; transform:translateY(5px) scale(.985); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+@media (max-width:900px) {
+  .homepage-main .landing-selection-stage { min-height:410px; }
+  .homepage-main .landing-selection-card { width:min(62vw,500px); }
+  .homepage-main .landing-selection-card img { height:clamp(290px,48vw,410px); }
+  .homepage-main .landing-selection-side { width:27vw; height:300px; }
+  .homepage-main .landing-selection-side--previous { left:5%; }
+  .homepage-main .landing-selection-side--next { right:5%; }
+}
+@media (max-width:767px) {
+  .homepage-main .landing-selections { padding:1.7rem 1rem 2rem; }
+  .homepage-main .landing-selections__heading { margin-bottom:.9rem; }
+  .homepage-main .landing-selections__heading p { font-size:.84rem; }
+  .homepage-main .landing-selection-stage { min-height:0; padding:0 2.5rem; }
+  .homepage-main .landing-selection-card { width:100%; }
+  .homepage-main .landing-selection-card img { height:clamp(240px,76vw,360px); }
+  .homepage-main .landing-selection-side { display:none; }
+  .homepage-main .landing-selection-arrow { width:2.35rem; height:2.35rem; font-size:1.6rem; }
+  .homepage-main .landing-selection-arrow--left { left:-.1rem; }
+  .homepage-main .landing-selection-arrow--right { right:-.1rem; }
+}
