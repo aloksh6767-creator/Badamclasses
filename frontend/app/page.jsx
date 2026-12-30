@@ -928,6 +928,19 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="landing-features animate-reveal stagger-2 mb-14">
+        <div className="landing-center-heading"><span>LEARN • PRACTICE • GROW</span><h2>Everything You Need for Complete Preparation</h2></div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {features.map((feature) => (
+            <div key={feature.title} className="card-anim rounded-2xl border border-white/10 bg-[#0d1a3a]/70 p-5 transition hover:border-orange-300/40">
+              <div className="inline-flex items-center justify-center rounded-xl border border-orange-300/30 bg-orange-400/10 p-2">{featureIconMap[feature.icon] ?? feature.icon}</div>
+              <h3 className="mt-2 font-display text-xl">{feature.title}</h3>
+              <p className="mt-1 text-sm text-slate-300">{feature.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <div className="homepage-brand-switch mb-5 flex justify-center sm:mb-6">
         <div className="relative isolate grid min-h-[74px] w-full max-w-[520px] grid-cols-2 rounded-full border border-violet-200/30 bg-[#070810] p-1.5 shadow-[0_8px_28px_rgba(5,8,25,.45),0_0_22px_rgba(91,33,182,.2)] ring-1 ring-white/[.04] sm:min-h-[76px]">
           <span aria-hidden="true" className="nav-switch-indicator nav-switch-home absolute inset-y-1.5 left-1.5 z-0 w-[calc(50%-6px)] rounded-full bg-gradient-to-r from-violet-700 via-violet-600 to-indigo-600 shadow-[0_4px_18px_rgba(91,33,182,.5)]" />
@@ -1489,19 +1502,6 @@ export default function HomePage() {
             </article>
             );
           })}
-        </div>
-      </section>
-
-      <section className="animate-reveal stagger-2 mb-14">
-        <h2 className="mb-6 font-display text-3xl font-semibold">Why Choose BadamClasses</h2>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {features.map((feature) => (
-            <div key={feature.title} className="card-anim rounded-2xl border border-white/10 bg-[#0d1a3a]/70 p-5 transition hover:border-orange-300/40">
-              <div className="inline-flex items-center justify-center rounded-xl border border-orange-300/30 bg-orange-400/10 p-2">{featureIconMap[feature.icon] ?? feature.icon}</div>
-              <h3 className="mt-2 font-display text-xl">{feature.title}</h3>
-              <p className="mt-1 text-sm text-slate-300">{feature.text}</p>
-            </div>
-          ))}
         </div>
       </section>
 
