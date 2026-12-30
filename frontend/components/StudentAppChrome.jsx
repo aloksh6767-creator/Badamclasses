@@ -20,6 +20,8 @@ const navGroups = [
       { label: "Live Classes", href: "/batches?mode=live", Icon: CalendarDays },
       { label: "Recorded Classes", href: "/batches?mode=recorded", Icon: PlayCircle },
       { label: "Mock Tests", href: "/mock-tests", Icon: ClipboardCheck },
+      { label: "AI Tests", href: "/mock-tests", Icon: Activity },
+      { label: "Daily Quiz", href: "/current-affairs", Icon: CircleHelp },
       { label: "Study Material", href: "/class-pdfs", Icon: FileText },
       { label: "Current Affairs", href: "/current-affairs", Icon: Newspaper }
     ]
@@ -28,7 +30,9 @@ const navGroups = [
     title: "YOUR PROGRESS",
     items: [
       { label: "Performance", href: "/results", Icon: ChartNoAxesColumnIncreasing },
+      { label: "Watch History", href: "/dashboard#continue-learning-heading", Icon: PlayCircle },
       { label: "Bookmarks", href: "/wishlist", Icon: Bookmark },
+      { label: "Certificates", href: "/profile", Icon: FileText },
       { label: "Profile", href: "/profile", Icon: UserRound }
     ]
   }
