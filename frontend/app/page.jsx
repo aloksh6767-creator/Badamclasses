@@ -439,6 +439,7 @@ export default function HomePage() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [activePromoBanner, setActivePromoBanner] = useState(0);
   const [activeBatchSlide, setActiveBatchSlide] = useState(0);
+  const [activeSelectionSlide, setActiveSelectionSlide] = useState(0);
   const promoSwiperRef = useRef(null);
   const promoResumeTimerRef = useRef(null);
   const promoHoveredRef = useRef(false);
@@ -1092,20 +1093,36 @@ export default function HomePage() {
           <h2 id="landing-selections-title">Student <em>Selections</em></h2>
           <p>Celebrating students featured in BadamClasses selection highlights.</p>
         </div>
-        <div className="landing-selections__grid">
-          {[
+        {(() => {
+          const students = [
             { src: "/success-stories/akshay-morya-mp-police-si.webp", name: "Akshay Morya", exam: "MP Police SI" },
             { src: "/success-stories/jayraj-yadav-mp-police-si.webp", name: "Jayraj Yadav", exam: "MP Police SI" },
             { src: "/success-stories/manish-jatav-rpf-constable-2025-clean.jpg", name: "Manish Jatav", exam: "RPF Constable 2025" },
             { src: "/success-stories/rahul-gurjar-up-police-si-2025-clean.jpg", name: "Rahul Gurjar", exam: "UP Police SI 2025" },
             { src: "/success-stories/shruti-rajawat-rpf-constable.webp", name: "Shruti Rajawat", exam: "RPF Constable" }
-          ].map((student) => (
-            <article className="landing-selection-card" key={student.name}>
-              <img src={student.src} alt={`${student.name} — ${student.exam} selection`} loading="lazy" decoding="async" />
-              <div><strong>{student.name}</strong><span>{student.exam}</span></div>
-            </article>
-          ))}
-        </div>
+          ];
+          const pageSize = 3;
+          const pageCount = Math.ceil(students.length / pageSize);
+          const page = Math.min(activeSelectionSlide, pageCount - 1);
+          const visibleStudents = students.slice(page * pageSize, (page + 1) * pageSize);
+          return (
+            <>
+              <div className="landing-batch-carousel-controls landing-selection-carousel-controls" role="group" aria-label="Student selection carousel controls">
+                <span aria-live="polite">Students {page * pageSize + 1}-{Math.min((page + 1) * pageSize, students.length)} of {students.length}</span>
+                <button type="button" aria-label="Previous student selections" disabled={pageCount < 2} onClick={() => setActiveSelectionSlide((current) => (current - 1 + pageCount) % pageCount)}>←</button>
+                <button type="button" aria-label="Next student selections" disabled={pageCount < 2} onClick={() => setActiveSelectionSlide((current) => (current + 1) % pageCount)}>→</button>
+              </div>
+              <div className="landing-selections__grid" aria-live="polite">
+                {visibleStudents.map((student) => (
+                  <article className="landing-selection-card" key={student.name}>
+                    <img src={student.src} alt={`${student.name} — ${student.exam} selection`} loading="eager" decoding="async" />
+                    <div><strong>{student.name}</strong><span>{student.exam}</span></div>
+                  </article>
+                ))}
+              </div>
+            </>
+          );
+        })()}
       </section>
 
       <div className="homepage-brand-switch mb-5 flex justify-center sm:mb-6">
