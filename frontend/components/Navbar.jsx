@@ -23,6 +23,7 @@ const primaryMenuItems = [
   { label: "Home", href: "/", Icon: House },
   { label: "Courses", href: "/courses", Icon: BookOpen },
   { label: "Test Series", href: "/mock-tests", Icon: ChartNoAxesColumnIncreasing },
+  { label: "Success Stories", href: "/#success-stories", Icon: ChartNoAxesColumnIncreasing },
   { label: "Study Material", href: "/class-pdfs", Icon: LibraryBig },
   { label: "Free Resources", href: "/current-affairs", Icon: Newspaper }
 ];
