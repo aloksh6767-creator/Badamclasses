@@ -26,8 +26,7 @@ export default function PublicLandingChrome({ children }) {
       <header className="landing-header">
         <div className="landing-header__inner">
           <Link href="/" className="landing-brand" aria-label="Badam Singh Classes home">
-            <Image src="/new-logo.webp" alt="" width={1536} height={1024} priority />
-            <span><strong>Badam Singh Classes</strong><small>Government Exam Preparation</small></span>
+            <Image src="/new-logo.webp" alt="Badam Singh Classes" width={1536} height={1024} priority style={{ width: 210, height: 56, objectFit: "cover", objectPosition: "center 52%", display: "block" }} />
           </Link>
           <nav className="landing-nav" aria-label="Public navigation">
             {links.map((item) => <Link key={item.label} href={item.href}>{item.label}</Link>)}
@@ -55,8 +54,7 @@ export default function PublicLandingChrome({ children }) {
         <div className="landing-footer__inner">
           <div className="landing-footer__brand">
             <Link href="/" className="landing-brand">
-              <Image src="/new-logo.webp" alt="" width={1536} height={1024} />
-              <span><strong>Badam Singh Classes</strong><small>Government Exam Preparation</small></span>
+              <Image src="/new-logo.webp" alt="Badam Singh Classes" width={1536} height={1024} style={{ width: 210, height: 56, objectFit: "cover", objectPosition: "center 52%", display: "block" }} />
             </Link>
             <p>Prepare with expert guidance, quality learning resources and exam-focused practice.</p>
           </div>
@@ -71,10 +69,8 @@ export default function PublicLandingChrome({ children }) {
         .landing-header { position: sticky; top: 0; z-index: 60; border-bottom: 1px solid rgba(148,163,184,.15); background: rgba(4,17,39,.93); backdrop-filter: blur(18px); }
         .landing-header__inner { display: flex; width: min(94%, 1320px); min-height: 76px; margin: auto; align-items: center; justify-content: space-between; gap: 1.25rem; }
         .landing-brand { display: inline-flex; min-width: max-content; align-items: center; gap: .65rem; color: white; text-decoration: none; }
-        .landing-brand :global(img) { width: 48px; height: 44px; object-fit: contain; }
-        .landing-brand span { display: grid; gap: .1rem; }
-        .landing-brand strong { font-size: .95rem; line-height: 1.2; }
-        .landing-brand small { color: #cbd5e1; font-size: .66rem; }
+        .landing-brand :global(img) { width: 210px; height: 56px; object-fit: cover; object-position: center 52%; display: block; }
+        
         .landing-nav { display: flex; align-items: center; justify-content: center; gap: clamp(.65rem, 1.5vw, 1.5rem); }
         .landing-nav a, .landing-footer a { color: #e2e8f0; font-size: .83rem; text-decoration: none; transition: color .18s ease; }
         .landing-nav a:hover, .landing-footer a:hover { color: #ffb719; }
@@ -98,7 +94,7 @@ export default function PublicLandingChrome({ children }) {
         .landing-footer__bottom { display: flex; width: min(92%, 1240px); justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(148,163,184,.16); margin: auto; padding: 1rem 0; color: #aab8ce; font-size: .75rem; }
         @media (max-width: 1080px) { .landing-nav { gap: .7rem; } .landing-nav a { font-size: .75rem; } .landing-brand strong { font-size: .82rem; } .landing-actions { gap: .4rem; } .landing-login, .landing-register { padding: 0 .85rem; } }
         @media (max-width: 850px) { .landing-nav, .landing-actions { display: none; } .landing-mobile-menu { display: block; } .landing-footer__inner { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-        @media (max-width: 520px) { .landing-header__inner { min-height: 66px; } .landing-brand :global(img) { width: 40px; height: 40px; } .landing-footer__inner { grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; padding-top: 2rem; } .landing-footer__brand { grid-column: 1 / -1; } .landing-footer__bottom { flex-wrap: wrap; font-size: .7rem; } }
+        @media (max-width: 520px) { .landing-header__inner { min-height: 66px; } .landing-brand :global(img) { width: 165px; height: 44px; } .landing-footer__inner { grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; padding-top: 2rem; } .landing-footer__brand { grid-column: 1 / -1; } .landing-footer__bottom { flex-wrap: wrap; font-size: .7rem; } }
         @media (prefers-reduced-motion: reduce) { .landing-login, .landing-register, .landing-nav a, .landing-footer a { transition: none; } }
       `}</style>
     </div>
