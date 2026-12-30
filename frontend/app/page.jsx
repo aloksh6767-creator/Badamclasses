@@ -896,7 +896,11 @@ export default function HomePage() {
       </section>
 
       <section className="landing-exam-pathways animate-reveal" aria-labelledby="landing-exam-title">
-        <div className="landing-center-heading"><span>YOUR NEXT STEP</span><h2 id="landing-exam-title">Explore Courses by Exam</h2></div>
+        <div className="landing-center-heading">
+          <span className="landing-exam-eyebrow"><span aria-hidden="true">▱</span> Your Next Step</span>
+          <h2 id="landing-exam-title">Explore Courses by <em>Exam</em></h2>
+          <p>Choose your target exam and start your preparation with expert guidance, structured courses and mock tests.</p>
+        </div>
         <div className="landing-exam-grid">
           {[
             { title: "SSC Exams", detail: "CGL, CHSL, CPO, MTS & More", icon: "✦", tone: "gold" },
