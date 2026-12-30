@@ -22,10 +22,10 @@ const menuItems = [
 const primaryMenuItems = [
   { label: "Home", href: "/", Icon: House },
   { label: "Courses", href: "/courses", Icon: BookOpen },
-  { label: "Test Series", href: "/mock-tests", Icon: ChartNoAxesColumnIncreasing },
-  { label: "Success Stories", href: "/#success-stories", Icon: ChartNoAxesColumnIncreasing },
+  { label: "Mock Tests", href: "/mock-tests", Icon: ChartNoAxesColumnIncreasing },
+  { label: "Current Affairs", href: "/current-affairs", Icon: Newspaper },
   { label: "Study Material", href: "/class-pdfs", Icon: LibraryBig },
-  { label: "Free Resources", href: "/current-affairs", Icon: Newspaper }
+  { label: "Success Stories", href: "/#success-stories", Icon: ChartNoAxesColumnIncreasing }
 ];
 
 const AVATAR_KEY = "bsc_avatar";
