@@ -253,7 +253,9 @@ export const features = [
   { icon: "daily", title: "Daily Practice Questions", text: "Practice every day with topic-wise assignments." },
   { icon: "pdf", title: "PDF Notes & Study Material", text: "Download concise notes and exam resources." },
   { icon: "doubt", title: "Doubt Solving Support", text: "Get quick help from mentors and support teams." },
-  { icon: "analytics", title: "Performance Analytics", text: "Track progress and improve with smart insights." }
+  { icon: "analytics", title: "Performance Analytics", text: "Track progress and improve with smart insights." },
+  { icon: "daily", title: "Previous Year Questions", text: "Practice questions from past exam papers." },
+  { icon: "doubt", title: "Detailed Solutions", text: "Understand the reasoning behind each answer." }
 ];
 
 export const exams = [
