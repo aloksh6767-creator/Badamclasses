@@ -111,7 +111,7 @@ export default function StudentAppChrome({ children }) {
             <button type="button" onClick={handleLogout}><LogOut size={17} /><span>Log out</span></button>
           </div>
         </header>
-        <main className="student-content">{children}</main>
+        <main id="main-content" className="student-content">{children}</main>
         <nav className="student-bottom-nav" aria-label="Quick student navigation">
           <Link href="/dashboard"><LayoutDashboard size={18} /><span>Home</span></Link>
           <Link href="/dashboard?view=my-batches"><BookOpen size={18} /><span>Courses</span></Link>
