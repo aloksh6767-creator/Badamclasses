@@ -1111,22 +1111,31 @@ export default function HomePage() {
             { src: "/success-stories/rahul-gurjar-up-police-si-2025-clean.jpg", name: "Rahul Gurjar", exam: "UP Police SI 2025" },
             { src: "/success-stories/shruti-rajawat-rpf-constable.webp", name: "Shruti Rajawat", exam: "RPF Constable" }
           ];
-          const pageCount = students.length;
-          const page = Math.min(activeSelectionSlide, pageCount - 1);
-          const visibleStudents = [students[page]];
+          const page = ((activeSelectionSlide % students.length) + students.length) % students.length;
+          const previous = students[(page - 1 + students.length) % students.length];
+          const current = students[page];
+          const next = students[(page + 1) % students.length];
+          const go = (offset) => setActiveSelectionSlide((index) => (index + offset + students.length) % students.length);
           return (
             <>
-              <div className="landing-batch-carousel-controls landing-selection-carousel-controls" role="group" aria-label="Student selection carousel controls">
-                <span aria-live="polite">Student {page + 1} of {students.length}</span>
-                <button type="button" aria-label="Previous student selections" disabled={pageCount < 2} onClick={() => setActiveSelectionSlide((current) => (current - 1 + pageCount) % pageCount)}>←</button>
-                <button type="button" aria-label="Next student selections" disabled={pageCount < 2} onClick={() => setActiveSelectionSlide((current) => (current + 1) % pageCount)}>→</button>
+              <div className="landing-selection-counter" aria-live="polite">Student {page + 1} of {students.length}</div>
+              <div className="landing-selection-stage" aria-roledescription="carousel" aria-label="Student selection highlights">
+                <button type="button" className="landing-selection-arrow landing-selection-arrow--left" aria-label="Previous student selection" onClick={() => go(-1)}>‹</button>
+                <button type="button" className="landing-selection-side landing-selection-side--previous" aria-label={`Show ${previous.name}'s selection`} onClick={() => go(-1)}>
+                  <img src={previous.src} alt="" loading="lazy" decoding="async" />
+                </button>
+                <article className="landing-selection-card" aria-label={`${current.name}, ${current.exam}`}>
+                  <img src={current.src} alt={`${current.name} — ${current.exam} selection`} loading="eager" decoding="async" />
+                  <div><strong>{current.name}</strong><span>Selected in {current.exam}</span></div>
+                </article>
+                <button type="button" className="landing-selection-side landing-selection-side--next" aria-label={`Show ${next.name}'s selection`} onClick={() => go(1)}>
+                  <img src={next.src} alt="" loading="lazy" decoding="async" />
+                </button>
+                <button type="button" className="landing-selection-arrow landing-selection-arrow--right" aria-label="Next student selection" onClick={() => go(1)}>›</button>
               </div>
-              <div className="landing-selections__grid" aria-live="polite">
-                {visibleStudents.map((student) => (
-                  <article className="landing-selection-card" key={student.name}>
-                    <img src={student.src} alt={`${student.name} — ${student.exam} selection`} loading="eager" decoding="async" />
-                    <div><strong>{student.name}</strong><span>{student.exam}</span></div>
-                  </article>
+              <div className="landing-selection-dots" role="group" aria-label="Choose student selection">
+                {students.map((student, index) => (
+                  <button key={student.name} type="button" aria-label={`Show student ${index + 1}: ${student.name}`} aria-current={page === index ? "true" : undefined} onClick={() => setActiveSelectionSlide(index)} />
                 ))}
               </div>
             </>
