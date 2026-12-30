@@ -843,7 +843,7 @@
 .homepage-main section[aria-label="BadamTestRanker mock test promotion"],
 .homepage-main nav[aria-label="Homepage quick tabs"],
 .homepage-main #course-finder,
-.homepage-main #batches,
+.homepage-main 
 .homepage-main #live-classes,
 .homepage-main #mock-tests,
 .homepage-main #current-affairs,
@@ -873,4 +873,21 @@
  .homepage-main .landing-free-art { min-height:80px; border-right:0; border-bottom:1px solid #d8dfeb; }
  .homepage-main .landing-free-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .homepage-main .landing-free-links a { min-height:5.4rem; }
+}
+
+
+/* Featured real batches in the public landing flow. */
+.homepage-main .landing-batches {
+  width:100vw;
+  margin:0 calc((100% - 100vw)/2) !important;
+  padding:2rem max(3vw,calc((100vw - 1280px)/2)) 2.25rem;
+  background:linear-gradient(115deg,#06152e,#071a39 56%,#06152e);
+}
+.homepage-main .landing-batches > div:first-child { margin-bottom:1.2rem; }
+.homepage-main .landing-batches h2 { color:#f8fafc; font-size:clamp(1.55rem,2.7vw,2rem); }
+.homepage-main .landing-batches article { border-radius:1.2rem; }
+.homepage-main .landing-batches article h3 { font-size:1rem; }
+@media (max-width:767px) {
+  .homepage-main .landing-batches { padding:1.6rem 1rem; }
+  .homepage-main .landing-batches > div:first-child { gap:.8rem; }
 }

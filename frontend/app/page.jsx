@@ -913,6 +913,140 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section id="batches" className="landing-batches animate-reveal">
+        <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">🔥 Featured <span className="text-amber-300">Batches</span></h2>
+            <p className="mt-2 text-sm text-slate-300 sm:text-base">Choose your target batch and start preparation with BadamClasses</p>
+            <span className="mt-3 block h-1 w-40 rounded-full bg-gradient-to-r from-amber-300 to-transparent" />
+          </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-slate-200 sm:text-sm" aria-label="Batch features">
+            <span>🔴 Live + Recorded Classes</span><span className="hidden h-7 border-l border-white/20 sm:block" />
+            <span>📕 PDF Study Material</span><span className="hidden h-7 border-l border-white/20 sm:block" />
+            <span>📝 Topic-wise Tests &amp; PYQs</span><span className="hidden h-7 border-l border-white/20 sm:block" />
+            <span>📊 Exam-Oriented Preparation</span>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 xl:gap-7">
+          {homepageFeaturedBatches.map((batch, idx) => {
+            const batchType = String(batch.type || "").toLowerCase();
+            const isLiveNow = canRenderLiveBadges && isBatchLiveNow(batch, sliderConfig);
+            const hasLiveClasses = Boolean(batch.liveClassEnabled) || batchType === "live";
+            const currentPrice = batch.offerPrice ? Number(batch.offerPrice) : batch.priceValue;
+            const hasOffer = currentPrice < batch.priceValue;
+            const discount = Number(batch.discountPercent) || (hasOffer ? Math.round((1 - currentPrice / batch.priceValue) * 100) : 0);
+
+            return (
+            <article key={batch.id} className="card-anim card-tilt group overflow-hidden rounded-[28px] border border-amber-300/20 bg-[linear-gradient(155deg,rgba(10,23,43,0.98),rgba(5,14,29,0.99))] shadow-[0_22px_50px_rgba(2,6,23,0.35)] transition hover:-translate-y-1 hover:border-amber-300/55 hover:shadow-[0_24px_60px_rgba(251,191,36,0.12)]">
+              <div className="relative aspect-[2132/738] overflow-hidden bg-[#081127]">
+                <img
+                  src={batch.image || resolveCourseImage(batch)}
+                  alt={batch.title}
+                  width="1024"
+                  height="1536"
+                  loading={idx < 4 ? "eager" : "lazy"}
+                  fetchPriority={idx < 4 ? "high" : "auto"}
+                  decoding="async"
+                  onError={(e) => {
+                    const image = e.currentTarget;
+                    const fallbackImages = [getCourseFallbackImage(batch), HOMEPAGE_BANNER_FALLBACKS.newBatch];
+                    const currentPath = image.currentSrc || image.src;
+                    const currentFallbackIndex = Number(image.dataset.fallbackIndex || -1);
+                    const nextFallbackIndex = fallbackImages.findIndex((fallback, index) =>
+                      index > currentFallbackIndex && new URL(fallback, window.location.origin).href !== currentPath
+                    );
+
+                    if (nextFallbackIndex === -1) {
+                      image.onerror = null;
+                      return;
+                    }
+
+                    image.dataset.fallbackIndex = String(nextFallbackIndex);
+                    image.src = fallbackImages[nextFallbackIndex];
+                  }}
+                  className="!absolute !inset-0 !h-full w-full object-cover"
+                />
+                {isLiveNow ? (
+                  <span className="live-badge !bg-emerald-500" aria-label="Live class is in progress">LIVE NOW</span>
+                ) : hasLiveClasses ? (
+                  <span className="live-badge !bg-red-500" aria-label="Live classes included with this batch">LIVE CLASS</span>
+                ) : batchType === "recorded" ? (
+                  <span className="absolute left-3 top-3 rounded-full bg-cyan-500 px-3 py-1 text-xs font-semibold text-white shadow-[0_0_14px_rgba(6,182,212,0.45)]">
+                    RECORDED
+                  </span>
+                ) : null}
+                {batch.discountPercent ? (
+                  <span className="absolute right-3 top-3 rounded-full bg-orange-500 px-3 py-1 text-xs font-semibold text-white">
+                    {batch.offerLabel || `${batch.discountPercent}% OFF`}
+                  </span>
+                ) : null}
+                <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
+                  <span className="rounded-full border border-white/15 bg-black/55 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur">
+                    {batch.category}
+                  </span>
+                  <span className="rounded-full border border-cyan-300/35 bg-slate-950/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-100 backdrop-blur">
+                    {batch.type}
+                  </span>
+                </div>
+                <span className="card-sheen" />
+              </div>
+              <div className="p-5 sm:p-6">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="font-display text-xl leading-tight text-white">{batch.title}</h3>
+                    <p className="mt-1 truncate text-sm text-slate-300">{batch.instructor}</p>
+                  </div>
+                  <div className="rounded-2xl border border-slate-400/25 bg-white/[0.05] px-3 py-2 text-right">
+                    <p className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Duration</p>
+                    <p className="mt-1 text-sm font-semibold text-white">{batch.duration}</p>
+                  </div>
+                </div>
+                <div className="mt-4 grid grid-cols-2 gap-3">
+                  <div className="rounded-2xl border border-white/10 bg-[#081127]/80 px-3 py-3">
+                    <p className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Course start</p>
+                    <p className="mt-1 text-sm font-semibold text-white">{formatBatchStartDate(batch.startDate)}</p>
+                  </div>
+                  <div className="rounded-2xl border border-white/10 bg-[#081127]/80 px-3 py-3">
+                    <p className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Batch time</p>
+                    <p className="mt-1 text-sm font-semibold text-white">{batch.batchTime || "Flexible"}</p>
+                  </div>
+                </div>
+                {isLiveNow ? (
+                  <p className="mt-3 rounded-2xl border border-emerald-300/20 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-200">
+                    Live ends in {getLiveCountdown(batch, sliderConfig)?.label || "—"}
+                  </p>
+                ) : null}
+                <div className="mt-4 flex items-end justify-between gap-3">
+                  <div>
+                    <div className="flex flex-wrap items-baseline gap-x-2">
+                    <p className="text-2xl font-extrabold text-amber-300">
+                      <span className="inr-sign">{String.fromCharCode(0x20B9)}</span>
+                      {currentPrice.toLocaleString("en-IN")}
+                    </p>
+                    {hasOffer ? (
+                      <p className="text-sm text-slate-400 line-through">
+                        <span className="inr-sign">{String.fromCharCode(0x20B9)}</span>
+                        {batch.priceValue.toLocaleString("en-IN")}
+                      </p>
+                    ) : null}
+                    {discount > 0 ? <span className="rounded-full bg-red-600 px-2.5 py-1 text-[11px] font-bold text-white shadow-[0_0_16px_rgba(239,68,68,.28)]">{discount}% OFF</span> : null}
+                    </div>
+                    <p className="mt-1 text-sm text-slate-300">Premium guided preparation</p>
+                  </div>
+                  <Link href={`/courses/${encodeURIComponent(batch.id)}`} className="rounded-full border border-slate-300/40 px-4 py-2.5 text-center text-xs font-bold text-slate-100 transition hover:border-amber-300 hover:bg-white/5">
+                    View<br />Details
+                  </Link>
+                </div>
+                <Link href={`/checkout?course=${encodeURIComponent(batch.title)}`} className="btn-anim mt-4 flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-yellow-300 via-amber-400 to-orange-500 px-4 py-3 text-center text-sm font-extrabold text-slate-950 shadow-[0_8px_24px_rgba(245,158,11,.2)] transition hover:brightness-110">
+                  Enroll Now <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-slate-950 text-lg leading-none text-amber-300">→</span>
+                </Link>
+              </div>
+            </article>
+            );
+          })}
+        </div>
+      </section>
+
       <section className="landing-features animate-reveal stagger-2 mb-14">
         <div className="landing-center-heading"><span>LEARN • PRACTICE • GROW</span><h2>Everything You Need for Complete Preparation</h2></div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -1369,139 +1503,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="batches" className="animate-reveal stagger-2 mb-14">
-        <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">🔥 Featured <span className="text-amber-300">Batches</span></h2>
-            <p className="mt-2 text-sm text-slate-300 sm:text-base">Choose your target batch and start preparation with BadamClasses</p>
-            <span className="mt-3 block h-1 w-40 rounded-full bg-gradient-to-r from-amber-300 to-transparent" />
-          </div>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-slate-200 sm:text-sm" aria-label="Batch features">
-            <span>🔴 Live + Recorded Classes</span><span className="hidden h-7 border-l border-white/20 sm:block" />
-            <span>📕 PDF Study Material</span><span className="hidden h-7 border-l border-white/20 sm:block" />
-            <span>📝 Topic-wise Tests &amp; PYQs</span><span className="hidden h-7 border-l border-white/20 sm:block" />
-            <span>📊 Exam-Oriented Preparation</span>
-          </div>
-        </div>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 xl:gap-7">
-          {homepageFeaturedBatches.map((batch, idx) => {
-            const batchType = String(batch.type || "").toLowerCase();
-            const isLiveNow = canRenderLiveBadges && isBatchLiveNow(batch, sliderConfig);
-            const hasLiveClasses = Boolean(batch.liveClassEnabled) || batchType === "live";
-            const currentPrice = batch.offerPrice ? Number(batch.offerPrice) : batch.priceValue;
-            const hasOffer = currentPrice < batch.priceValue;
-            const discount = Number(batch.discountPercent) || (hasOffer ? Math.round((1 - currentPrice / batch.priceValue) * 100) : 0);
-
-            return (
-            <article key={batch.id} className="card-anim card-tilt group overflow-hidden rounded-[28px] border border-amber-300/20 bg-[linear-gradient(155deg,rgba(10,23,43,0.98),rgba(5,14,29,0.99))] shadow-[0_22px_50px_rgba(2,6,23,0.35)] transition hover:-translate-y-1 hover:border-amber-300/55 hover:shadow-[0_24px_60px_rgba(251,191,36,0.12)]">
-              <div className="relative aspect-[2132/738] overflow-hidden bg-[#081127]">
-                <img
-                  src={batch.image || resolveCourseImage(batch)}
-                  alt={batch.title}
-                  width="1024"
-                  height="1536"
-                  loading={idx < 4 ? "eager" : "lazy"}
-                  fetchPriority={idx < 4 ? "high" : "auto"}
-                  decoding="async"
-                  onError={(e) => {
-                    const image = e.currentTarget;
-                    const fallbackImages = [getCourseFallbackImage(batch), HOMEPAGE_BANNER_FALLBACKS.newBatch];
-                    const currentPath = image.currentSrc || image.src;
-                    const currentFallbackIndex = Number(image.dataset.fallbackIndex || -1);
-                    const nextFallbackIndex = fallbackImages.findIndex((fallback, index) =>
-                      index > currentFallbackIndex && new URL(fallback, window.location.origin).href !== currentPath
-                    );
-
-                    if (nextFallbackIndex === -1) {
-                      image.onerror = null;
-                      return;
-                    }
-
-                    image.dataset.fallbackIndex = String(nextFallbackIndex);
-                    image.src = fallbackImages[nextFallbackIndex];
-                  }}
-                  className="!absolute !inset-0 !h-full w-full object-cover"
-                />
-                {isLiveNow ? (
-                  <span className="live-badge !bg-emerald-500" aria-label="Live class is in progress">LIVE NOW</span>
-                ) : hasLiveClasses ? (
-                  <span className="live-badge !bg-red-500" aria-label="Live classes included with this batch">LIVE CLASS</span>
-                ) : batchType === "recorded" ? (
-                  <span className="absolute left-3 top-3 rounded-full bg-cyan-500 px-3 py-1 text-xs font-semibold text-white shadow-[0_0_14px_rgba(6,182,212,0.45)]">
-                    RECORDED
-                  </span>
-                ) : null}
-                {batch.discountPercent ? (
-                  <span className="absolute right-3 top-3 rounded-full bg-orange-500 px-3 py-1 text-xs font-semibold text-white">
-                    {batch.offerLabel || `${batch.discountPercent}% OFF`}
-                  </span>
-                ) : null}
-                <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
-                  <span className="rounded-full border border-white/15 bg-black/55 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur">
-                    {batch.category}
-                  </span>
-                  <span className="rounded-full border border-cyan-300/35 bg-slate-950/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-100 backdrop-blur">
-                    {batch.type}
-                  </span>
-                </div>
-                <span className="card-sheen" />
-              </div>
-              <div className="p-5 sm:p-6">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <h3 className="font-display text-xl leading-tight text-white">{batch.title}</h3>
-                    <p className="mt-1 truncate text-sm text-slate-300">{batch.instructor}</p>
-                  </div>
-                  <div className="rounded-2xl border border-slate-400/25 bg-white/[0.05] px-3 py-2 text-right">
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Duration</p>
-                    <p className="mt-1 text-sm font-semibold text-white">{batch.duration}</p>
-                  </div>
-                </div>
-                <div className="mt-4 grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl border border-white/10 bg-[#081127]/80 px-3 py-3">
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Course start</p>
-                    <p className="mt-1 text-sm font-semibold text-white">{formatBatchStartDate(batch.startDate)}</p>
-                  </div>
-                  <div className="rounded-2xl border border-white/10 bg-[#081127]/80 px-3 py-3">
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Batch time</p>
-                    <p className="mt-1 text-sm font-semibold text-white">{batch.batchTime || "Flexible"}</p>
-                  </div>
-                </div>
-                {isLiveNow ? (
-                  <p className="mt-3 rounded-2xl border border-emerald-300/20 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-200">
-                    Live ends in {getLiveCountdown(batch, sliderConfig)?.label || "—"}
-                  </p>
-                ) : null}
-                <div className="mt-4 flex items-end justify-between gap-3">
-                  <div>
-                    <div className="flex flex-wrap items-baseline gap-x-2">
-                    <p className="text-2xl font-extrabold text-amber-300">
-                      <span className="inr-sign">{String.fromCharCode(0x20B9)}</span>
-                      {currentPrice.toLocaleString("en-IN")}
-                    </p>
-                    {hasOffer ? (
-                      <p className="text-sm text-slate-400 line-through">
-                        <span className="inr-sign">{String.fromCharCode(0x20B9)}</span>
-                        {batch.priceValue.toLocaleString("en-IN")}
-                      </p>
-                    ) : null}
-                    {discount > 0 ? <span className="rounded-full bg-red-600 px-2.5 py-1 text-[11px] font-bold text-white shadow-[0_0_16px_rgba(239,68,68,.28)]">{discount}% OFF</span> : null}
-                    </div>
-                    <p className="mt-1 text-sm text-slate-300">Premium guided preparation</p>
-                  </div>
-                  <Link href={`/courses/${encodeURIComponent(batch.id)}`} className="rounded-full border border-slate-300/40 px-4 py-2.5 text-center text-xs font-bold text-slate-100 transition hover:border-amber-300 hover:bg-white/5">
-                    View<br />Details
-                  </Link>
-                </div>
-                <Link href={`/checkout?course=${encodeURIComponent(batch.title)}`} className="btn-anim mt-4 flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-yellow-300 via-amber-400 to-orange-500 px-4 py-3 text-center text-sm font-extrabold text-slate-950 shadow-[0_8px_24px_rgba(245,158,11,.2)] transition hover:brightness-110">
-                  Enroll Now <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-slate-950 text-lg leading-none text-amber-300">→</span>
-                </Link>
-              </div>
-            </article>
-            );
-          })}
-        </div>
-      </section>
+      
 
       <section id="live-classes" className="animate-reveal stagger-2 mb-14 rounded-3xl border border-emerald-300/20 bg-[linear-gradient(135deg,rgba(6,78,59,0.26),rgba(13,26,58,0.82))] p-5 md:p-6">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
