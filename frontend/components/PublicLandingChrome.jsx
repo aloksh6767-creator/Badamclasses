@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { getToken, getUser } from "@/lib/auth";
 
 const links = [
   { label: "Home", href: "/" },
@@ -13,6 +15,12 @@ const links = [
 ];
 
 export default function PublicLandingChrome({ children }) {
+  const [hasSession, setHasSession] = useState(false);
+
+  useEffect(() => {
+    setHasSession(Boolean(getToken() && getUser()));
+  }, []);
+
   return (
     <div className="public-landing">
       <header className="landing-header">
@@ -25,15 +33,19 @@ export default function PublicLandingChrome({ children }) {
             {links.map((item) => <Link key={item.label} href={item.href}>{item.label}</Link>)}
           </nav>
           <div className="landing-actions">
-            <Link className="landing-login" href="/login">Login</Link>
-            <Link className="landing-register" href="/register">Register</Link>
+            {hasSession ? <Link className="landing-register" href="/dashboard">Continue to Dashboard</Link> : <>
+              <Link className="landing-login" href="/login">Login</Link>
+              <Link className="landing-register" href="/register">Register</Link>
+            </>}
           </div>
           <details className="landing-mobile-menu">
             <summary aria-label="Open navigation menu"><span></span><span></span><span></span></summary>
             <nav aria-label="Mobile public navigation">
               {links.map((item) => <Link key={item.label} href={item.href}>{item.label}</Link>)}
-              <Link href="/login">Login</Link>
-              <Link href="/register">Register</Link>
+              {hasSession ? <Link href="/dashboard">Continue to Dashboard</Link> : <>
+                <Link href="/login">Login</Link>
+                <Link href="/register">Register</Link>
+              </>}
             </nav>
           </details>
         </div>
