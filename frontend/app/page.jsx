@@ -14,7 +14,7 @@ import { siteContact } from "@/lib/siteContact";
 import TestimonialsCarousel from "@/components/TestimonialsCarousel";
 import CurrentAffairsSection from "@/components/CurrentAffairsSection";
 import { batches, exams, faqs, features } from "@/lib/fixtures";
-import { getToken } from "@/lib/auth";
+import { clearExpiredAuth, getDefaultRouteForUser, getToken, getUser } from "@/lib/auth";
 import { apiFetch } from "@/lib/api";
 import { getPublicApiUrl } from "@/lib/apiConfig";
 import { isCurrentBatch } from "@/lib/batchCatalog";
@@ -495,9 +495,31 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    // The homepage stays a marketing surface for signed-in and signed-out visitors.
-    // Personal learning activity is shown only inside the authenticated dashboard.
-    setUserName("");
+    // Keep the public landing page for visitors only. Signed-in users should
+    // enter their role-specific app immediately when they visit the root URL.
+    let active = true;
+    const token = getToken();
+    const storedUser = getUser();
+    if (!token || !storedUser) {
+      setUserName("");
+      return undefined;
+    }
+
+    const routeAuthenticatedUser = async () => {
+      try {
+        const response = await apiFetch("/auth/me");
+        const user = response?.user || storedUser;
+        if (active) window.location.replace(getDefaultRouteForUser(user));
+      } catch {
+        if (active) {
+          clearExpiredAuth();
+          setUserName("");
+        }
+      }
+    };
+
+    routeAuthenticatedUser();
+    return () => { active = false; };
   }, []);
 
   useEffect(() => {
