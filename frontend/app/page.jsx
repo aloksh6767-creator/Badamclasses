@@ -845,20 +845,13 @@ export default function HomePage() {
         </div>
       ) : null}
 
-      {publishedNotice?.title || publishedNotice?.message || notice?.title || notice?.message ? (
-        <div className="animate-reveal mb-4 rounded-2xl border border-orange-300/40 bg-orange-500/10 px-5 py-3 text-sm text-orange-100">
-          <p className="font-semibold">{publishedNotice?.title || notice?.title}</p>
-          <p className="text-xs text-orange-100/80">{publishedNotice?.message || notice?.message}</p>
-        </div>
-      ) : null}
-
       <section className="bsc-premium-hero animate-reveal mb-12" aria-labelledby="bsc-home-title">
         <div className="bsc-premium-hero__copy">
           <p className="bsc-premium-hero__trust"><span aria-hidden="true">✦</span> India&apos;s Trusted Platform for Government Exams</p>
-          <h1 id="bsc-home-title">{publishedBanner?.title || <>Your Complete Platform for<br /><span>Government Exam</span><br />Preparation</>}</h1>
-          <p className="bsc-premium-hero__description">{publishedBanner?.subtitle || "Expert guidance, live and recorded classes, PYQs, mock tests and quality study material for SSC, Railway, Banking, Teaching and other competitive exams."}</p>
+          <h1 id="bsc-home-title">Your Complete Platform for<br /><span>Government Exam</span><br />Preparation</h1>
+          <p className="bsc-premium-hero__description">Expert guidance, live &amp; recorded classes, PYQs, mock tests and quality study material for SSC, Railway, Banking, Teaching and other competitive exams.</p>
           <div className="bsc-premium-hero__actions">
-            <Link href={publishedBanner?.ctaHref || "/courses"} className="bsc-premium-hero__primary">{publishedBanner?.ctaLabel || "Explore Courses"} <ArrowRight size={18} aria-hidden="true" /></Link>
+            <Link href="/courses" className="bsc-premium-hero__primary">Explore Courses <ArrowRight size={18} aria-hidden="true" /></Link>
             <Link href="/mock-tests/free-practice" className="bsc-premium-hero__secondary"><CalendarCheck size={18} aria-hidden="true" /> Start Free Mock Test</Link>
           </div>
           <div className="bsc-premium-hero__features" aria-label="Learning features">
@@ -930,6 +923,17 @@ export default function HomePage() {
               <p className="mt-1 text-sm text-slate-300">{feature.text}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="landing-free-preview" aria-labelledby="landing-free-title">
+        <div className="landing-free-art" aria-hidden="true"><span className="landing-free-book">▤</span><span className="landing-free-screen">▶</span><span className="landing-free-plant">✦</span></div>
+        <div className="landing-free-copy"><span className="landing-free-badge">✦ Free Learning</span><h2 id="landing-free-title">Access Free Resources<br />to Boost Your Preparation</h2><p>Start learning today with free mock tests, current affairs and study materials.</p></div>
+        <div className="landing-free-links">
+          <Link href="/mock-tests/free-practice"><span>▣</span><strong>Free<br />Mock Tests</strong><small>→</small></Link>
+          <Link href="/batches?mode=live"><span>▻</span><strong>Free<br />Classes</strong><small>→</small></Link>
+          <Link href="/current-affairs"><span>◷</span><strong>Current<br />Affairs</strong><small>→</small></Link>
+          <Link href="/class-pdfs"><span>▤</span><strong>Study<br />Resources</strong><small>→</small></Link>
         </div>
       </section>
 
@@ -1558,7 +1562,7 @@ export default function HomePage() {
 
       <CurrentAffairsSection />
 
-      <section className="animate-reveal mb-14 rounded-2xl border border-white/10 bg-[#0d1a3a]/70 p-5">
+      <section id="homepage-faq" className="animate-reveal mb-14 rounded-2xl border border-white/10 bg-[#0d1a3a]/70 p-5">
         <h2 className="mb-5 font-display text-3xl font-semibold">FAQ</h2>
         <div className="space-y-3">
           {faqs.map((item) => (

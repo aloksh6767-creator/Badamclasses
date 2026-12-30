@@ -761,3 +761,116 @@
   .homepage-main .landing-features > .grid > div h3 { font-size: .73rem; }
   .homepage-main .landing-features > .grid > div p { font-size: .62rem; }
 }
+
+
+/* Reference-matched public landing page composition and section order. */
+.homepage-main { padding-top: 0 !important; padding-bottom: 0; }
+.homepage-main .bsc-premium-hero {
+  width: 100vw;
+  margin-left: calc((100% - 100vw) / 2);
+  grid-template-columns: minmax(0,.95fr) minmax(320px,1.05fr);
+  min-height: 405px;
+  margin-bottom: 0;
+  padding: 1.2rem max(4vw,calc((100vw - 1280px)/2)) 3.7rem;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse at 76% 48%,rgba(22,75,151,.32),transparent 34%),linear-gradient(115deg,#06152e,#071a39 60%,#06152e);
+}
+.homepage-main .bsc-premium-hero h1 { max-width: 16ch; font-size: clamp(2.35rem,4vw,3.5rem); }
+.homepage-main .bsc-premium-hero__description { max-width: 36rem; font-size: clamp(.95rem,1.2vw,1.08rem); line-height:1.62; }
+.homepage-main .bsc-premium-hero__visual { min-height: 340px; }
+.homepage-main .bsc-premium-hero__student { max-height: 390px; }
+.homepage-main .landing-trust-strip { margin: -2.7rem auto 0; width: min(94%,1280px); }
+.homepage-main .landing-exam-pathways {
+  width:100vw;
+  margin:0 calc((100% - 100vw)/2);
+  padding:2rem max(3vw,calc((100vw - 1280px)/2)) 1.7rem;
+  background:#fff;
+}
+.homepage-main .landing-exam-pathways .landing-center-heading { margin-bottom:1.1rem; }
+.homepage-main .landing-exam-pathways .landing-center-heading h2 { font-size:clamp(1.55rem,2.7vw,2rem); }
+.homepage-main .landing-exam-grid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:.8rem; }
+.homepage-main .landing-exam-card { min-height:7.6rem; }
+.homepage-main .landing-features {
+  width:100vw;
+  margin:0 calc((100% - 100vw)/2) !important;
+  padding:1.7rem max(3vw,calc((100vw - 1280px)/2)) 2rem;
+  border:0;
+  border-radius:0;
+  background:linear-gradient(115deg,#06152e,#071a39 56%,#06152e);
+}
+.homepage-main .landing-features .landing-center-heading h2 { color:#fff; }
+.homepage-main .landing-features > .grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:.45rem 1rem; }
+.homepage-main .landing-features > .grid > div { display:flex; align-items:center; gap:.7rem; min-height:4.7rem; border:0; background:transparent; padding:.45rem; }
+.homepage-main .landing-features > .grid > div > div:first-child { flex:0 0 auto; color:#ffb719; }
+.homepage-main .landing-features > .grid > div h3 { margin-top:0; color:#f8fafc; font-size:.9rem; font-weight:800; }
+.homepage-main .landing-features > .grid > div p { margin-top:.15rem; color:#c3d0e2; font-size:.72rem; line-height:1.45; }
+.homepage-main .landing-free-preview {
+  display:grid;
+  width:100vw;
+  grid-template-columns:minmax(150px,.75fr) minmax(210px,1fr) minmax(380px,1.65fr);
+  align-items:center;
+  gap:1.35rem;
+  margin:0 calc((100% - 100vw)/2) 1.6rem;
+  padding:1.3rem max(3vw,calc((100vw - 1280px)/2));
+  background:#f8f9fc;
+  color:#0b1936;
+}
+.homepage-main .landing-free-art { position:relative; display:grid; min-height:115px; place-items:center; overflow:hidden; border-right:1px solid #d8dfeb; background:radial-gradient(ellipse at center,#dbeaff 0%,#eff5fc 49%,transparent 70%); }
+.landing-free-book { display:grid; width:100px; height:70px; place-items:center; border:4px solid #2454a0; border-radius:10px; background:linear-gradient(145deg,#eff6ff,#bfd8ff); color:#eb9f00; font-size:2.7rem; box-shadow:0 12px 18px rgba(13,40,80,.15); }
+.landing-free-screen { position:absolute; left:calc(50% - 15px); top:30px; display:grid; width:30px; height:30px; place-items:center; border-radius:50%; background:#fff; color:#e8a400; }
+.landing-free-plant { position:absolute; left:12%; bottom:10px; display:grid; width:34px; height:42px; place-items:center; border-radius:50% 50% 38% 38%; background:#d6f0dd; color:#26885e; font-size:1.4rem; }
+.landing-free-copy { min-width:0; }
+.landing-free-badge { display:inline-flex; border-radius:999px; background:#ffedb8; padding:.22rem .55rem; color:#805800; font-size:.7rem; font-weight:800; }
+.landing-free-copy h2 { margin:.45rem 0 .35rem; color:#0b1936; font-family:"Sora","Plus Jakarta Sans",sans-serif; font-size:clamp(1.15rem,1.7vw,1.45rem); font-weight:850; line-height:1.15; }
+.landing-free-copy p { color:#52617b; font-size:.75rem; line-height:1.5; }
+.homepage-main .landing-free-links { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem; }
+.homepage-main .landing-free-links a { display:grid; min-height:6.1rem; justify-items:center; align-content:center; gap:.3rem; border:1px solid #edf0f5; border-radius:.85rem; background:#fff; color:#122448; text-align:center; text-decoration:none; box-shadow:0 8px 20px rgba(11,30,65,.05); }
+.homepage-main .landing-free-links a > span { color:#d99700; font-size:1.35rem; }
+.homepage-main .landing-free-links strong { font-size:.74rem; line-height:1.2; }
+.homepage-main .landing-free-links small { color:#d99700; font-size:1rem; }
+.homepage-main .landing-success-stories { width:100%; margin:0 auto 1.3rem; padding:0; color:#0b1936; }
+.homepage-main .landing-success-stories > * { color:#0b1936; }
+.homepage-main .landing-final-cta { margin:0 0 1rem; }
+.homepage-main .homepage-brand-switch,
+.homepage-main .homepage-coverflow-shell,
+.homepage-main .homepage-category-nav,
+.homepage-main .app-home-overview,
+.homepage-main section[aria-label="Your learning progress"],
+.homepage-main section[aria-labelledby="continue-learning-heading"],
+.homepage-main section[aria-label="Free resources and watch history"],
+.homepage-main section[aria-label="BadamClasses teaching team"],
+.homepage-main section[aria-label="BadamTestRanker mock test promotion"],
+.homepage-main nav[aria-label="Homepage quick tabs"],
+.homepage-main #course-finder,
+.homepage-main #batches,
+.homepage-main #live-classes,
+.homepage-main #mock-tests,
+.homepage-main #current-affairs,
+.homepage-main #homepage-faq,
+.homepage-main .homepage-app-promo,
+.homepage-main .homepage-certificate,
+.homepage-main #contact { display:none !important; }
+@media (max-width:1023px) {
+ .homepage-main .landing-exam-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .homepage-main .landing-free-preview { grid-template-columns:minmax(140px,.7fr) minmax(180px,1fr); }
+ .homepage-main .landing-free-links { grid-column:1/-1; }
+}
+@media (max-width:767px) {
+ .homepage-main .bsc-premium-hero { grid-template-columns:1fr; min-height:0; padding:1.1rem 1rem 3.2rem; }
+ .homepage-main .bsc-premium-hero__visual { min-height:245px; max-height:280px; }
+ .homepage-main .bsc-premium-hero__student { max-height:290px; }
+ .homepage-main .landing-trust-strip { margin-top:-2.1rem; }
+ .homepage-main .landing-exam-pathways { padding:1.5rem 1rem; }
+ .homepage-main .landing-exam-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+ .homepage-main .landing-exam-card { min-height:7rem; }
+ .homepage-main .landing-features { padding:1.4rem 1rem; }
+ .homepage-main .landing-features > .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.2rem .45rem; }
+ .homepage-main .landing-features > .grid > div { min-height:4.3rem; gap:.45rem; padding:.35rem .15rem; }
+ .homepage-main .landing-features > .grid > div h3 { font-size:.72rem; }
+ .homepage-main .landing-features > .grid > div p { font-size:.61rem; }
+ .homepage-main .landing-free-preview { grid-template-columns:1fr; gap:.8rem; padding:1.1rem 1rem; text-align:center; }
+ .homepage-main .landing-free-art { min-height:80px; border-right:0; border-bottom:1px solid #d8dfeb; }
+ .homepage-main .landing-free-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .homepage-main .landing-free-links a { min-height:5.4rem; }
+}
