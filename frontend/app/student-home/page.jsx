@@ -853,28 +853,22 @@ export default function HomePage() {
         </div>
       ) : null}
 
-      <nav aria-label="Main student navigation" className="relative z-10 mb-8 w-full rounded-[24px] border border-blue-400/30 bg-[#061638] p-2 shadow-[0_14px_34px_rgba(2,8,30,.35)]">
-        <div className="grid grid-cols-3 gap-1 sm:grid-cols-6 sm:gap-2">
-          <Link href="/student-home" aria-current="page" className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-2 text-xs font-bold text-white shadow-[0_8px_22px_rgba(37,99,235,.35)] transition hover:brightness-110 sm:min-h-[68px] sm:text-base">
-            <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 sm:h-7 sm:w-7" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-7h6v7"/></svg><span>Home</span>
-          </Link>
-          <Link href="/courses" className="flex min-h-14 items-center justify-center gap-2 rounded-full border border-blue-500/50 bg-[#07132f]/80 px-2 text-xs font-semibold text-white transition hover:border-blue-300 hover:bg-blue-500/15 sm:min-h-[68px] sm:text-base">
-            <BookOpen size={21} className="shrink-0 sm:h-7 sm:w-7" aria-hidden="true"/><span>Courses</span>
-          </Link>
-          <Link href="/mock-tests" className="flex min-h-14 items-center justify-center gap-2 rounded-full border border-blue-500/50 bg-[#07132f]/80 px-2 text-xs font-semibold text-white transition hover:border-blue-300 hover:bg-blue-500/15 sm:min-h-[68px] sm:text-base">
-            <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 sm:h-7 sm:w-7" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19V12M10 19V5M16 19V9M22 19V3"/></svg><span>Mock Tests</span>
-          </Link>
-          <Link href="/current-affairs" className="flex min-h-14 items-center justify-center gap-2 rounded-full border border-blue-500/50 bg-[#07132f]/80 px-2 text-xs font-semibold text-white transition hover:border-blue-300 hover:bg-blue-500/15 sm:min-h-[68px] sm:text-base">
-            <Newspaper size={21} className="shrink-0 sm:h-7 sm:w-7" aria-hidden="true"/><span>Current Affairs</span>
-          </Link>
-          <Link href="/class-pdfs" className="flex min-h-14 items-center justify-center gap-2 rounded-full border border-blue-500/50 bg-[#07132f]/80 px-2 text-xs font-semibold text-white transition hover:border-blue-300 hover:bg-blue-500/15 sm:min-h-[68px] sm:text-base">
-            <BookOpen size={21} className="shrink-0 sm:h-7 sm:w-7" aria-hidden="true"/><span>Study Material</span>
-          </Link>
-          <a href="#success-stories" className="flex min-h-14 items-center justify-center gap-2 rounded-full border border-blue-500/50 bg-[#07132f]/80 px-2 text-xs font-semibold text-white transition hover:border-blue-300 hover:bg-blue-500/15 sm:min-h-[68px] sm:text-base">
-            <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 sm:h-7 sm:w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4H4v3a5 5 0 0 0 5 5M17 4h3v3a5 5 0 0 1-5 5"/><path d="M7 3h10v8a5 5 0 0 1-10 0V3Z"/></svg><span>Success Stories</span>
-          </a>
-        </div>
-      </nav>
+      <header className="mb-8 flex flex-col gap-4 rounded-[28px] border border-blue-400/20 bg-[#061638]/95 p-3 shadow-[0_16px_40px_rgba(2,8,30,.32)] backdrop-blur-xl lg:flex-row lg:items-center lg:gap-5 lg:px-5">
+        <Link href="/student-home" aria-label="BadamClasses home" className="flex shrink-0 items-center gap-3 self-center lg:self-auto">
+          <img src="/new-logo.webp" alt="Badam Singh Classes" className="h-14 w-24 rounded-xl object-contain sm:h-16 sm:w-32" />
+          <span className="hidden sm:grid"><strong className="text-lg font-extrabold tracking-wide text-white">BADAM CLASSES</strong><small className="text-[10px] font-semibold uppercase tracking-[0.2em] text-blue-200/75">Student learning portal</small></span>
+        </Link>
+        <nav aria-label="Main student navigation" className="min-w-0 flex-1">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:thin] lg:justify-between lg:overflow-visible lg:pb-0">
+            <Link href="/student-home" aria-current="page" className="flex min-h-[58px] shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-5 text-sm font-bold text-white shadow-[0_8px_22px_rgba(37,99,235,.35)] transition hover:brightness-110 sm:min-h-[68px] sm:px-7 sm:text-base"><svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-7h6v7"/></svg>Home</Link>
+            <Link href="/courses" className="flex min-h-[58px] shrink-0 items-center justify-center gap-2 rounded-full border border-blue-500/55 bg-[#07132f]/90 px-5 text-sm font-semibold text-white transition hover:border-blue-300 hover:bg-blue-500/15 sm:min-h-[68px] sm:px-7 sm:text-base"><BookOpen size={25}/>Courses</Link>
+            <Link href="/mock-tests" className="flex min-h-[58px] shrink-0 items-center justify-center gap-2 rounded-full border border-blue-500/55 bg-[#07132f]/90 px-5 text-sm font-semibold text-white transition hover:border-blue-300 hover:bg-blue-500/15 sm:min-h-[68px] sm:px-7 sm:text-base"><ChartNoAxesColumnIncreasing size={25}/>Mock Tests</Link>
+            <Link href="/current-affairs" className="flex min-h-[58px] shrink-0 items-center justify-center gap-2 rounded-full border border-blue-500/55 bg-[#07132f]/90 px-5 text-sm font-semibold text-white transition hover:border-blue-300 hover:bg-blue-500/15 sm:min-h-[68px] sm:px-7 sm:text-base"><Newspaper size={25}/>Current Affairs</Link>
+            <Link href="/class-pdfs" className="flex min-h-[58px] shrink-0 items-center justify-center gap-2 rounded-full border border-blue-500/55 bg-[#07132f]/90 px-5 text-sm font-semibold text-white transition hover:border-blue-300 hover:bg-blue-500/15 sm:min-h-[68px] sm:px-7 sm:text-base"><BookOpen size={25}/>Study Material</Link>
+            <a href="#success-stories" className="flex min-h-[58px] shrink-0 items-center justify-center gap-2 rounded-full border border-blue-500/55 bg-[#07132f]/90 px-5 text-sm font-semibold text-white transition hover:border-blue-300 hover:bg-blue-500/15 sm:min-h-[68px] sm:px-7 sm:text-base"><GraduationCap size={25}/>Success Stories</a>
+          </div>
+        </nav>
+      </header>
 
       <section
         className="homepage-coverflow-shell mb-10"
