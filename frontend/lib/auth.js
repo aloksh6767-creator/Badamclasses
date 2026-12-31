@@ -57,7 +57,9 @@ export const isAdminUser = (user) => {
 };
 
 export const getDefaultRouteForUser = (user) => {
-  return isAdminUser(user) ? "/admin" : "/student-home";
+  // Keep every signed-in account on the original student-facing main website by default.
+  // Admin tools remain available explicitly at /admin and are still role-protected.
+  return "/student-home";
 };
 
 export const getSafeRedirectPath = (value, fallback = "/dashboard") => {
