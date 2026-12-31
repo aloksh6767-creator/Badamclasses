@@ -853,7 +853,7 @@ export default function HomePage() {
         </div>
       ) : null}
 
-      <nav aria-label="Main student navigation" className="sticky top-3 z-40 mb-8 rounded-full border border-blue-400/30 bg-[#061638]/95 p-2 shadow-[0_18px_42px_rgba(2,8,30,.45)] backdrop-blur-xl">
+      <nav aria-label="Main student navigation" className="relative z-10 mb-8 w-full rounded-[24px] border border-blue-400/30 bg-[#061638] p-2 shadow-[0_14px_34px_rgba(2,8,30,.35)]">
         <div className="grid grid-cols-3 gap-1 sm:grid-cols-6 sm:gap-2">
           <Link href="/student-home" aria-current="page" className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-2 text-xs font-bold text-white shadow-[0_8px_22px_rgba(37,99,235,.35)] transition hover:brightness-110 sm:min-h-[68px] sm:text-base">
             <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 sm:h-7 sm:w-7" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-7h6v7"/></svg><span>Home</span>
