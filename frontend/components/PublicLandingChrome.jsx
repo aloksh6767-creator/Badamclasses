@@ -18,7 +18,7 @@ function NavigationIcon({ name }) {
   const common = { width: 30, height: 30, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
   if (name === "home") return <svg {...common}><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z" fill="currentColor" stroke="currentColor" /></svg>;
   if (name === "courses") return <svg {...common}><path d="m2 9 10-6 10 6-10 6L2 9Z" /><path d="M6 12v5c3.5 2.5 8.5 2.5 12 0v-5M22 9v6" /></svg>;
-  if (name === "tests") return <svg {...common}><path d="M4 20v-7M10 20V8M16 20V4M22 20H2" /><path d="m3 10 6-4 5 2 7-6" /></svg>;
+  if (name === "tests") return <svg {...common}><rect x="4" y="5" width="16" height="16" rx="2" /><path d="M8 3v4M16 3v4M4 10h16" /><path d="m8 15 2.2 2.2L16 12.5" /></svg>;
   if (name === "books") return <svg {...common}><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H21v13H5.5A2.5 2.5 0 0 0 3 19.5v-13Z" /><path d="M3 7h18M6 10h12M6 13h9M6 16h7" /><path d="M17 17v5l2-1.5 2 1.5v-5" /></svg>;
   return <svg {...common}><path d="M6 2.8h8l5 5V21H6a2 2 0 0 1-2-2V4.8a2 2 0 0 1 2-2Z" /><path d="M14 3v5h5M8 12h7M8 15h5" /><path d="m15.5 18 2 2 3.5-4" /></svg>;
 }

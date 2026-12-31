@@ -925,16 +925,6 @@ export default function HomePage() {
 
       </section>
 
-      <nav className="landing-quick-nav" aria-label="Quick learning navigation">
-        <div className="landing-quick-nav__track">
-          <Link href="/" className="landing-quick-nav__link is-active" aria-current="page"><span className="landing-quick-nav__icon" aria-hidden="true">⌂</span><span>Home</span></Link>
-          <Link href="/courses" className="landing-quick-nav__link"><GraduationCap size={30} aria-hidden="true" /><span>Courses</span></Link>
-          <Link href="/mock-tests" className="landing-quick-nav__link"><CalendarCheck size={30} aria-hidden="true" /><span>Test Series</span></Link>
-          <Link href="/class-pdfs" className="landing-quick-nav__link"><BookOpen size={30} aria-hidden="true" /><span>Study Material</span></Link>
-          <Link href="#free-resources" className="landing-quick-nav__link"><Newspaper size={30} aria-hidden="true" /><span>Free Resources</span></Link>
-        </div>
-      </nav>
-
       <section className="landing-trust-strip animate-reveal" aria-label="How BadamClasses supports your preparation">
         {[
           { title: "Expert Faculty", detail: "Learn from experienced educators", icon: "✦" },
