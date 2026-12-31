@@ -952,7 +952,7 @@ export default function HomePage() {
             { title: "Banking Exams", detail: "IBPS, SBI, RRB, RBI & More", icon: "▤", tone: "green" },
             { title: "Teaching Exams", detail: "CTET, TET, KVS, DSSSB & More", icon: "◆", tone: "purple" },
             { title: "Police Exams", detail: "UP Police, Delhi Police, SSC GD", icon: "⬟", tone: "rose" },
-            { title: "State Govt. Exams", detail: "MPPSC, UPPSC, RPSC & More", icon: "▥", tone: "teal" }
+            { title: "State Exams", detail: "BPSC, UPPSC, MPPSC & More", icon: "▥", tone: "teal" }
           ].map((exam) => (
             <Link className={`landing-exam-card landing-exam-card--${exam.tone}`} href="/courses" key={exam.title}>
               <span className="landing-exam-icon" aria-hidden="true">{exam.icon}</span>
