@@ -941,24 +941,24 @@ export default function HomePage() {
 
       <section className="landing-exam-pathways animate-reveal" aria-labelledby="landing-exam-title">
         <div className="landing-center-heading">
-          <span className="landing-exam-eyebrow"><span aria-hidden="true">▱</span> Your Next Step</span>
+          <span className="landing-exam-eyebrow"><span aria-hidden="true">🎓</span> Your Next Step</span>
           <h2 id="landing-exam-title">Explore Courses by <em>Exam</em></h2>
           <p>Choose your target exam and start your preparation with expert guidance, structured courses and mock tests.</p>
         </div>
         <div className="landing-exam-grid">
           {[
-            { title: "SSC Exams", detail: "CGL, CHSL, CPO, MTS & More", icon: "✦", tone: "gold" },
-            { title: "Railway Exams", detail: "RRB NTPC, Group D, ALP & More", icon: "▣", tone: "blue" },
-            { title: "Banking Exams", detail: "IBPS, SBI, RRB, RBI & More", icon: "▤", tone: "green" },
-            { title: "Teaching Exams", detail: "CTET, TET, KVS, DSSSB & More", icon: "◆", tone: "purple" },
-            { title: "Police Exams", detail: "UP Police, Delhi Police, SSC GD", icon: "⬟", tone: "rose" },
-            { title: "State Govt. Exams", detail: "MPPSC, UPPSC, RPSC & More", icon: "▥", tone: "teal" }
+            { title: "SSC Exams", detail: "CGL, CHSL, CPO, MTS & More", icon: "🏛️", tone: "gold", href: "/courses?exam=SSC" },
+            { title: "Railway Exams", detail: "RRB NTPC, Group D, ALP & More", icon: "🚆", tone: "blue", href: "/courses?exam=Railway" },
+            { title: "Banking Exams", detail: "IBPS, SBI, RRB, RBI & More", icon: "🏦", tone: "green", href: "/courses?exam=Banking" },
+            { title: "Teaching Exams", detail: "CTET, TET, KVS, DSSSB & More", icon: "🎓", tone: "purple", href: "/courses?exam=Teaching" },
+            { title: "Police Exams", detail: "UP Police, Delhi Police, SSC GD", icon: "🛡️", tone: "rose", href: "/courses?exam=Police" },
+            { title: "State Exams", detail: "BPSC, UPPSC, MPPSC & More", icon: "📈", tone: "teal", href: "/courses?exam=State" }
           ].map((exam) => (
-            <Link className={`landing-exam-card landing-exam-card--${exam.tone}`} href="/courses" key={exam.title}>
+            <Link className={`landing-exam-card landing-exam-card--${exam.tone}`} href={exam.href} key={exam.title}>
               <span className="landing-exam-icon" aria-hidden="true">{exam.icon}</span>
               <strong>{exam.title}</strong>
               <small>{exam.detail}</small>
-              <span className="landing-exam-arrow" aria-hidden="true">→</span>
+              <span className="landing-exam-arrow">Explore Courses <ArrowRight size={16} aria-hidden="true" /></span>
             </Link>
           ))}
         </div>
@@ -1120,13 +1120,17 @@ export default function HomePage() {
       </section>
 
       <section id="free-resources" className="landing-free-preview" aria-labelledby="landing-free-title">
-        <div className="landing-free-art" aria-hidden="true"><span className="landing-free-book">▤</span><span className="landing-free-screen">▶</span><span className="landing-free-plant">✦</span></div>
-        <div className="landing-free-copy"><span className="landing-free-badge">✦ Free Learning</span><h2 id="landing-free-title">Access Free Resources<br />to Boost Your Preparation</h2><p>Start learning today with free mock tests, current affairs and study materials.</p></div>
+        <div className="landing-free-art" aria-hidden="true"><span className="landing-free-book">📚</span><span className="landing-free-screen">▶</span><span className="landing-free-plant">✦</span></div>
+        <div className="landing-free-copy">
+          <span className="landing-free-badge">🎓 Free Learning</span>
+          <h2 id="landing-free-title">Access Free Resources<br />to Boost Your <em>Preparation</em></h2>
+          <p>Start learning today with free mock tests, current affairs and study materials.</p>
+        </div>
         <div className="landing-free-links">
-          <Link href="/mock-tests/free-practice"><span>▣</span><strong>Free<br />Mock Tests</strong><small>→</small></Link>
-          <Link href="/batches?mode=live"><span>▻</span><strong>Free<br />Classes</strong><small>→</small></Link>
-          <Link href="/current-affairs"><span>◷</span><strong>Current<br />Affairs</strong><small>→</small></Link>
-          <Link href="/class-pdfs"><span>▤</span><strong>Study<br />Resources</strong><small>→</small></Link>
+          <Link href="/mock-tests/free-practice"><span>☑</span><strong>Free<br />Mock Tests</strong><small>→</small></Link>
+          <Link href="/batches?mode=live"><span>▶</span><strong>Free<br />Classes</strong><small>→</small></Link>
+          <Link href="/current-affairs"><span>▤</span><strong>Current<br />Affairs</strong><small>→</small></Link>
+          <Link href="/class-pdfs"><span>📚</span><strong>Study<br />Resources</strong><small>→</small></Link>
         </div>
       </section>
 
@@ -1456,24 +1460,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <nav className="homepage-quick-tabs animate-reveal mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Homepage quick tabs">
-        {homepageIconTabs.map((tab) => (
-          <a
-            key={tab.label}
-            href={tab.href}
-            className={`card-anim group relative flex min-h-[150px] flex-col items-center justify-center overflow-hidden rounded-2xl border px-5 py-5 text-center shadow-[0_22px_55px_rgba(2,6,23,0.32)] transition hover:-translate-y-1 hover:border-orange-300/38 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 ${tab.cardClass}`}
-          >
-            <span className={`pointer-events-none absolute -top-10 h-28 w-28 rounded-full blur-2xl ${tab.glowClass}`} aria-hidden="true" />
-            <span className={`relative flex h-24 w-24 items-center justify-center rounded-full border border-white/20 ${tab.iconClass} transition group-hover:scale-105`}>
-              {tab.icon}
-            </span>
-            <span className="relative mt-4 text-2xl font-semibold leading-tight text-white drop-shadow-[0_2px_10px_rgba(2,6,23,0.65)]">
-              {tab.label}
-            </span>
-            <span className="pointer-events-none absolute inset-x-5 bottom-0 h-px bg-gradient-to-r from-transparent via-white/28 to-transparent" aria-hidden="true" />
-          </a>
-        ))}
-      </nav>
+
 
       {showAdmissionPopup ? (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#020b1f]/80 px-4 py-6 backdrop-blur-sm">

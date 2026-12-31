@@ -1514,3 +1514,113 @@
   .homepage-main .landing-selection-arrow--right { right:-.1rem; }
 }
 
+
+
+/* Premium homepage reference refresh: exam pathways and free-learning banner */
+.landing-exam-pathways {
+  margin: clamp(2.5rem,5vw,5rem) auto !important;
+  padding: 0 clamp(14px,2vw,28px) !important;
+  color: #09152d !important;
+}
+.landing-center-heading { text-align:center !important; margin:0 auto 2rem !important; max-width:1100px; }
+.landing-exam-eyebrow {
+  display:inline-flex !important; align-items:center; gap:.55rem;
+  border-radius:999px !important; padding:.7rem 1.45rem !important;
+  background:#ffdf83 !important; color:#111827 !important;
+  font-size:1rem !important; font-weight:850 !important;
+}
+.landing-center-heading h2 { margin:.55rem 0 !important; color:#071126 !important; font-size:clamp(2rem,4.2vw,3.7rem) !important; font-weight:900 !important; letter-spacing:-.045em; }
+.landing-center-heading h2 em { color:#1673e8 !important; font-style:normal; text-decoration:underline; text-decoration-color:#1673e8; text-underline-offset:.12em; }
+.landing-center-heading p { color:#566176 !important; font-size:clamp(.95rem,1.4vw,1.35rem) !important; font-weight:550; }
+.landing-exam-grid {
+  display:grid !important; grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+  gap:clamp(.7rem,1.4vw,1.45rem) !important; max-width:1780px; margin:auto;
+}
+.landing-exam-card {
+  position:relative; display:flex !important; min-width:0; min-height:390px;
+  flex-direction:column; align-items:center; justify-content:flex-start;
+  gap:.8rem; overflow:hidden; border:1px solid var(--exam-line) !important;
+  border-radius:30px !important; padding:1.35rem .9rem 1.2rem !important;
+  background:linear-gradient(180deg,var(--exam-bg),#fff 76%,var(--exam-foot)) !important;
+  color:#071126 !important; text-align:center; text-decoration:none !important;
+  box-shadow:0 12px 28px rgba(15,23,42,.055);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.landing-exam-card:hover { transform:translateY(-7px); box-shadow:0 20px 36px rgba(15,23,42,.12); }
+.landing-exam-card--gold { --exam-line:#f5d59a; --exam-bg:#fffaf1; --exam-foot:#ffe4a7; --exam-color:#bd4b08; }
+.landing-exam-card--blue { --exam-line:#a9d0f8; --exam-bg:#f1f7ff; --exam-foot:#c7e2ff; --exam-color:#0758b8; }
+.landing-exam-card--green { --exam-line:#a8e1cc; --exam-bg:#f0fbf6; --exam-foot:#b7f0d8; --exam-color:#087d50; }
+.landing-exam-card--purple { --exam-line:#d3c2f5; --exam-bg:#f7f3ff; --exam-foot:#d9c8ff; --exam-color:#5421a2; }
+.landing-exam-card--rose { --exam-line:#f4b9c6; --exam-bg:#fff4f5; --exam-foot:#ffc8d0; --exam-color:#c20e2b; }
+.landing-exam-card--teal { --exam-line:#9ce4e2; --exam-bg:#f0fbfb; --exam-foot:#a5eeeb; --exam-color:#08717a; }
+.landing-exam-icon {
+  display:grid !important; width:96px !important; height:96px !important;
+  place-items:center; border-radius:24px !important; background:color-mix(in srgb,var(--exam-color) 13%,white) !important;
+  color:var(--exam-color) !important; font-size:3.2rem !important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--exam-color) 12%,transparent);
+}
+.landing-exam-card strong { margin-top:.25rem; color:#080f20 !important; font-size:clamp(1rem,1.3vw,1.45rem) !important; font-weight:900 !important; line-height:1.2; }
+.landing-exam-card small { min-height:3.1rem; color:#283247 !important; font-size:clamp(.78rem,.95vw,1rem) !important; font-weight:600; line-height:1.45; }
+.landing-exam-arrow {
+  display:inline-flex !important; align-items:center; justify-content:center; gap:.6rem;
+  width:100%; min-height:54px; margin-top:auto; border-radius:999px !important;
+  background:var(--exam-color) !important; color:white !important;
+  font-size:.95rem !important; font-weight:850 !important;
+}
+.landing-free-preview {
+  display:grid !important; grid-template-columns:minmax(190px,.8fr) minmax(280px,1.5fr) minmax(560px,2.5fr);
+  align-items:center; gap:clamp(1rem,2vw,2rem); min-height:390px;
+  margin:clamp(3rem,6vw,6rem) 0 !important; padding:clamp(1.5rem,3vw,3rem) clamp(1.25rem,3vw,3.2rem) !important;
+  border-radius:30px !important; background:linear-gradient(105deg,#09275a 0%,#0c3475 49%,#edf5ff 49.2%,#dceaff 100%) !important;
+  box-shadow:0 24px 55px rgba(30,64,175,.13); color:#fff !important;
+}
+.landing-free-art { display:grid !important; place-items:center; min-height:220px; position:relative; }
+.landing-free-book { font-size:clamp(5rem,8vw,8rem) !important; filter:drop-shadow(0 12px 12px rgba(0,0,0,.25)); }
+.landing-free-screen { position:absolute; top:12%; left:50%; display:grid; place-items:center; width:62px; height:62px; border-radius:50%; background:white; color:#f59e0b; font-size:2rem; box-shadow:0 8px 22px rgba(0,0,0,.15); }
+.landing-free-plant { position:absolute; bottom:15%; left:10%; color:#4ade80; font-size:3rem; }
+.landing-free-copy { max-width:470px; }
+.landing-free-badge { display:inline-flex; border-radius:999px; background:#ffbf19 !important; color:#101827 !important; padding:.7rem 1.2rem !important; font-size:1rem !important; font-weight:900 !important; }
+.landing-free-copy h2 { margin:1.1rem 0 .8rem !important; color:#fff !important; font-size:clamp(1.65rem,2.5vw,2.6rem) !important; font-weight:900 !important; line-height:1.15; }
+.landing-free-copy h2 em { color:#ffc21b !important; font-style:normal; }
+.landing-free-copy p { color:#e3edff !important; font-size:1.05rem !important; line-height:1.6; }
+.landing-free-links { display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.8rem !important; }
+.landing-free-links a {
+  display:flex !important; min-height:250px; flex-direction:column; align-items:center; justify-content:center; gap:1rem;
+  border:1px solid #e7eefb !important; border-radius:25px !important; background:#fff !important;
+  color:#0b1c40 !important; text-align:center; text-decoration:none !important;
+  box-shadow:0 14px 32px rgba(15,23,42,.09); transition:transform .2s ease,box-shadow .2s ease;
+}
+.landing-free-links a:hover { transform:translateY(-6px); box-shadow:0 20px 38px rgba(15,23,42,.14); }
+.landing-free-links a span { display:grid; width:82px; height:82px; place-items:center; border-radius:24px; background:#eaf2ff; color:#1769d4; font-size:2.7rem; }
+.landing-free-links a:nth-child(2) span { background:#fff1e4; color:#ed7b13; }
+.landing-free-links a:nth-child(3) span { background:#f0eaff; color:#7443d2; }
+.landing-free-links a:nth-child(4) span { background:#e5f8f1; color:#149a79; }
+.landing-free-links a strong { color:#0b1c40 !important; font-size:1.05rem !important; font-weight:900 !important; line-height:1.25; }
+.landing-free-links a small { display:grid; width:54px; height:54px; place-items:center; border-radius:50%; background:#e7f0ff; color:#102d61; font-size:1.5rem; font-weight:900; }
+@media(max-width:1350px) {
+  .landing-exam-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+  .landing-exam-card { min-height:340px; }
+  .landing-free-preview { grid-template-columns:180px minmax(230px,1fr); background:linear-gradient(110deg,#09275a 0%,#0c3475 58%,#e7f1ff 58.2%,#dceaff 100%) !important; }
+  .landing-free-links { grid-column:1/-1; }
+  .landing-free-links a { min-height:190px; }
+}
+@media(max-width:700px) {
+  .landing-exam-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:.7rem !important; }
+  .landing-exam-card { min-height:290px; border-radius:22px !important; padding:1rem .65rem !important; }
+  .landing-exam-icon { width:72px !important; height:72px !important; font-size:2.4rem !important; }
+  .landing-exam-card small { min-height:2.5rem; }
+  .landing-exam-arrow { min-height:44px; font-size:.78rem !important; }
+  .landing-free-preview { grid-template-columns:1fr; gap:1rem; background:linear-gradient(180deg,#09275a 0%,#0c3475 57%,#e7f1ff 57.2%,#dceaff 100%) !important; padding:1.25rem !important; }
+  .landing-free-art { min-height:130px; }
+  .landing-free-book { font-size:5rem !important; }
+  .landing-free-screen { width:46px; height:46px; font-size:1.4rem; }
+  .landing-free-copy { text-align:center; }
+  .landing-free-links { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem !important; }
+  .landing-free-links a { min-height:165px; border-radius:18px !important; gap:.65rem; }
+  .landing-free-links a span { width:58px; height:58px; border-radius:17px; font-size:2rem; }
+  .landing-free-links a strong { font-size:.88rem !important; }
+  .landing-free-links a small { width:38px; height:38px; font-size:1.1rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .landing-exam-card,.landing-free-links a { transition:none; }
+}
