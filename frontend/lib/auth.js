@@ -57,7 +57,7 @@ export const isAdminUser = (user) => {
 };
 
 export const getDefaultRouteForUser = (user) => {
-  return isAdminUser(user) ? "/admin" : "/dashboard";
+  return isAdminUser(user) ? "/admin" : "/student-home";
 };
 
 export const getSafeRedirectPath = (value, fallback = "/dashboard") => {
