@@ -1,0 +1,129 @@
+/* BadamClasses premium application refresh
+   Presentation-only overrides: existing routes, API calls and authentication stay intact. */
+:root {
+  --bc-ink: #101b35;
+  --bc-muted: #68758d;
+  --bc-blue: #2448b8;
+  --bc-indigo: #4338ca;
+  --bc-orange: #f59e0b;
+  --bc-line: #e7ebf3;
+  --bc-surface: #ffffff;
+  --bc-soft: #f5f7fc;
+}
+html { scroll-behavior: smooth; }
+::selection { background: rgba(99,102,241,.22); color: #172554; }
+
+/* Public website chrome */
+.public-landing { background: #f7f9fe !important; color: var(--bc-ink) !important; }
+.landing-header {
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 1px solid rgba(225,231,242,.82) !important;
+  background: rgba(255,255,255,.9) !important;
+  box-shadow: 0 8px 30px rgba(15,23,42,.045);
+  backdrop-filter: blur(18px);
+}
+.landing-header__inner { min-height: 82px !important; max-width: 1440px !important; padding-inline: clamp(18px,4vw,56px) !important; }
+.landing-brand { transition: transform .2s ease; }
+.landing-brand:hover { transform: translateY(-1px); }
+.landing-nav { gap: 5px !important; }
+.landing-nav__item {
+  display: inline-flex !important; align-items: center; gap: 9px;
+  min-height: 44px !important; border: 1px solid transparent;
+  border-radius: 13px !important; padding: 0 13px !important;
+  color: #52617b !important; font-size: 13px !important; font-weight: 700 !important;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.landing-nav__item svg { width: 17px !important; height: 17px !important; }
+.landing-nav__item:hover { color: #273fa4 !important; background: #f1f4ff !important; transform: translateY(-1px); }
+.landing-nav__item.is-active { color: #273fa4 !important; border-color: #e3e8ff !important; background: #eef2ff !important; }
+.landing-actions { gap: 10px !important; }
+.landing-login, .landing-register {
+  display: inline-flex !important; min-height: 44px !important; align-items: center; justify-content: center;
+  border-radius: 13px !important; padding: 0 19px !important; font-size: 13px !important; font-weight: 800 !important;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.landing-login { border: 1px solid #dfe5f0 !important; background: #fff !important; color: #273653 !important; }
+.landing-register { border: 1px solid #293fba !important; background: linear-gradient(135deg,#304fc5,#4338ca) !important; color: #fff !important; box-shadow: 0 8px 20px rgba(67,56,202,.2); }
+.landing-login:hover, .landing-register:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(30,41,59,.13); }
+.landing-mobile-menu summary { border: 1px solid #e3e8f1 !important; border-radius: 12px !important; background: white !important; }
+.landing-mobile-menu nav { border: 1px solid #e4e9f2 !important; border-radius: 18px !important; background: rgba(255,255,255,.98) !important; box-shadow: 0 22px 55px rgba(15,23,42,.14) !important; }
+.landing-mobile-menu nav a { color: #273653 !important; font-weight: 700 !important; }
+.landing-footer { background: #0b1530 !important; color: #dce5fb !important; }
+.landing-footer__inner { max-width: 1440px !important; padding: 58px clamp(18px,4vw,56px) 42px !important; }
+.landing-footer__inner h2 { color: #fff !important; font-size: 12px !important; letter-spacing: .12em; text-transform: uppercase; }
+.landing-footer__inner a:not(.landing-brand) { color: #aebcda !important; transition: color .18s ease, transform .18s ease; }
+.landing-footer__inner a:not(.landing-brand):hover { color: #ffbd55 !important; transform: translateX(2px); }
+.landing-footer__bottom { border-top: 1px solid rgba(203,213,225,.13) !important; color: #91a1c2 !important; }
+
+/* Student application shell */
+.student-app { background: #f4f6fb !important; color: var(--bc-ink) !important; }
+.student-sidebar {
+  width: 272px !important; border-right: 1px solid #e8ecf4 !important;
+  background: rgba(255,255,255,.96) !important; padding: 22px 16px !important;
+  box-shadow: 8px 0 32px rgba(15,23,42,.025);
+}
+.student-app-brand { gap: 11px !important; padding: 5px 9px 23px !important; }
+.student-app-brand :global(img) { width: 48px !important; height: 46px !important; }
+.student-app-brand strong { color: #17264a !important; font-size: 15px !important; letter-spacing: -.02em; }
+.student-app-brand small { color: #8290a8 !important; font-size: 11px !important; }
+.student-navigation { gap: 24px !important; padding: 7px 2px !important; }
+.student-nav-group { gap: 5px !important; }
+.student-nav-group > p { margin: 0 11px 7px !important; color: #99a4b7 !important; font-size: 10px !important; letter-spacing: .15em !important; }
+.student-nav-link {
+  position: relative; min-height: 45px !important; gap: 12px !important;
+  border-radius: 12px !important; padding: 0 12px !important;
+  color: #65728a !important; font-size: 12px !important; font-weight: 700 !important;
+}
+.student-nav-link :global(svg) { width: 18px; height: 18px; color: #8b97ad; transition: color .18s ease; }
+.student-nav-link:hover { background: #f5f6ff !important; color: #3548a8 !important; }
+.student-nav-link.active { background: linear-gradient(100deg,#eef2ff,#f4f5ff) !important; color: #3046b3 !important; box-shadow: inset 3px 0 #4f46e5; }
+.student-nav-link.active :global(svg) { color: #4f46e5 !important; }
+.student-sidebar-help { border: 1px solid #e7ebf5 !important; border-radius: 16px !important; background: linear-gradient(145deg,#f8faff,#f2f5ff) !important; padding: 13px !important; }
+.student-sidebar-help a { color: #4053bb !important; }
+.student-app-main { margin-left: 272px !important; }
+.student-topbar {
+  min-height: 78px !important; padding: 0 clamp(20px,3vw,42px) !important;
+  border-bottom: 1px solid #e9edf5 !important; background: rgba(255,255,255,.88) !important;
+  box-shadow: 0 4px 22px rgba(15,23,42,.025);
+}
+.student-topbar__welcome span { color: #8995aa !important; font-size: 9px !important; letter-spacing: .19em !important; }
+.student-topbar__welcome strong { color: #17264a !important; font-size: 15px !important; letter-spacing: -.02em; }
+.student-topbar__actions { gap: 9px !important; }
+.student-topbar__actions a, .student-topbar__actions button {
+  min-height: 42px !important; border: 1px solid #e6eaf2 !important; border-radius: 12px !important;
+  background: #fff !important; padding: 0 13px !important; color: #475671 !important;
+  font-size: 12px !important; font-weight: 750 !important; transition: all .18s ease;
+}
+.student-topbar__actions a:hover, .student-topbar__actions button:hover { border-color: #cfd7ff !important; background: #f7f8ff !important; color: #3548ad !important; }
+.student-topbar__actions :global(svg) { color: #e69a18 !important; }
+.student-content { min-height: calc(100vh - 78px) !important; }
+.student-bottom-nav { border-top: 1px solid #e7ebf3 !important; background: rgba(255,255,255,.96) !important; box-shadow: 0 -8px 26px rgba(15,23,42,.05); }
+.student-bottom-nav a { color: #68758d !important; font-weight: 750 !important; }
+.student-bottom-nav a:focus-visible, .student-nav-link:focus-visible, .landing-nav__item:focus-visible { outline: 3px solid rgba(79,70,229,.28); outline-offset: 2px; }
+.student-bottom-nav :global(svg) { color: #e69a18 !important; }
+.student-mobile-drawer { box-shadow: 22px 0 70px rgba(15,23,42,.22) !important; }
+.student-mobile-drawer__head > button { border-radius: 12px !important; background: #f8f9fd !important; }
+.student-menu-button { border-radius: 12px !important; background: #fff !important; color: #3446ad !important; }
+
+/* Shared motion and responsive refinements */
+@media (min-width: 901px) {
+  .student-sidebar { width: 272px !important; }
+  .student-app-main { margin-left: 272px !important; }
+}
+@media (max-width: 900px) {
+  .student-app-main { margin-left: 0 !important; }
+  .student-topbar { min-height: 68px !important; }
+}
+@media (max-width: 640px) {
+  .landing-header__inner { min-height: 68px !important; }
+  .landing-brand img { width: 168px !important; height: 48px !important; }
+  .landing-footer__inner { gap: 28px !important; padding-top: 42px !important; }
+  .student-topbar { padding-inline: 13px !important; }
+  .student-topbar__welcome strong { font-size: 13px !important; }
+  .student-content { min-height: calc(100vh - 68px) !important; }
+  .student-bottom-nav a { min-height: 52px !important; font-size: 9px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
