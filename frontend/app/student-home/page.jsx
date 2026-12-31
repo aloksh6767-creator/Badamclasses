@@ -1059,8 +1059,7 @@ export default function HomePage() {
       <section className="animate-reveal mb-10 grid gap-4 lg:grid-cols-[1.15fr_.85fr]" aria-label="Your learning progress">
         <div className="relative overflow-hidden rounded-[28px] border border-orange-300/40 bg-[linear-gradient(135deg,#07152f_0%,#0a1d40_58%,#102a52_100%)] p-5 shadow-[0_22px_55px_rgba(2,8,30,.35)] sm:p-7">
           <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-20 h-52 w-52 rounded-full bg-orange-500/25 blur-3xl"/>
-          <div className="relative">
-            <p className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.24em] text-orange-300"><GraduationCap size={17}/> Your progress</p>
+          <div className="relative"><p className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.24em] text-orange-300"><GraduationCap size={17}/> Your progress</p>
             <h2 className="mt-3 font-display text-2xl font-bold text-white sm:text-3xl">Small steps, <span className="text-orange-400">strong results.</span></h2>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-200">Your enrolled courses, completed modules and next study action in one focused view.</p>
             <Link href="/dashboard" className="mt-5 inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-orange-950/30 transition hover:bg-orange-400">▦ Open dashboard <ArrowRight size={16}/></Link>
@@ -1071,7 +1070,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-        <div className="relative overflow-hidden rounded-[28px] border border-orange-300/25 bg-[linear-gradient(145deg,#081a38_0%,#07142e_72%,#10264a_100%)] p-5 shadow-[0_22px_55px_rgba(2,8,30,.3)] sm:p-7">
+        <div className="rounded-[28px] border border-orange-300/25 bg-[linear-gradient(145deg,#081a38_0%,#07142e_72%,#10264a_100%)] p-5 shadow-[0_22px_55px_rgba(2,8,30,.3)] sm:p-7">
           <p className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.24em] text-orange-300"><Sparkles size={17}/> Study rhythm</p>
           <h2 className="mt-3 font-display text-2xl font-bold text-white sm:text-3xl">Keep the <span className="text-orange-400">streak alive.</span></h2>
           <p className="mt-3 text-sm leading-6 text-slate-200">Resume your latest lecture or pick a new practice set whenever you have a focused 20 minutes.</p>
