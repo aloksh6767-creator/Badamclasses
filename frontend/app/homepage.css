@@ -1624,3 +1624,133 @@
 @media(prefers-reduced-motion:reduce) {
   .landing-exam-card,.landing-free-links a { transition:none; }
 }
+
+
+/* Exam pathway cards: prevent CTA overlap, clipping and cramped wrapping. */
+.homepage-main .landing-exam-pathways {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: visible;
+  box-sizing: border-box;
+}
+.homepage-main .landing-center-heading {
+  width: 100%;
+  padding-inline: 1rem;
+  box-sizing: border-box;
+}
+.homepage-main .landing-center-heading h2 {
+  max-width: 100%;
+  line-height: 1.16 !important;
+  overflow-wrap: anywhere;
+}
+.homepage-main .landing-center-heading p {
+  max-width: 980px;
+  margin: .45rem auto 0;
+  line-height: 1.55;
+}
+.homepage-main .landing-exam-grid {
+  width: 100%;
+  max-width: 1600px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: 0 12px 10px;
+  box-sizing: border-box;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  align-items: stretch;
+}
+.homepage-main .landing-exam-card {
+  width: 100%;
+  min-width: 0 !important;
+  min-height: 330px;
+  height: auto;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 1.2rem .8rem 1.1rem !important;
+  gap: .7rem;
+}
+.homepage-main .landing-exam-card strong {
+  display: block;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.homepage-main .landing-exam-card small {
+  display: block;
+  width: 100%;
+  max-width: 19ch;
+  min-height: 2.9rem;
+  overflow-wrap: anywhere;
+}
+.homepage-main .landing-exam-card .landing-exam-arrow {
+  position: static !important;
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  width: 100% !important;
+  min-width: 0;
+  min-height: 48px !important;
+  height: auto !important;
+  margin: auto 0 0 !important;
+  padding: .65rem .55rem !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: .45rem !important;
+  border-radius: 999px !important;
+  background: var(--exam-color) !important;
+  color: #fff !important;
+  font-size: clamp(.72rem, .85vw, .9rem) !important;
+  font-weight: 850 !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  text-align: center;
+  box-shadow: none !important;
+}
+.homepage-main .landing-exam-card .landing-exam-arrow svg {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+}
+@media (max-width: 1350px) {
+  .homepage-main .landing-exam-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    max-width: 1050px;
+  }
+  .homepage-main .landing-exam-card { min-height: 310px; }
+  .homepage-main .landing-exam-card .landing-exam-arrow {
+    font-size: .88rem !important;
+  }
+}
+@media (max-width: 700px) {
+  .homepage-main .landing-exam-pathways { padding-inline: 12px !important; }
+  .homepage-main .landing-center-heading { margin-bottom: 1.2rem !important; }
+  .homepage-main .landing-center-heading h2 { font-size: clamp(1.75rem, 7vw, 2.35rem) !important; }
+  .homepage-main .landing-exam-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: .7rem !important;
+    padding-inline: 0;
+  }
+  .homepage-main .landing-exam-card {
+    min-height: 270px;
+    padding: .9rem .55rem !important;
+    border-radius: 20px !important;
+    gap: .55rem;
+  }
+  .homepage-main .landing-exam-icon {
+    width: 68px !important;
+    height: 68px !important;
+    font-size: 2.2rem !important;
+  }
+  .homepage-main .landing-exam-card small {
+    min-height: 2.6rem;
+    font-size: .76rem !important;
+  }
+  .homepage-main .landing-exam-card .landing-exam-arrow {
+    min-height: 42px !important;
+    padding: .55rem .35rem !important;
+    font-size: .72rem !important;
+    white-space: normal !important;
+  }
+}
+@media (max-width: 360px) {
+  .homepage-main .landing-exam-grid { grid-template-columns: 1fr !important; }
+  .homepage-main .landing-exam-card { min-height: 250px; }
+}
