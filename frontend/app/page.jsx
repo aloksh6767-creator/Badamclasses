@@ -526,20 +526,13 @@ export default function HomePage() {
       return undefined;
     }
 
-    const routeAuthenticatedUser = async () => {
-      try {
-        const response = await apiFetch("/auth/me");
-        const user = response?.user || storedUser;
-        if (active) window.location.replace(getDefaultRouteForUser(user));
-      } catch {
-        if (active) {
-          clearExpiredAuth();
-          setUserName("");
-        }
-      }
-    };
-
-    routeAuthenticatedUser();
+    // Route from the locally saved user immediately. A temporary backend/network
+    // failure must never erase a valid browser session or strand a student on
+    // the public landing page. Protected dashboard APIs remain responsible for
+    // validating the token and rejecting genuinely expired sessions.
+    if (active) {
+      window.location.replace(getDefaultRouteForUser(storedUser));
+    }
     return () => { active = false; };
   }, []);
 

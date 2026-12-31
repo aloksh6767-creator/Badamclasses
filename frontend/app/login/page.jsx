@@ -66,21 +66,11 @@ export default function LoginPage() {
       return undefined;
     }
 
-    const validateExistingSession = async () => {
-      try {
-        const data = await apiFetch("/auth/me");
-        const validUser = data?.user || existingUser;
-        if (!cancelled) {
-          window.location.href = redirectTarget || getDefaultRouteForUser(validUser);
-        }
-      } catch {
-        if (!cancelled) {
-          clearExpiredAuth();
-        }
-      }
-    };
-
-    validateExistingSession();
+    // Keep a saved session when the auth endpoint is temporarily unavailable.
+    // Protected student/admin APIs validate the token after navigation.
+    if (!cancelled) {
+      window.location.replace(redirectTarget || getDefaultRouteForUser(existingUser));
+    }
     return () => {
       cancelled = true;
     };
