@@ -853,23 +853,28 @@ export default function HomePage() {
         </div>
       ) : null}
 
-      <div className="mb-5 flex justify-center sm:mb-6">
-        <div className="relative isolate grid min-h-[74px] w-full max-w-[520px] grid-cols-2 rounded-full border border-violet-200/30 bg-[#070810] p-1.5 shadow-[0_8px_28px_rgba(5,8,25,.45),0_0_22px_rgba(91,33,182,.2)] ring-1 ring-white/[.04] sm:min-h-[76px]">
-          <span aria-hidden="true" className="nav-switch-indicator nav-switch-home absolute inset-y-1.5 left-1.5 z-0 w-[calc(50%-6px)] rounded-full bg-gradient-to-r from-violet-700 via-violet-600 to-indigo-600 shadow-[0_4px_18px_rgba(91,33,182,.5)]" />
-          <a href="/" aria-label="Open Badam Classes homepage" aria-current="page" className="relative z-10 flex min-w-0 items-center justify-center gap-1.5 rounded-full px-1.5 text-[clamp(12px,3.7vw,15px)] font-bold tracking-tight text-white transition-colors duration-300 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 min-[360px]:gap-2.5 min-[360px]:px-2.5 sm:gap-3 sm:px-4 sm:text-base">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/[.14] text-white ring-1 ring-white/20 min-[360px]:h-9 min-[360px]:w-9 sm:h-10 sm:w-10">
-              <svg viewBox="0 0 24 24" className="h-4 w-4 min-[360px]:h-[18px] min-[360px]:w-[18px] sm:h-5 sm:w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-7h6v7"/></svg>
-            </span>
-            <span className="whitespace-nowrap">Badam Classes</span>
-          </a>
-          <a href="https://badamtestranker.vercel.app/test-rank" aria-label="Open BadamTestRanker" className="relative z-10 flex min-w-0 items-center justify-center gap-1.5 rounded-full px-1.5 text-[clamp(12px,3.7vw,15px)] font-semibold tracking-tight text-slate-300 transition-colors duration-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 min-[360px]:gap-2.5 min-[360px]:px-2.5 sm:gap-3 sm:px-3 sm:text-base">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-100/[.09] text-slate-100 ring-1 ring-white/10 min-[360px]:h-9 min-[360px]:w-9 sm:h-10 sm:w-10">
-              <svg viewBox="0 0 24 24" className="h-4 w-4 min-[360px]:h-[18px] min-[360px]:w-[18px] sm:h-5 sm:w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M16 6h4v4"/></svg>
-            </span>
-            <span className="whitespace-nowrap">BadamTestRanker</span>
+      <nav aria-label="Main student navigation" className="sticky top-3 z-40 mb-8 rounded-full border border-blue-400/30 bg-[#061638]/95 p-2 shadow-[0_18px_42px_rgba(2,8,30,.45)] backdrop-blur-xl">
+        <div className="grid grid-cols-3 gap-1 sm:grid-cols-6 sm:gap-2">
+          <Link href="/student-home" aria-current="page" className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-2 text-xs font-bold text-white shadow-[0_8px_22px_rgba(37,99,235,.35)] transition hover:brightness-110 sm:min-h-[68px] sm:text-base">
+            <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 sm:h-7 sm:w-7" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-7h6v7"/></svg><span>Home</span>
+          </Link>
+          <Link href="/courses" className="flex min-h-14 items-center justify-center gap-2 rounded-full border border-blue-500/50 bg-[#07132f]/80 px-2 text-xs font-semibold text-white transition hover:border-blue-300 hover:bg-blue-500/15 sm:min-h-[68px] sm:text-base">
+            <BookOpen size={21} className="shrink-0 sm:h-7 sm:w-7" aria-hidden="true"/><span>Courses</span>
+          </Link>
+          <Link href="/mock-tests" className="flex min-h-14 items-center justify-center gap-2 rounded-full border border-blue-500/50 bg-[#07132f]/80 px-2 text-xs font-semibold text-white transition hover:border-blue-300 hover:bg-blue-500/15 sm:min-h-[68px] sm:text-base">
+            <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 sm:h-7 sm:w-7" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19V12M10 19V5M16 19V9M22 19V3"/></svg><span>Mock Tests</span>
+          </Link>
+          <Link href="/current-affairs" className="flex min-h-14 items-center justify-center gap-2 rounded-full border border-blue-500/50 bg-[#07132f]/80 px-2 text-xs font-semibold text-white transition hover:border-blue-300 hover:bg-blue-500/15 sm:min-h-[68px] sm:text-base">
+            <Newspaper size={21} className="shrink-0 sm:h-7 sm:w-7" aria-hidden="true"/><span>Current Affairs</span>
+          </Link>
+          <Link href="/class-pdfs" className="flex min-h-14 items-center justify-center gap-2 rounded-full border border-blue-500/50 bg-[#07132f]/80 px-2 text-xs font-semibold text-white transition hover:border-blue-300 hover:bg-blue-500/15 sm:min-h-[68px] sm:text-base">
+            <BookOpen size={21} className="shrink-0 sm:h-7 sm:w-7" aria-hidden="true"/><span>Study Material</span>
+          </Link>
+          <a href="#success-stories" className="flex min-h-14 items-center justify-center gap-2 rounded-full border border-blue-500/50 bg-[#07132f]/80 px-2 text-xs font-semibold text-white transition hover:border-blue-300 hover:bg-blue-500/15 sm:min-h-[68px] sm:text-base">
+            <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 sm:h-7 sm:w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4H4v3a5 5 0 0 0 5 5M17 4h3v3a5 5 0 0 1-5 5"/><path d="M7 3h10v8a5 5 0 0 1-10 0V3Z"/></svg><span>Success Stories</span>
           </a>
         </div>
-      </div>
+      </nav>
 
       <section
         className="homepage-coverflow-shell mb-10"
@@ -1052,27 +1057,28 @@ export default function HomePage() {
       </section>
 
       <section className="animate-reveal mb-10 grid gap-4 lg:grid-cols-[1.15fr_.85fr]" aria-label="Your learning progress">
-        <div className="rounded-[26px] border border-white/10 bg-[#0d1a3a]/75 p-5 shadow-[0_20px_55px_rgba(2,6,23,.24)] sm:p-6">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-orange-300">Your progress</p>
-              <h2 className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">Small steps, strong results.</h2>
-              <p className="mt-2 max-w-xl text-sm text-slate-300">Your enrolled courses, completed modules and next study action in one focused view.</p>
+        <div className="relative overflow-hidden rounded-[28px] border border-orange-300/40 bg-[linear-gradient(135deg,#07152f_0%,#0a1d40_58%,#102a52_100%)] p-5 shadow-[0_22px_55px_rgba(2,8,30,.35)] sm:p-7">
+          <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-20 h-52 w-52 rounded-full bg-orange-500/25 blur-3xl"/>
+          <div className="relative">
+            <p className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.24em] text-orange-300"><GraduationCap size={17}/> Your progress</p>
+            <h2 className="mt-3 font-display text-2xl font-bold text-white sm:text-3xl">Small steps, <span className="text-orange-400">strong results.</span></h2>
+            <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-200">Your enrolled courses, completed modules and next study action in one focused view.</p>
+            <Link href="/dashboard" className="mt-5 inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-orange-950/30 transition hover:bg-orange-400">▦ Open dashboard <ArrowRight size={16}/></Link>
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-2xl border border-white/15 bg-[#06132d]/75 p-4"><p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-orange-300"><BookOpen size={15}/> Courses</p><p className="mt-2 text-3xl font-extrabold text-white">{studentDashboardLoading ? "…" : purchasedCourses.length}</p><p className="mt-1 text-xs text-slate-300">Active learning paths</p></div>
+              <div className="rounded-2xl border border-white/15 bg-[#06132d]/75 p-4"><p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-orange-300"><ClipboardCheck size={15}/> Completion</p><p className="mt-2 text-3xl font-extrabold text-orange-400">{studentDashboardLoading ? "…" : `${averageProgress}%`}</p><div className="mt-2 h-2 overflow-hidden rounded-full bg-white/15"><span className="block h-full rounded-full bg-gradient-to-r from-orange-500 to-amber-300" style={{width:`${averageProgress}%`}}/></div></div>
+              <div className="rounded-2xl border border-white/15 bg-[#06132d]/75 p-4"><p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-orange-300"><Sparkles size={15}/> Next action</p><p className="mt-2 text-base font-bold text-white">{recentLearning[0]?.lectureTitle || (userName ? "Choose a lecture" : "Explore a batch")}</p><p className="mt-1 text-xs text-slate-300">{recentLearning[0]?.courseTitle || "Build your study routine"}</p></div>
             </div>
-            <Link href={userName ? "/dashboard" : "/login?redirect=%2Fdashboard"} className="rounded-full border border-orange-300/35 bg-orange-400/10 px-4 py-2 text-xs font-bold text-orange-100 transition hover:bg-orange-400/20">{userName ? "Open dashboard" : "Sign in to track"}</Link>
-          </div>
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-white/10 bg-[#081127]/80 p-4"><p className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Courses</p><p className="mt-2 text-2xl font-bold text-white">{studentDashboardLoading ? "…" : purchasedCourses.length}</p><p className="mt-1 text-xs text-slate-400">Active learning paths</p></div>
-            <div className="rounded-2xl border border-white/10 bg-[#081127]/80 p-4"><p className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Completion</p><p className="mt-2 text-2xl font-bold text-amber-300">{studentDashboardLoading ? "…" : `${averageProgress}%`}</p><div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"><span className="block h-full rounded-full bg-gradient-to-r from-orange-400 to-amber-300" style={{ width: `${averageProgress}%` }} /></div></div>
-            <div className="rounded-2xl border border-white/10 bg-[#081127]/80 p-4"><p className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Next action</p><p className="mt-2 text-sm font-semibold text-white">{recentLearning[0]?.lectureTitle || (userName ? "Choose a lecture" : "Explore a batch")}</p><p className="mt-1 text-xs text-slate-400">{recentLearning[0]?.courseTitle || "Build your study routine"}</p></div>
           </div>
         </div>
-        <div className="rounded-[26px] border border-orange-300/20 bg-[linear-gradient(145deg,rgba(251,146,60,.11),rgba(13,26,58,.86))] p-5 sm:p-6">
-          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-orange-200">Study rhythm</p>
-          <h2 className="mt-2 font-display text-2xl font-semibold text-white">Keep the streak alive.</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-300">Resume your latest lecture or pick a new practice set whenever you have a focused 20 minutes.</p>
-          <div className="mt-5 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#081127]/65 p-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-orange-400/15 text-xl text-orange-200">✦</span><div><p className="text-sm font-semibold text-white">{recentLearning[0]?.lastAccessedAt ? `Last active ${new Date(recentLearning[0].lastAccessedAt).toLocaleDateString("en-IN")}` : "Your next win starts here"}</p><p className="mt-1 text-xs text-slate-400">{recentLearning[0]?.progress ? `${recentLearning[0].progress}% complete` : "Browse a course and begin"}</p></div></div>
-          <Link href={recentLearning[0]?.courseRouteId ? `/learn/${encodeURIComponent(recentLearning[0].courseRouteId)}${recentLearning[0].lectureKey ? `?lecture=${encodeURIComponent(recentLearning[0].lectureKey)}` : ""}` : "/courses"} className="btn-gradient mt-5 inline-flex w-full items-center justify-center rounded-xl px-4 py-3 text-sm font-bold text-white">{recentLearning[0]?.courseRouteId ? "Continue learning" : "Explore courses"} <span className="ml-2" aria-hidden="true">→</span></Link>
+        <div className="relative overflow-hidden rounded-[28px] border border-orange-300/25 bg-[linear-gradient(145deg,#081a38_0%,#07142e_72%,#10264a_100%)] p-5 shadow-[0_22px_55px_rgba(2,8,30,.3)] sm:p-7">
+          <p className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.24em] text-orange-300"><Sparkles size={17}/> Study rhythm</p>
+          <h2 className="mt-3 font-display text-2xl font-bold text-white sm:text-3xl">Keep the <span className="text-orange-400">streak alive.</span></h2>
+          <p className="mt-3 text-sm leading-6 text-slate-200">Resume your latest lecture or pick a new practice set whenever you have a focused 20 minutes.</p>
+          <Link href={recentLearning[0]?.courseRouteId ? `/learn/${encodeURIComponent(recentLearning[0].courseRouteId)}${recentLearning[0].lectureKey ? `?lecture=${encodeURIComponent(recentLearning[0].lectureKey)}` : ""}` : "/courses"} className="mt-6 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#06132d]/80 p-4 transition hover:border-orange-300/50">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-orange-500/20 text-2xl text-orange-300">✦</span><span className="min-w-0 flex-1"><span className="block text-sm font-bold text-white">{recentLearning[0]?.lastAccessedAt ? `Last active ${new Date(recentLearning[0].lastAccessedAt).toLocaleDateString("en-IN")}` : "Your next win starts here"}</span><span className="mt-1 block text-sm text-slate-300">{recentLearning[0]?.progress ? `${recentLearning[0].progress}% complete` : "Browse a course and begin"}</span></span><ArrowRight size={22} className="shrink-0 text-orange-400"/>
+          </Link>
+          <Link href={recentLearning[0]?.courseRouteId ? `/learn/${encodeURIComponent(recentLearning[0].courseRouteId)}${recentLearning[0].lectureKey ? `?lecture=${encodeURIComponent(recentLearning[0].lectureKey)}` : ""}` : "/courses"} className="mt-5 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-3 text-base font-extrabold text-white shadow-lg shadow-orange-950/25 transition hover:bg-orange-400">▶ Explore courses <ArrowRight size={18}/></Link>
         </div>
       </section>
 
@@ -1532,7 +1538,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <TestimonialsCarousel items={Array.isArray(remoteContent?.successStories) ? remoteContent.successStories : []} loading={publishedContentLoading} />
+      <section id="success-stories" aria-label="Student success stories"><TestimonialsCarousel items={Array.isArray(remoteContent?.successStories) ? remoteContent.successStories : []} loading={publishedContentLoading} /></section>
 
       <section className="homepage-app-promo animate-reveal stagger-3 mb-10 rounded-3xl border border-orange-300/30 bg-gradient-to-r from-[#10224e] to-[#1a2b57] p-6 md:p-10">
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-orange-200">Mobile App</p>
